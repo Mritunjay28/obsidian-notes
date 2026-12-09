@@ -1,7 +1,6 @@
 ---
 share: true
 ---
-
 What the difference?
 
 | Concept             | **Primitive Type**             | **Wrapper Class**                        |

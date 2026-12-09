@@ -173,3 +173,48 @@ OAs never ask Linked Lists, and rarely ask pure Backtracking (since constraints 
 5. [N-Queens (LC 51)](https://leetcode.com/problems/n-queens/) & [Sudoku Solver (LC 37)](https://leetcode.com/problems/sudoku-solver/) — Bitmask row/col/diagonal state pruning in backtracking.
 6. [Palindrome Partitioning (LC 131)](https://leetcode.com/problems/palindrome-partitioning/) — Backtracking + string slicing.
 7. [LFU Cache (LC 460)](https://leetcode.com/problems/lfu-cache/) — Combined with LRU Cache (from your Queue sheet), covers 99% of in-memory data-structure design rounds.
+
+---
+### 9. Number Theory, Modular Arithmetic & Combinatorics (6 Problems)
+OAs frequently ask for counts modulo $10^9 + 7$, prime factorizations under tight time limits, or GCD/LCM properties. Keep a reusable `nCr` + `modPow` + `SPF` template ready in Java.
+
+1. **[Count Good Numbers (LC 1922)](https://leetcode.com/problems/count-good-numbers/) / [Pow(x, n) (LC 50)](https://leetcode.com/problems/powx-n/)** — Binary Exponentiation ($O(\log N)$) and Modular Inverse via Fermat's Little Theorem ($a^{M-2} \pmod M$ for prime $M = 10^9 + 7$).
+2. **[Count Primes (LC 204)](https://leetcode.com/problems/count-primes/)** — Sieve of Eratosthenes ($O(N \log \log N)$), and extending it to a Smallest Prime Factor (`spf[]`) array for $O(\log X)$ prime factorization per query.
+3. **[Count Anagrams (LC 2514)](https://leetcode.com/problems/count-anagrams/)** — Precomputing `fact[]` and `invFact[]` arrays up to $N$ to compute multinomial coefficients $\frac{L!}{c_1! c_2! \dots c_{26}!} \pmod{10^9+7}$ in $O(1)$ per word.
+4. **[Number of Different Subsequences GCDs (LC 1819)](https://leetcode.com/problems/number-of-different-subsequences-gcds/)** — Harmonic Series Iteration ($\sum_{g=1}^{M} \frac{M}{g} = O(M \log M)$): iterate over every candidate GCD $g$ and check whether the GCD of all multiples of $g$ present in the array equals $g$.
+5. **[Count Ways to Make Array With Product (LC 1735)](https://leetcode.com/problems/count-ways-to-make-array-with-product/)** — Prime Factorization + Stars and Bars: factorize $K$ using `spf[]` and multiply $\binom{N + e - 1}{e}$ for each prime exponent $e$.
+6. **[Check If It Is a Good Array (LC 1250)](https://leetcode.com/problems/check-if-it-is-a-good-array/)** — Bézout's Identity: a linear combination of array elements can equal $1$ iff $\gcd(A_1, A_2, \dots, A_N) == 1$.
+
+---
+
+### 10. Standalone Segment Trees, Lazy Propagation & Merge Sort D&C (5 Problems)
+Use this to cover dynamic range updates (where Fenwick Trees fall short) and Divide & Conquer inversion counting (which avoids Coordinate Compression + BIT boilerplate when offline).
+
+1. **[Range Sum Query - Mutable (LC 307)](https://leetcode.com/problems/range-sum-query-mutable/)** — Base template for Point-Update, Range-Query Segment Tree / Fenwick Tree (BIT).
+2. **[Range Updates and Sums (CSES 1735)](https://cses.fi/problemset/task/1735)** — Lazy Propagation Segment Tree handling both range-add and range-assign updates cleanly with `pushDown()` tag composition.
+3. **[Falling Squares (LC 699)](https://leetcode.com/problems/falling-squares/)** — Coordinate Compression + Range-Max / Range-Update Segment Tree when raw coordinates reach $10^8$.
+4. **[Count of Smaller Numbers After Self (LC 315)](https://leetcode.com/problems/count-of-smaller-numbers-after-self/)** — Divide & Conquer Merge Sort tracking `(val, origIdx)` pairs to count inversions in $O(N \log N)$ without needing a Fenwick Tree.
+5. **[Reverse Pairs (LC 493)](https://leetcode.com/problems/reverse-pairs/)** — Decoupled Merge Sort counting: run a two-pointer scan (`nums[i] > 2L * nums[j]`) across the two sorted halves *before* the standard merge step.
+
+---
+
+### 11. In-Memory Data Structure Design (5 Problems — Live Interview Staples)
+Paired with [LRU Cache (LC 146)](https://leetcode.com/problems/lru-cache/) and [LFU Cache (LC 460)](https://leetcode.com/problems/lfu-cache/), these cover almost every object-oriented data-structure design round.
+
+1. **[Insert Delete GetRandom O(1) (LC 380)](https://leetcode.com/problems/insert-delete-getrandom-o1/)** — `ArrayList` + `HashMap<Val, Index>` using the swap-with-last-element trick for $O(1)$ deletion (and know [LC 381](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) for duplicates using `Map<Val, Set<Index>>`).
+2. **[Time Based Key-Value Store (LC 981)](https://leetcode.com/problems/time-based-key-value-store/)** — `HashMap<String, List<Pair>>` + Binary Search (upper bound) on monotonically increasing timestamps.
+3. **[Snapshot Array (LC 1146)](https://leetcode.com/problems/snapshot-array/)** — Avoiding $O(N)$ full-array copies by storing per-index `(snapId, val)` history lists and binary searching on `get()`.
+4. **[Design Hit Counter (LC 362)](https://leetcode.com/problems/design-hit-counter/)** — Fixed-size circular bucket arrays (`times[300]`, `hits[300]`) using `timestamp % 300` for $O(1)$ memory regardless of traffic volume.
+5. **[Design Twitter (LC 355)](https://leetcode.com/problems/design-twitter/)** — Merging K sorted timestamped feeds via a Max-Heap (`PriorityQueue`), combining HashMap + List + K-way merge.
+
+---
+
+### 12. Ad-Hoc Greedy, Exchange Arguments & Clean Implementation (6 Problems)
+When no named algorithm applies, OAs and live rounds test whether you can derive a sorting comparator from scratch, maintain a reachable-range invariant, or write bug-free boundary loops.
+
+1. **[Minimum Initial Energy to Finish Tasks (LC 1665)](https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/)** — Exchange Argument Sorting: derive the exact comparator by comparing doing task $A$ before $B$ vs. $B$ before $A$ (sorting by `minimum - actual` descending).
+2. **[Patching Array (LC 330)](https://leetcode.com/problems/patching-array/)** — Reachable Range Invariant: maintain `[1, miss)` as the contiguous prefix of formable sums; if `nums[i] > miss`, greedily patch `miss` to double the reachable range.
+3. **[Minimum Number of K Consecutive Bit Flips (LC 995)](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/)** — Greedy left-to-right forced flips + difference array / queue tracking active flip parity in $O(N)$ time.
+4. **[Next Permutation (LC 31)](https://leetcode.com/problems/next-permutation/)** — Constructive Invariant: find the rightmost ascent (`nums[i] < nums[i+1]`), swap with the smallest suffix element greater than `nums[i]`, and reverse the suffix in $O(N)$ time, $O(1)$ space.
+5. **[Spiral Matrix (LC 54)](https://leetcode.com/problems/spiral-matrix/)** — Four-boundary shrinking loop (`top, bottom, left, right`) with clean guard checks to avoid duplicate row/column reads.
+6. **[Text Justification (LC 68)](https://leetcode.com/problems/text-justification/)** — Pure implementation stress test: greedy line packing + distributing extra spaces (`spaces / gaps`, `spaces % gaps`) and left-justifying the final line.
