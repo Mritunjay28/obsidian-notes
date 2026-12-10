@@ -2,6 +2,7 @@
 share: true
 ---
 #### **A. What is Abstraction?**
+![[Pasted image 20261210203610.png|Pasted image 20261210203610.png]]
 
 - **Definition**: Abstraction is the process of focusing on **what** an entity/object does while ignoring **how** it achieves that behavior internally.
 - **Human Cognition Analogy**: Human society operates entirely on mental abstractions to process a complex world:
@@ -11,8 +12,8 @@ share: true
 
 #### **B. The Two Core Rules of Abstraction**
 
-1. **Model Only What is Necessary**: Include only the attributes and behaviors essential for the application's domain while omitting irrelevant complexity[.
-2. **Hide Implementation Details**: Expose simple control interfaces (e.g., buttons, pedals, methods) so consumers can use functionality without relying on or needing internal code mechanics.
+1. **Essential Details Only:** Ignore irrelevant details and only represent the features that application actually uses.
+2. **Hide Implementation Details**: Expose simple control interfaces to user while keeping the complex internal logic hidden and protected.
 
 ---
 
@@ -25,7 +26,7 @@ Java implements abstraction across two primary levels:
            ┌──────────────────┴──────────────────┐
            ▼                                     ▼
   Low-Level Abstraction                High-Level Abstraction
-(Concrete Classes &amp; Access Modifiers)    (Abstract Classes &amp; Interfaces)
+(Concrete Classes, Access Modifiers)    (Abstract Classes, Interfaces)
   • Hides method internals             • Separates WHAT from HOW
   • Keeps data encapsulated            • Decouples caller from runtime types
 
@@ -33,7 +34,7 @@ Java implements abstraction across two primary levels:
 
 #### **A. Low-Level Abstraction**
 
-- **Mechanism**: Implemented via standard **Concrete Classes** and access modifiers[.
+- **Mechanism**: Implemented via standard **Concrete Classes** and **access modifiers**[.
 - **Behavior**: Hides internal method logic inside class files. Calling `c.start()` or `c.accelerate()` executes functionality without requiring the caller to read or manage the internal lines of code[.
 
 #### **B. High-Level Abstraction**
@@ -155,6 +156,7 @@ class Aeroplane implements Flyable {
 ---
 
 ### **7. Polymorphism ("Many Forms")**
+![[Pasted image 20261210203626.png|Pasted image 20261210203626.png]]
 
 Polymorphism allows a single command, method, or object reference to exhibit different behaviors based on inputs or runtime context.
 
@@ -215,7 +217,7 @@ class Human extends Animal {
 
 // Execution
 Animal a = new Dog(); // Parent reference, Child object
-a.run(); // Executes Dog's run() at runtime [53, 55]
+a.run(); // Executes Dog's run() at runtime 
 
 ```
 
@@ -234,6 +236,6 @@ class A { int x = 10; }
 class B extends A { int x = 20; }
 
 A obj = new B();
-System.out.println(obj.x); // Prints 10 (determined by reference type A, NOT object B) [61, 65]
+System.out.println(obj.x); // Prints 10 (determined by reference type A, NOT object B) 
 
 ```
