@@ -12,6 +12,7 @@ Object-Oriented Programming (OOP) mimics real-world entities and their character
 ---
 
 **2. Pillar 1: Encapsulation**
+![[Pasted image 20261210200502.png|Pasted image 20261210200502.png]]
 
 **A. Definition & Dual Rules**
 
@@ -148,6 +149,7 @@ Java provides extensive standard library packages:
 ---
 
 **5. Pillar 2: Inheritance**
+![[Pasted image 20261210200610.png|Pasted image 20261210200610.png]]
 
 **A. Concept & IS-A Relationship**
 
@@ -191,7 +193,7 @@ class EngineeringStudent extends Student { // Subclass / Child Class
 **6. Types of Inheritance**
 
 ```
- 1. Single             2. Multilevel            3. Hierarchical           4. Multiple
+ 1. Single             2. Multilevel            3. Hierarchical          4.Multiple
    ┌───┐                 ┌───┐                    ┌───┐               ┌───┐   ┌───┐
    │ A │                 │ A │                    │ A │               │ A │   │ B │
    └───┘                 └───┘                    └───┘               └───┘   └───┘
@@ -200,8 +202,8 @@ class EngineeringStudent extends Student { // Subclass / Child Class
    ┌───┐                 ┌───┐                  ┌───┐ ┌───┐               ┌───┐
    │ B │                 │ B │                  │ B │ │ C │               │ C │
    └───┘                 └───┘                  └───┘ └───┘               └───┘
-                           │                   (Supported in Java)      (NOT Supported
-                           ▼                                              for Classes)
+                           │                   (Supported in Java)  (NOT Supported
+                           ▼                                          for Classes)
                          ┌───┐
                          │ C │
                          └───┘
@@ -233,8 +235,11 @@ class EngineeringStudent extends Student { // Subclass / Child Class
 ```
 
 - **The Ambiguity Scenario**: If Class `A` defines `show()`, and both Class `B` and Class `C` override `show()`, then Class `D` extending both `B` and `C` inherits two conflicting versions of `show()`.
-- When `d.show()` is called, the JVM cannot resolve which parent method implementation to execute53. This runtime ambiguity is known as the **Diamond Problem**.
-- **Java's Solution**: Java bans multiple class inheritance (`class D extends B, C` causes a compile error)51. Multiple inheritance is supported safely via **Interfaces**.
+- When `d.show()` is called, the JVM cannot resolve which parent method implementation to execute. This runtime ambiguity is known as the **Diamond Problem**.
+- **Java's Solution**: Java bans multiple class inheritance (`class D extends B, C` causes a compile error). Multiple inheritance is supported safely via **Interfaces**.Java prevents this problem for classes by not supporting multiple class inheritance. However, Java supports multiple inheritance through interfaces. Since Java 8 introduced default methods, conflicting implementations can occur in interfaces as well.
+- Java resolves this by forcing the implementing class to explicitly override the conflicting method. We can also choose a particular interface's implementation using `InterfaceName.super.methodName()`.
+
+This resolves ambiguity at compile time.
 
 ---
 
