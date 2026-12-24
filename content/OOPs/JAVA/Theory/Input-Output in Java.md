@@ -1,8 +1,6 @@
 ---
 share: true
 ---
-
-
 - **Console I/O:** Reading input from the keyboard and writing output to the console screen 
 - **File I/O:** Reading from and writing to files on storage 
 - **Network I/O:** Exchanging data across the internet via API calls, client-server requests, and sockets 
@@ -30,13 +28,10 @@ Classic statement `System.out.println("Hello");` relies on three distinct Java c
 `PrintStream` Methods & Variants
 - **print()** **:** Outputs text to the console without appending a newline.
 - **printf()** **:** Prints formatted strings using format specifiers (e.g., for controlling decimal places).
-
-- **System.err** **:**
-- Another `static final PrintStream` variable declared in the `System` class[.
-- Used to output error messages
+- **System.err** **:**  Another `static final PrintStream` variable declared in the `System` class. Used to output error messages
 
 
-n Java, **all I/O operations are stream-based**
+In Java, **all I/O operations are stream-based**
 
 - **Definition:** A **stream** is an abstraction representing a **continuous flow of data** (similar to water flowing through a pipe)[
 - **Data Unit:** Low-level Java streams operate as a **stream of bytes** (where 1 byte = 8 bits)
@@ -104,9 +99,9 @@ To overcome byte-level reading bottlenecks and character encoding complexities, 
 ```
 // Step-by-step instantiation:
 InputStreamReader isr = new InputStreamReader(System.in);
- // Byte stream -&gt; Character stream
+ // Byte stream ->; Character stream
 BufferedReader br = new BufferedReader(isr);             
- // Character stream -&gt; Buffered character stream
+ // Character stream ->; Buffered character stream
 
 // Standard inline pattern:
 BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // [44]
