@@ -32,7 +32,7 @@ Rather than storing all data in a single monolithic memory space—which would c
 |   Thread-Specific (Per-Thread Memory)                                    |
 |   +----------------------------------+-------------------------------+   |
 |   |           Stack Memory           |     Program Counter (PC)      |   |
-|   |    (Stack Frames, Locals, LIFO)  |   (Current Instruction Address)|  |
+|   |    (Stack Frames, Locals, LIFO)  |  (Current Instruction Address)|   |
 |   +----------------------------------+-------------------------------+   |
 +--------------------------------------------------------------------------+
 ```
