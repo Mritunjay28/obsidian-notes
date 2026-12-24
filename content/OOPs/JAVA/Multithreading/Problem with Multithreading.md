@@ -42,7 +42,7 @@ Thread 1 (T1)                      Thread 2 (T2)                      Memory (co
 - **Non-Atomic Operations:**
     - Increment/decrement operations (`x++`, `x--`).
     - Compound assignments (`x += 5` or `x = x + 5`).
-    - **Check-Then-Act operations:** Conditionals where an action depends on a prior check (e.g., `if (balance &gt;= amount) { balance -= amount; }`). If a context switch occurs after the check passes, another thread can alter the state, causing invalid actions such as account balances dropping into negative values.
+    - **Check-Then-Act operations:** Conditionals where an action depends on a prior check (e.g., `if (balance >= amount) { balance -= amount; }`). If a context switch occurs after the check passes, another thread can alter the state, causing invalid actions such as account balances dropping into negative values.
     - **64-bit Writes on 32-bit JVMs (Edge Case):** 64-bit data types (`double`, `long`) can be written in two separate 32-bit operations by some JVMs, leaving them non-atomic unless declared `volatile` or synchronized.
 
 ### **2. The Visibility Problem**

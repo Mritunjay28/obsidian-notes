@@ -68,10 +68,10 @@ public class Main {
         Counter counter = new Counter();
 
         // Two threads accessing the same instance
-        Thread t1 = new Thread(() -&gt; {
+        Thread t1 = new Thread(() ->; {
             for (int i = 0; i &lt; 10000; i++) counter.increment();
         });
-        Thread t2 = new Thread(() -&gt; {
+        Thread t2 = new Thread(() ->; {
             for (int i = 0; i &lt; 10000; i++) counter.increment();
         });
 

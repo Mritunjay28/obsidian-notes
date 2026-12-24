@@ -51,7 +51,7 @@ public class Main {
 - **Concise Syntax:** Rather than declaring a separate class or using anonymous inner classes, developers can pass an inline lambda expression directly to the `Thread` constructor.
 
 ```
-Thread t1 = new Thread(() -&gt; {
+Thread t1 = new Thread(() -> {
     System.out.println("Thread is running via Lambda");
 });
 t1.start();
@@ -100,8 +100,8 @@ t1.run()    ──► Normal synchronous method call executed directly on curren
 When multiple threads (e.g., one printing even numbers and another printing odd numbers) are started concurrently, their console output interleaves unpredictably across executions.
 
 ```
-Run 1: T1(2) -&gt; T1(4) -&gt; T2(1) -&gt; T2(3) -&gt; T1(6) -&gt; T2(5)
-Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)
+Run 1: T1(2) -> T1(4) -> T2(1) -> T2(3) -> T1(6) -> T2(5)
+Run 2: T2(1) -> T2(3) -> T2(5) -> T1(2) -> T1(4) -> T2(7)
 ```
 
 This non-determinism stems from several factors outside developer control:
@@ -171,7 +171,7 @@ Thread states can be monitored at runtime using `thread.getState()`:
 ```
 public class LifecycleDemo {
     public static void main(String[] args) throws InterruptedException {
-        Thread t1 = new Thread(() -&gt; {
+        Thread t1 = new Thread(() -> {
             try {
                 // Thread performs work
                 System.out.println("Thread running: " +                                                                           Thread.currentThread().getName());

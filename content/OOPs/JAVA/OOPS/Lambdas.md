@@ -9,11 +9,11 @@ share: true
 #### **B. Why Lambdas Require a Single Abstract Method**
 - If an interface contained multiple abstract methods (e.g., `f1()` and `f2()`), the Java compiler would not know which method signature the anonymous lambda expression is attempting to implement. With exactly one abstract method, ambiguity is eliminated
 #### **C. Lambda Expression Syntax Variants**
-The general form is `(parameters) -&gt; expression` (where `-&gt;` represents "maps to" or "gives"):
-1. **Multiple Parameters**: `(a, b) -&gt; a + b
-2. **Single Parameter**: `x -&gt; x * x` (parentheses around the parameter are optional)
-3. **Zero Parameters**: `() -&gt; System.out.println("Hello")` (empty parentheses required)
-4. **Multi-line Block**: `(a, b) -&gt; { int sum = a + b; return sum; }` (curly braces and an explicit `return` keyword are mandatory when spanning multiple lines)
+The general form is `(parameters) ->; expression` (where `->;` represents "maps to" or "gives"):
+1. **Multiple Parameters**: `(a, b) ->; a + b
+2. **Single Parameter**: `x ->; x * x` (parentheses around the parameter are optional)
+3. **Zero Parameters**: `() ->; System.out.println("Hello")` (empty parentheses required)
+4. **Multi-line Block**: `(a, b) ->; { int sum = a + b; return sum; }` (curly braces and an explicit `return` keyword are mandatory when spanning multiple lines)
 #### **D. Target Typing & Context Deduction**
 - The Java compiler resolves variable types in lambdas automatically through **target typing** By inspecting the context (e.g., recognizing that `Collections.sort` on a `List.
 
