@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core-Java | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Core-Java">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link active" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Core-Java</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<h2 id="core-java-additional-interview-and-oa-notes">Core Java — Additional Interview and OA Notes</h2>
+<blockquote>
+<p>Java 17/21 baseline. Examples are independent, with standard imports assumed (<code>java.util.*</code>, <code>java.util.stream.*</code>, <code>java.util.function.*</code>, <code>java.io.*</code>, <code>java.nio.file.*</code>). Statements are normally placed in a method. ERROR lines are intentional teaching examples.</p>
+</blockquote>
+<h2 id="31-collections-framework">3.1 Collections Framework</h2>
+<h3 id="hierarchy">Hierarchy</h3>
+<p><pre><code>Iterable
+└── Collection
+    ├── List       → ArrayList, LinkedList, Vector
+    ├── Set        → HashSet, LinkedHashSet, SortedSet → NavigableSet → TreeSet
+    └── Queue      → PriorityQueue
+        └── Deque  → ArrayDeque, LinkedList
+Map (separate hierarchy)
+├── HashMap → LinkedHashMap
+├── SortedMap → NavigableMap → TreeMap
+├── Hashtable
+└── ConcurrentMap → ConcurrentHashMap</code></pre></p>
+<p>This is a selected hierarchy; Java 21 additionally provides SequencedCollection, SequencedSet and SequencedMap for well-defined encounter order. Map is not a Collection; <code>keySet()</code>, <code>values()</code> and <code>entrySet()</code> expose collection views.</p>
+<h3 id="comparison-table">Comparison table</h3>
+<p>Complexities refer to typical operations, not arbitrary ones; hash operations are expected average-case with well-distributed hashes. Ordered tree operations are O(log n). All ordinary implementations below are not thread-safe unless explicitly stated.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Important costs</th>
+<th>Order</th>
+<th>Duplicates</th>
+<th>Null support</th>
+<th>Thread-safe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ArrayList</td>
+<td>get/set O(1), append amortized O(1), middle insert/remove O(n), search O(n)</td>
+<td>index</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>LinkedList</td>
+<td>ends O(1), index/search O(n), iterator-position insert/remove O(1)</td>
+<td>index</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>HashSet</td>
+<td>add/contains/remove expected O(1)</td>
+<td>unspecified</td>
+<td>no</td>
+<td>one</td>
+<td>no</td>
+</tr>
+<tr>
+<td>LinkedHashSet</td>
+<td>expected O(1)</td>
+<td>insertion order (ordinary adds)</td>
+<td>no</td>
+<td>one</td>
+<td>no</td>
+</tr>
+<tr>
+<td>TreeSet</td>
+<td>add/contains/remove O(log n)</td>
+<td>comparator/natural</td>
+<td>no by comparison</td>
+<td>natural no; comparator may allow</td>
+<td>no</td>
+</tr>
+<tr>
+<td>HashMap</td>
+<td>get/put/remove expected O(1)</td>
+<td>unspecified</td>
+<td>unique keys; values may repeat</td>
+<td>one null key, null values</td>
+<td>no</td>
+</tr>
+<tr>
+<td>LinkedHashMap</td>
+<td>expected O(1)</td>
+<td>insertion or access</td>
+<td>unique keys</td>
+<td>same as HashMap</td>
+<td>no</td>
+</tr>
+<tr>
+<td>TreeMap</td>
+<td>get/put/remove O(log n)</td>
+<td>sorted keys</td>
+<td>unique by comparison</td>
+<td>null keys only with supporting comparator; null values yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>PriorityQueue</td>
+<td>offer/poll O(log n), peek O(1), contains/remove(Object) O(n)</td>
+<td>head by priority; iteration unspecified</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>ArrayDeque</td>
+<td>end add/remove amortized O(1), search O(n)</td>
+<td>deque order</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Hashtable</td>
+<td>get/put expected O(1)</td>
+<td>unspecified</td>
+<td>unique keys</td>
+<td>no null keys/values</td>
+<td>synchronized methods</td>
+</tr>
+<tr>
+<td>ConcurrentHashMap</td>
+<td>get/put expected O(1)</td>
+<td>unspecified</td>
+<td>unique keys</td>
+<td>no null keys/values</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="arraylist-internals">ArrayList internals</h3>
+<p>Resizable backing array with random access. When capacity is exhausted a larger array is allocated and references copied. Typical OpenJDK growth is roughly 1.5x, not an API promise. Inserting or deleting in the middle shifts elements. Capacity is allocated storage; size is number of elements. <code>ensureCapacity(n)</code> may reduce resizing; <code>trimToSize()</code> may reduce unused capacity.</p>
+<p><pre><code>List&lt;Integer&gt; xs = new ArrayList&lt;&gt;(List.of(10,20,30));
+xs.add(1,15); // [10,15,20,30]
+xs.set(0,5);  // [5,15,20,30]
+xs.remove(1); // [5,20,30]
+System.out.println(xs.get(0)); // 5</code></pre></p>
+<h3 id="linkedlist-internals">LinkedList internals</h3>
+<p>Doubly linked nodes store item, prev, next. No shifting/resizing; random index access traverses from nearer end. Deletion is O(1) once a node is located, but <code>remove(index)</code> must first traverse. Prefer ArrayList for indexed reads; ArrayDeque for general stack/queue operations, often with better locality.</p>
+<h3 id="hashmap-and-hashset">HashMap and HashSet</h3>
+<p>HashMap hashes the key, selects a bucket, then uses equality to distinguish entries. Modern OpenJDK HashMap uses lists and, under some collision conditions, red-black trees. Default initial capacity 16 (allocated lazily), load factor 0.75; a size exceeding threshold 12 normally triggers expansion for a 16-bucket map. Typical treeification threshold 8 and minimum capacity 64; smaller tables may resize instead. These are implementation details; logarithmic lookup is not guaranteed for every pathological key set. HashMap is not a CAS-based concurrent collection.</p>
+<p>HashSet stores elements as keys in an internal HashMap with a shared placeholder value. Logical duplicates require compatible <code>equals()</code> and <code>hashCode()</code>. Mutating key state involved in hashing after insertion can make an entry unreachable through normal lookup.</p>
+<p><pre><code>record Student(int roll) {}
+Set&lt;Student&gt; set = new HashSet&lt;&gt;();
+set.add(new Student(1));
+set.add(new Student(1));
+System.out.println(set.size()); // 1</code></pre></p>
+<p>A record with immutable components is useful as a key. Ordinary classes must implement equality correctly if logical duplicates are desired.</p>
+<h3 id="linkedhashset-linkedhashmap">LinkedHashSet / LinkedHashMap</h3>
+<p>These maintain linked encounter order in addition to hashing. A LinkedHashMap may be configured for access order, useful for an LRU cache (synchronization needed for concurrent use).</p>
+<p><pre><code>Map&lt;Integer,String&gt; m = new LinkedHashMap&lt;&gt;(16, 0.75f, true);
+m.put(1,&quot;A&quot;); m.put(2,&quot;B&quot;); m.get(1);
+System.out.println(m.keySet()); // [2, 1]</code></pre></p>
+<h3 id="treeset-and-treemap">TreeSet and TreeMap</h3>
+<p>Sorted collections implemented using ordered tree structure (TreeSet uses a NavigableMap; TreeMap uses a red-black tree). Natural ordering or supplied Comparator defines order and whether two keys/elements are equivalent (<code>compare == 0</code>). Ordering should be consistent with equals to satisfy the general collection contract.</p>
+<p><pre><code>NavigableSet&lt;Integer&gt; s = new TreeSet&lt;&gt;(List.of(10,20,30));
+System.out.println(s.lower(20));   // 10
+System.out.println(s.floor(20));   // 20
+System.out.println(s.ceiling(25)); // 30
+System.out.println(s.higher(20));  // 30</code></pre></p>
+<p>TreeMap offers analogous <code>lowerKey</code>, <code>floorKey</code>, <code>ceilingKey</code>, <code>higherKey</code>; subMap/headMap/tailMap return backed range views. <code>firstKey()</code> on an empty map throws NoSuchElementException.</p>
+<h3 id="priorityqueue">PriorityQueue</h3>
+<p>Binary heap ordered by natural order or comparator; default is min-heap. Only the head is guaranteed to be a least element under the chosen ordering. Iteration/printing does not guarantee sorted order.</p>
+<p><pre><code>PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+maxHeap.offer(10); maxHeap.offer(30); maxHeap.offer(20);
+while (!maxHeap.isEmpty()) System.out.print(maxHeap.poll()+&quot; &quot;);
+// 30 20 10</code></pre></p>
+<h3 id="arraydeque">ArrayDeque</h3>
+<p>Resizable array deque; supports both ends. Prefer over legacy Stack for LIFO, and generally over LinkedList for FIFO. No null elements. Empty <code>poll</code>/<code>peek</code> returns null; empty <code>remove</code>/<code>element</code>/<code>pop</code> throws.</p>
+<p><pre><code>Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+q.offerLast(1); q.offerLast(2);
+System.out.println(q.pollFirst()); // 1 (FIFO)
+q.push(9);
+System.out.println(q.pop()); // 9 (LIFO)</code></pre></p>
+<h3 id="hashtable-vs-hashmap-vs-concurrenthashmap">Hashtable vs HashMap vs ConcurrentHashMap</h3>
+<p>Hashtable is legacy, synchronized at method level and disallows null. HashMap is unsynchronized and permits null. ConcurrentHashMap supports concurrent reads and updates, forbids null to avoid ambiguity with absent mappings, and provides atomic per-key operations. Modern implementations use CAS and fine-grained synchronization (e.g. bucket locks), not the old fixed-segment design. Iterators are weakly consistent. Separate get and put do not form one atomic operation.</p>
+<p><pre><code>ConcurrentHashMap&lt;String,Integer&gt; counts = new ConcurrentHashMap&lt;&gt;();
+counts.merge(&quot;java&quot;,1,Integer::sum); // atomic update for key</code></pre></p>
+<h3 id="comparable-vs-comparator">Comparable vs Comparator</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Comparable<T></th>
+<th>Comparator<T></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural ordering defined by object type</td>
+<td>External/custom ordering</td>
+</tr>
+<tr>
+<td><code>compareTo(T other)</code></td>
+<td><code>compare(T a,T b)</code></td>
+</tr>
+<tr>
+<td>One natural order</td>
+<td>Multiple alternative orders</td>
+</tr>
+<tr>
+<td>Implemented in class</td>
+<td>Separate comparator or lambda</td>
+</tr>
+</tbody>
+</table></div>
+<p><pre><code>record Student(int id, int marks) implements Comparable&lt;Student&gt; {
+    public int compareTo(Student s) {
+        int c = Integer.compare(id,s.id);
+        return c != 0 ? c : Integer.compare(marks,s.marks);
+    }
+}
+Comparator&lt;Student&gt; byMarks = Comparator.comparingInt(Student::marks)
+        .reversed().thenComparingInt(Student::id);
+List&lt;Student&gt; xs = new ArrayList&lt;&gt;();
+xs.sort(byMarks);</code></pre></p>
+<p><code>compare(a,b)</code> must return negative, zero or positive (not necessarily -1/0/1); comparisons must be antisymmetric in sign and transitive. Use <code>Integer.compare(a,b)</code> instead of <code>a-b</code> because subtraction can overflow. Reverse only marks before appending ascending ID tie-break. A comparator returning zero for different objects may cause TreeSet/TreeMap to treat them as duplicates; ensure this is intentional.</p>
+<h3 id="iterator-vs-listiterator">Iterator vs ListIterator</h3>
+<p>Iterator: forward traversal, optional remove, <code>hasNext</code>, <code>next</code>, <code>forEachRemaining</code>. ListIterator: lists only, both directions, next/previous index, optional add/set/remove.</p>
+<p><pre><code>List&lt;Integer&gt; xs = new ArrayList&lt;&gt;(List.of(1,2,3,4));
+Iterator&lt;Integer&gt; it = xs.iterator();
+while (it.hasNext()) if (it.next()%2==0) it.remove();
+System.out.println(xs); // [1,3]
+xs.removeIf(x -&gt; x==1); // alternative</code></pre></p>
+<p>Ordinary iterators often fail fast on structural modification outside the iterator (ConcurrentModificationException), but detection is best-effort, not guaranteed. ArrayList.set is usually nonstructural. Concurrent collections may use weakly consistent or snapshot iterators.</p>
+<h3 id="collections-and-arrays-utilities">Collections and Arrays utilities</h3>
+<p><pre><code>List&lt;Integer&gt; xs = new ArrayList&lt;&gt;(List.of(3,1,2));
+Collections.sort(xs);             // [1,2,3]
+System.out.println(Collections.binarySearch(xs,2)); // 1
+Collections.reverse(xs);          // [3,2,1]
+Collections.swap(xs,0,2);          // [1,2,3]
+int[] arr = {3,1,2};
+Arrays.sort(arr);
+System.out.println(Arrays.binarySearch(arr,4)); // -4: -(insertionPoint+1)
+int[] copy = Arrays.copyOf(arr,5); // [1,2,3,0,0]
+System.out.println(Arrays.toString(copy));</code></pre></p>
+<p>Binary search requires sorted input according to the same ordering. With duplicates the exact matching index is unspecified. <code>Collections.sort</code>, <code>List.sort</code>, <code>Arrays.sort</code> on objects are stable; primitive sorting does not promise the same algorithm. Other helpers: min/max, frequency, shuffle, rotate, fill, <code>Arrays.equals</code>, <code>Arrays.deepEquals</code>.</p>
+<h3 id="factories-and-mutability-traps">Factories and mutability traps</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Size changes</th>
+<th>set existing element</th>
+<th>Nulls</th>
+<th>Backing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new ArrayList&lt;&gt;(...)</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>allowed</td>
+<td>independent list container</td>
+</tr>
+<tr>
+<td><code>Arrays.asList(array)</code></td>
+<td>no</td>
+<td>yes</td>
+<td>allowed</td>
+<td>original reference array</td>
+</tr>
+<tr>
+<td><code>List.of(...)</code> (Java 9+)</td>
+<td>no</td>
+<td>no</td>
+<td>rejected</td>
+<td>unmodifiable</td>
+</tr>
+<tr>
+<td><code>List.copyOf(list)</code> (Java 10+)</td>
+<td>no</td>
+<td>no</td>
+<td>rejected</td>
+<td>independent unmodifiable snapshot of references</td>
+</tr>
+<tr>
+<td><code>Collections.unmodifiableList(list)</code></td>
+<td>no through view</td>
+<td>no through view</td>
+<td>depends on backing</td>
+<td>live view</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Set.of(1,1)</code> and <code>Map.of(&quot;a&quot;,1,&quot;a&quot;,2)</code> throw IllegalArgumentException for duplicates; nulls rejected. Factory set/map iteration order is unspecified. <code>Arrays.asList(new int[]{1,2})</code> is a <code>List&lt;int[]&gt;</code> of size 1, not a list of two boxed integers.</p>
+<h3 id="oa-traps">OA traps</h3>
+<p><pre><code>List&lt;Integer&gt; a = new ArrayList&lt;&gt;(List.of(10,20,30));
+a.remove(1);                    // removes index 1: [10,30]
+a.remove(Integer.valueOf(10));  // removes value 10: [30]</code></pre></p>
+<p><pre><code>Set&lt;String&gt; s = new TreeSet&lt;&gt;(Comparator.comparingInt(String::length));
+s.add(&quot;ABC&quot;); s.add(&quot;XYZ&quot;); s.add(&quot;AB&quot;);
+System.out.println(s.size()); // 2; ABC and XYZ compare equal</code></pre></p>
+<p><pre><code>Map&lt;String,Integer&gt; m = new HashMap&lt;&gt;();
+m.putIfAbsent(&quot;a&quot;,1);           // inserts if absent or mapped to null
+m.putIfAbsent(&quot;a&quot;,9);           // unchanged
+m.computeIfAbsent(&quot;b&quot;,k -&gt; 2); // compute missing/null value
+m.merge(&quot;a&quot;,3,Integer::sum);   // a=4
+m.merge(&quot;a&quot;,1,(old,v)-&gt;null);  // removes a</code></pre></p>
+<p>Use <code>computeIfAbsent</code> for grouping: <code>map.computeIfAbsent(key,k -&gt; new ArrayList&lt;&gt;()).add(value)</code>. In a concurrent map this does not make mutations of an ordinary ArrayList thread-safe. Never assume HashMap iteration order or PriorityQueue traversal order.</p>
+<h2 id="32-generics-and-wildcards">3.2 Generics and Wildcards</h2>
+<p>Generics give compile-time type safety and reduce casts. <code>List&lt;String&gt;</code> accepts String; raw <code>List</code> discards much of that checking.</p>
+<h3 id="generic-method-interface-and-bounded-type">Generic method, interface and bounded type</h3>
+<p><pre><code>interface Repository&lt;T&gt; { T find(int id); }
+class Box&lt;T&gt; {
+    private T value;
+    void set(T value) { this.value=value; }
+    T get() { return value; }
+}
+static &lt;T&gt; T first(List&lt;T&gt; xs) { return xs.get(0); }
+static &lt;T extends Number&gt; double twice(T x) { return 2*x.doubleValue(); }
+static &lt;T extends Number &amp; Comparable&lt;T&gt;&gt; T max(T a,T b) {
+    return a.compareTo(b)&gt;=0 ? a : b;
+}</code></pre></p>
+<p>Type parameter appears before return type of a generic method. A bound can be a class followed by multiple interfaces, or multiple interfaces. At most one class bound, first. Use wrapper types (<code>Integer</code>) rather than primitive types (<code>int</code>) as ordinary generic type arguments.</p>
+<h3 id="invariance-vs-arrays">Invariance vs arrays</h3>
+<p><pre><code>List&lt;Integer&gt; a = new ArrayList&lt;&gt;();
+// List&lt;Number&gt; b = a; // ERROR
+List&lt;? extends Number&gt; c = a;
+// c.add(10); // ERROR (except null is type-allowed)
+Number[] nums = new Integer[2];
+// nums[0] = 3.5; // compiles but ArrayStoreException at runtime</code></pre></p>
+<p><code>List&lt;Integer&gt;</code> is not a subtype of <code>List&lt;Number&gt;</code>; otherwise inserting a Double would corrupt the integer list. Arrays are covariant and reified (runtime component type known), so unsafe writes are checked at runtime. Generics are invariant and mostly erased.</p>
+<h3 id="wildcards-and-pecs">Wildcards and PECS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Read type</th>
+<th>Write</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>List&lt;T&gt;</code></td>
+<td>T</td>
+<td>T</td>
+<td>exact known element type</td>
+</tr>
+<tr>
+<td><code>List&lt;?&gt;</code></td>
+<td>Object</td>
+<td>no non-null value</td>
+<td>unknown type</td>
+</tr>
+<tr>
+<td><code>List&lt;? extends Number&gt;</code></td>
+<td>Number</td>
+<td>no non-null value</td>
+<td>producer/read</td>
+</tr>
+<tr>
+<td><code>List&lt;? super Integer&gt;</code></td>
+<td>Object</td>
+<td>Integer or subtype</td>
+<td>consumer/write</td>
+</tr>
+</tbody>
+</table></div>
+<p>These rules describe compile-time permission; actual lists may prohibit mutation or null. An extends list is not necessarily immutable: remove/clear may still work.</p>
+<p><pre><code>static double sum(List&lt;? extends Number&gt; xs) {
+    double s=0; for (Number n : xs) s+=n.doubleValue(); return s;
+}
+static void addInts(List&lt;? super Integer&gt; xs) { xs.add(10); }
+static &lt;T&gt; void transfer(List&lt;? extends T&gt; src,List&lt;? super T&gt; dest) {
+    for (T x : src) dest.add(x);
+}</code></pre></p>
+<p>PECS = Producer Extends, Consumer Super. If the same collection both produces and consumes an exact type, use a type parameter where possible.</p>
+<h3 id="raw-types-and-heap-pollution">Raw types and heap pollution</h3>
+<p><pre><code>List&lt;String&gt; strings = new ArrayList&lt;&gt;();
+List raw = strings;
+raw.add(42); // unchecked warning
+// String x = strings.get(0); // ClassCastException</code></pre></p>
+<p>Heap pollution occurs when a variable of parameterized type refers to data that violates its type assumptions. Avoid raw types and unsafe casts. Generic varargs can also introduce pollution; <code>@SafeVarargs</code> is a promise of safe implementation, not a runtime fix.</p>
+<h3 id="type-erasure-and-bridge-methods">Type erasure and bridge methods</h3>
+<p>The compiler erases an unbounded type parameter to Object and a bounded parameter to its leftmost bound, inserts casts when needed, and may generate bridge methods to preserve polymorphism.</p>
+<p><pre><code>class Parent&lt;T&gt; { T get() { return null; } }
+class Child extends Parent&lt;String&gt; {
+    @Override String get() { return &quot;hello&quot;; }
+}</code></pre></p>
+<p>Conceptually the compiler generates a synthetic bridge <code>Object get()</code> in Child that calls the String-returning method, so erased polymorphic calls work. The bridge is bytecode, not a Java source overload you can write with return type alone.</p>
+<p><pre><code>// void f(List&lt;String&gt; xs) {}
+// void f(List&lt;Integer&gt; xs) {} // ERROR: same erasure List</code></pre></p>
+<p>Most runtime objects do not know concrete type arguments, but generic declaration signatures can remain in class metadata and be inspected through reflection. <code>new T()</code> is invalid because there is no known concrete constructor; use <code>Supplier&lt;T&gt;</code> or an explicit factory. <code>new T[10]</code> and <code>new List&lt;String&gt;[10]</code> are invalid because arrays require reified component types. <code>new List&lt;?&gt;[10]</code> is allowed. <code>obj instanceof List&lt;String&gt;</code> is generally invalid when the generic test cannot be checked at runtime; <code>obj instanceof List&lt;?&gt;</code> works.</p>
+<p><pre><code>static &lt;T&gt; T create(Supplier&lt;T&gt; factory) { return factory.get(); }
+StringBuilder s = create(StringBuilder::new);</code></pre></p>
+<h2 id="33-exception-handling">3.3 Exception Handling</h2>
+<h3 id="hierarchy_1">Hierarchy</h3>
+<p><pre><code>Object
+└── Throwable
+    ├── Error (unchecked) → OutOfMemoryError, StackOverflowError
+    └── Exception
+        ├── RuntimeException (unchecked)
+        │   ├── NullPointerException
+        │   ├── IllegalArgumentException
+        │   ├── ArithmeticException
+        │   └── IndexOutOfBoundsException
+        └── Other checked exceptions
+            ├── IOException → FileNotFoundException
+            ├── SQLException
+            └── InterruptedException</code></pre></p>
+<p>Checked exceptions must be caught or declared when they can escape a method. RuntimeException and Error subclasses are unchecked; Error is usually not a recoverable application condition. <code>throw</code> actually throws an exception; <code>throws</code> declares possible escaping exceptions.</p>
+<p><pre><code>class InvalidBalanceException extends Exception {
+    InvalidBalanceException(String msg) { super(msg); }
+}
+static void withdraw(int balance,int amount) throws InvalidBalanceException {
+    if (amount &gt; balance) throw new InvalidBalanceException(&quot;Insufficient funds&quot;);
+}</code></pre></p>
+<p>Extend Exception for checked, RuntimeException for unchecked. Preserve the cause when wrapping: <code>throw new IllegalStateException(&quot;Load failed&quot;, e);</code>.</p>
+<h3 id="multi-catch-and-catch-ordering">Multi-catch and catch ordering</h3>
+<p><pre><code>try {
+    Files.readString(Path.of(&quot;a.txt&quot;));
+    Integer.parseInt(&quot;abc&quot;);
+} catch (IOException | NumberFormatException e) {
+    System.out.println(e.getMessage());
+}</code></pre></p>
+<p>Multi-catch alternatives cannot be related by subclassing (IOException | FileNotFoundException invalid). Catch more specific classes before broader classes. A multi-catch parameter cannot be reassigned.</p>
+<h3 id="try-with-resources">try-with-resources</h3>
+<p><pre><code>try (BufferedReader br = Files.newBufferedReader(Path.of(&quot;data.txt&quot;))) {
+    System.out.println(br.readLine());
+} catch (IOException e) {
+    System.out.println(e.getMessage());
+}</code></pre></p>
+<p>Resources implement AutoCloseable. Closed automatically in reverse declaration order, even on ordinary exceptional exit. Java 9+ allows an existing final/effectively final resource variable. Closeable extends AutoCloseable, narrows close() to IOException and requires repeat close to have no effect; AutoCloseable permits broader checked exceptions and need not be idempotent.</p>
+<p><pre><code>class Resource implements AutoCloseable {
+    public void close() throws Exception { throw new Exception(&quot;close&quot;); }
+}
+try (Resource r = new Resource()) {
+    throw new Exception(&quot;body&quot;);
+} catch (Exception e) {
+    System.out.println(e.getMessage()); // body
+    System.out.println(e.getSuppressed()[0].getMessage()); // close
+}</code></pre></p>
+<p>The body exception remains primary; closing exceptions are suppressed. If the body succeeds, a close exception can become primary. <code>getCause()</code> is for exception chaining; <code>getSuppressed()</code> is for additional exceptions suppressed by resource cleanup or explicit suppression.</p>
+<h3 id="finally-and-return-traps">finally and return traps</h3>
+<p><pre><code>static int a() {
+    int x=10;
+    try { return x; } finally { x=20; }
+} // returns 10
+static int b() {
+    try { return 10; } finally { return 20; }
+} // returns 20
+static StringBuilder c() {
+    StringBuilder s=new StringBuilder(&quot;A&quot;);
+    try { return s; } finally { s.append(&quot;B&quot;); }
+} // returns reference to object now containing AB</code></pre></p>
+<p>Return expression evaluated before finally. A return or throw in finally overrides the pending return/exception; avoid it. Finally ordinarily runs even after return/throw, but JVM termination (System.exit/halt), process kill, power loss, or nonterminating execution can prevent it. Catch may itself throw; finally still runs normally.</p>
+<h3 id="constructors-overriding-and-threads">Constructors, overriding and threads</h3>
+<p>Constructors may throw checked exceptions; construction then fails and the <code>new</code> expression does not yield an object. Superclass checked exceptions must be handled according to constructor rules (often declared by the subclass constructor). Overrides cannot add broader/new checked exceptions than allowed by the overridden declaration; unchecked exceptions can be added.</p>
+<p><code>Runnable.run()</code> cannot declare checked exceptions; handle them internally. <code>Callable.call()</code> can throw checked exceptions, delivered by <code>Future.get()</code> as ExecutionException with cause. Uncaught exception in an ordinary thread terminates that thread, not necessarily the whole JVM. <code>setUncaughtExceptionHandler</code> can record it. Interrupt handling usually propagates InterruptedException or restores the flag with <code>Thread.currentThread().interrupt()</code> if propagation is not possible.</p>
+<h2 id="34-streams-api-and-optional">3.4 Streams API and Optional</h2>
+<p>A stream processes data through a source → intermediate operations → terminal operation. It does not store elements itself. Intermediate stages are lazy; a consumed stream cannot be reused. Use non-interfering, usually stateless functions.</p>
+<p><pre><code>List&lt;Integer&gt; nums = List.of(5,1,2,2,4,3);
+List&lt;Integer&gt; result = nums.stream().filter(x-&gt;x%2==0)
+        .map(x-&gt;x*x).distinct().sorted().toList();
+System.out.println(result); // [4,16]</code></pre></p>
+<h3 id="common-operations-with-examples">Common operations with examples</h3>
+<p>Assume <code>nums = List.of(5,1,2,2,4,3)</code>; use a fresh stream on each line.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filter</td>
+<td><code>nums.stream().filter(x-&gt;x&gt;3).toList()</code></td>
+<td>[5,4]</td>
+</tr>
+<tr>
+<td>map</td>
+<td><code>nums.stream().map(x-&gt;x*2).toList()</code></td>
+<td>[10,2,4,4,8,6]</td>
+</tr>
+<tr>
+<td>flatMap</td>
+<td><code>Stream.of(List.of(1,2),List.of(3)).flatMap(List::stream).toList()</code></td>
+<td>[1,2,3]</td>
+</tr>
+<tr>
+<td>sorted</td>
+<td><code>nums.stream().sorted().toList()</code></td>
+<td>[1,2,2,3,4,5]</td>
+</tr>
+<tr>
+<td>distinct</td>
+<td><code>nums.stream().distinct().toList()</code></td>
+<td>[5,1,2,4,3]</td>
+</tr>
+<tr>
+<td>limit</td>
+<td><code>nums.stream().limit(2).toList()</code></td>
+<td>[5,1]</td>
+</tr>
+<tr>
+<td>skip</td>
+<td><code>nums.stream().skip(2).toList()</code></td>
+<td>[2,2,4,3]</td>
+</tr>
+<tr>
+<td>peek</td>
+<td><code>nums.stream().peek(System.out::println).forEach(x-&gt;{})</code></td>
+<td>debugging side effects, not reliable business logic</td>
+</tr>
+<tr>
+<td>reduce</td>
+<td><code>nums.stream().reduce(0,Integer::sum)</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td>count</td>
+<td><code>nums.stream().count()</code></td>
+<td>6L</td>
+</tr>
+<tr>
+<td>min</td>
+<td><code>nums.stream().min(Integer::compare)</code></td>
+<td>Optional[1]</td>
+</tr>
+<tr>
+<td>max</td>
+<td><code>nums.stream().max(Integer::compare)</code></td>
+<td>Optional[5]</td>
+</tr>
+<tr>
+<td>findFirst</td>
+<td><code>nums.stream().findFirst()</code></td>
+<td>Optional[5]</td>
+</tr>
+<tr>
+<td>findAny</td>
+<td><code>nums.stream().findAny()</code></td>
+<td>some element, not specified</td>
+</tr>
+<tr>
+<td>anyMatch</td>
+<td><code>nums.stream().anyMatch(x-&gt;x&gt;4)</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td>allMatch</td>
+<td><code>nums.stream().allMatch(x-&gt;x&gt;0)</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td>noneMatch</td>
+<td><code>nums.stream().noneMatch(x-&gt;x&lt;0)</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td>collect</td>
+<td><code>nums.stream().collect(Collectors.toSet())</code></td>
+<td>set of distinct values, order unspecified</td>
+</tr>
+<tr>
+<td>toList</td>
+<td><code>nums.stream().toList()</code></td>
+<td>unmodifiable list in encounter order (Java 16+)</td>
+</tr>
+<tr>
+<td>groupingBy</td>
+<td><code>nums.stream().collect(Collectors.groupingBy(x-&gt;x%2))</code></td>
+<td>even/odd groups</td>
+</tr>
+<tr>
+<td>partitioningBy</td>
+<td><code>nums.stream().collect(Collectors.partitioningBy(x-&gt;x%2==0))</code></td>
+<td>true:[2,2,4], false:[5,1,3]</td>
+</tr>
+<tr>
+<td>toMap</td>
+<td><code>nums.stream().collect(Collectors.toMap(x-&gt;x,x-&gt;1,Integer::sum))</code></td>
+<td>frequency map</td>
+</tr>
+</tbody>
+</table></div>
+<p>Primitive streams avoid boxing: <code>IntStream.range(1,5).sum()</code> = 10; <code>rangeClosed(1,5).sum()</code> = 15; <code>nums.stream().mapToInt(Integer::intValue).average()</code> = OptionalDouble[2.8333...]. Use LongStream/DoubleStream for other primitives. <code>.boxed()</code> turns primitive stream into object stream.</p>
+<h3 id="lazy-execution-and-short-circuiting">Lazy execution and short-circuiting</h3>
+<p><pre><code>Stream&lt;Integer&gt; s = List.of(1,2,3,4).stream().filter(x -&gt; {
+    System.out.println(x); return x%2==0;
+});
+// no prints before terminal operation
+System.out.println(s.count()); // prints 1,2,3,4 then 2</code></pre></p>
+<p>However, <code>List.of(1,2,3).stream().peek(System.out::println).count()</code> may print no elements; count may use known size and skip intermediate stages that do not affect it. Never rely on peek side effects. See <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#count()">Stream API count</a>.</p>
+<p><code>findFirst</code>, <code>findAny</code>, <code>anyMatch</code>, <code>allMatch</code>, <code>noneMatch</code>, <code>limit</code> can short-circuit. <code>filter/map</code> are stateless; <code>distinct/sorted</code> are stateful. <code>sorted</code> typically needs all input before output, making it unsuitable before a limit on infinite input. <code>allMatch</code> and <code>noneMatch</code> are true on empty stream, <code>anyMatch</code> false.</p>
+<p><code>reduce(identity, accumulator)</code> uses a neutral identity and associative operation, especially important for parallel streams. <code>collect</code> is mutable reduction. Do not mutate a shared ArrayList from a parallel stream; use collectors. Parallel streams may be slower for small workloads, blocking I/O or ordered/stateful tasks, and generally share the common ForkJoinPool. <code>forEachOrdered</code> preserves encounter order; ordinary parallel <code>forEach</code> need not.</p>
+<p><code>Collectors.toList()</code> makes no guarantee of concrete type or mutability; <code>Stream.toList()</code> is unmodifiable; use <code>Collectors.toCollection(ArrayList::new)</code> for explicitly mutable list. <code>Collectors.toMap</code> without merge function throws on duplicate keys. Use explicit merge function and optionally map supplier.</p>
+<h3 id="optional">Optional</h3>
+<p>Represents possibly absent value, not a replacement for every null field or method parameter.</p>
+<p><pre><code>Optional&lt;String&gt; opt = Optional.ofNullable(null);
+System.out.println(opt.orElse(&quot;unknown&quot;));
+String a = opt.orElseGet(() -&gt; &quot;computed&quot;);
+int len = Optional.of(&quot;Java&quot;).map(String::length).orElse(0); // 4</code></pre></p>
+<p><code>of(x)</code> rejects null; <code>ofNullable(x)</code> accepts null; <code>empty()</code> creates absent. <code>isPresent/isEmpty</code>, <code>ifPresent</code>, <code>ifPresentOrElse</code>, <code>filter</code>, <code>map</code>, <code>flatMap</code>, <code>orElseThrow</code>. <code>orElse(expensive())</code> evaluates the argument even when present; <code>orElseGet(supplier)</code> runs supplier only when absent. <code>map</code> wraps result, null becomes empty; <code>flatMap</code> expects function returning Optional and avoids nested Optional. <code>get()</code> without presence may throw NoSuchElementException.</p>
+<h3 id="six-interview-stream-problems">Six interview stream problems</h3>
+<p><pre><code>record Employee(int id, String name, String dept, int salary) {}
+List&lt;Employee&gt; employees = List.of(
+    new Employee(1,&quot;A&quot;,&quot;IT&quot;,80), new Employee(2,&quot;B&quot;,&quot;HR&quot;,60),
+    new Employee(3,&quot;C&quot;,&quot;IT&quot;,80), new Employee(4,&quot;D&quot;,&quot;HR&quot;,70));
+List&lt;Integer&gt; data = List.of(1,2,2,3,3,3);
+
+// 1. Frequency map
+Map&lt;Integer,Long&gt; freq = data.stream().collect(
+    Collectors.groupingBy(Function.identity(),Collectors.counting()));
+// {1=1,2=2,3=3} (order unspecified)
+
+// 2. Second highest DISTINCT salary
+Optional&lt;Integer&gt; second = employees.stream().map(Employee::salary)
+    .distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst();
+// Optional[70]; empty if fewer than two distinct salaries
+
+// 3. Group by department
+Map&lt;String,List&lt;Employee&gt;&gt; byDept = employees.stream().collect(
+    Collectors.groupingBy(Employee::dept));
+
+// 4. Salary descending, ID ascending
+List&lt;Employee&gt; sorted = employees.stream().sorted(
+    Comparator.comparingInt(Employee::salary).reversed()
+        .thenComparingInt(Employee::id)).toList();
+// IDs [1,3,4,2]
+
+// 5. Find distinct duplicates
+List&lt;Integer&gt; duplicates = freq.entrySet().stream()
+    .filter(e-&gt;e.getValue()&gt;1).map(Map.Entry::getKey).sorted().toList();
+// [2,3]
+
+// 6. Flatten nested lists
+List&lt;List&lt;Integer&gt;&gt; nested = List.of(List.of(1,2),List.of(3,4));
+List&lt;Integer&gt; flat = nested.stream().flatMap(List::stream).toList();
+// [1,2,3,4]</code></pre></p>
+<h2 id="35-lambdas-advanced-topics">3.5 Lambdas — advanced topics</h2>
+<p>A lambda is a target-typed expression implementing a functional interface. Its type depends on the assignment or invocation context.</p>
+<p><pre><code>Predicate&lt;String&gt; p = s -&gt; s.length()&gt;3;
+Function&lt;String,Integer&gt; len = String::length;
+IntPredicate even = x -&gt; x%2==0; // avoids boxing
+IntUnaryOperator square = x -&gt; x*x;
+BiFunction&lt;Integer,Integer,Integer&gt; add = Integer::sum;</code></pre></p>
+<p>The same lambda shape may match multiple overloads, causing ambiguity; explicit cast or parameter types can disambiguate. A lambda cannot be assigned directly to Object without a functional-interface target. Generic functional interfaces such as <code>Function&lt;T,R&gt;</code> express reusable type-safe behavior.</p>
+<p><pre><code>int limit = 10;
+Predicate&lt;Integer&gt; pred = x -&gt; x&gt;limit;
+// limit++; // ERROR: captured local must be effectively final
+List&lt;Integer&gt; out = new ArrayList&lt;&gt;();
+Consumer&lt;Integer&gt; c = x -&gt; out.add(x); // captured reference, mutable object</code></pre></p>
+<p>Effectively final means assigned once, without explicit final necessarily. Fields may be read and written by lambdas; usual thread-safety rules apply. A closure captures local values/references needed later. <code>this</code> inside lambda is enclosing <code>this</code>, unlike anonymous class. Lambda object identity is unspecified; don't use lambda instances as reliable identity locks.</p>
+<p>Checked exceptions must fit target SAM's throws clause. <code>Runnable</code> and <code>Function</code> do not allow arbitrary checked exceptions; <code>Callable&lt;V&gt;</code> allows Exception. Wrap/handle or define a functional interface declaring the checked exception.</p>
+<p><pre><code>@FunctionalInterface
+interface IOFunction&lt;T,R&gt; { R apply(T x) throws IOException; }
+IOFunction&lt;Path,String&gt; read = Files::readString;</code></pre></p>
+<h2 id="36-strings-advanced-interview-rules">3.6 Strings — advanced interview rules</h2>
+<h3 id="pool-intern-and-constant-expressions">Pool, intern and constant expressions</h3>
+<p><pre><code>String a = &quot;java&quot;;
+String b = new String(&quot;java&quot;);
+System.out.println(a==b);       // false
+System.out.println(a.equals(b)); // true
+System.out.println(a==b.intern()); // true
+final String x = &quot;ja&quot;;
+String y = &quot;ja&quot;;
+System.out.println(a==(x+&quot;va&quot;)); // true: constant expression
+System.out.println(a==(y+&quot;va&quot;)); // false: nonconstant concatenation</code></pre></p>
+<p><code>intern()</code> returns canonical equal String from pool (or installs the receiver if no equal pooled string exists). A final variable is a compile-time constant only if primitive/String type and initialized with a constant expression. <code>final String z = new String(&quot;ja&quot;)</code> is not one. Assigning references copies a reference during execution, not compile-time string interning.</p>
+<p><pre><code>System.out.println(1+2+&quot;3&quot;); // 33
+System.out.println(&quot;1&quot;+2+3); // 123
+System.out.println(&quot;1&quot;+(2+3)); // 15</code></pre></p>
+<p><code>+</code> is left-associative; before a String operand, numeric addition applies. Since Java 9 javac commonly uses invokedynamic for nonconstant concatenation; avoid assuming every expression explicitly uses StringBuilder.</p>
+<h3 id="stringbuilder-vs-string">StringBuilder vs String</h3>
+<p><pre><code>StringBuilder a = new StringBuilder(&quot;hi&quot;), b = new StringBuilder(&quot;hi&quot;);
+System.out.println(a.equals(b)); // false: identity equality
+System.out.println(a.toString().equals(b.toString())); // true
+StringBuilder sb = new StringBuilder();
+System.out.println(sb.length()); // 0
+System.out.println(sb.capacity()); // 16 (default)
+sb.append(&quot;abc&quot;);
+System.out.println(sb.length()); // 3</code></pre></p>
+<p>Length is used character count; capacity is allocated character capacity. <code>ensureCapacity</code>, <code>setLength</code>, <code>append</code>, <code>insert</code>, <code>delete</code>, <code>reverse</code> useful. StringBuffer synchronizes individual methods; StringBuilder does not. StringBuilder's natural ordering (compareTo, Java 11+) is content-based and inconsistent with equals.</p>
+<h3 id="immutability-and-storage">Immutability and storage</h3>
+<p>String is final and cannot have its contents changed through its API. Benefits: safe sharing, stable hash keys, pooling, fewer mutable-data security risks. Not a secure secret container by itself: Strings cannot be erased explicitly and may remain in memory. Modern OpenJDK substring normally copies relevant storage rather than retaining the original backing array; old JVM versions behaved differently. <code>substring(begin,end)</code> uses inclusive begin and exclusive end, checks bounds.</p>
+<p>Compact Strings (OpenJDK Java 9+) commonly store text internally in byte[] plus coder flag (Latin-1 for compatible text, UTF-16 otherwise); public String indexing remains UTF-16 code units. This is implementation detail, not an API contract.</p>
+<p><pre><code>StringJoiner j = new StringJoiner(&quot;, &quot;,&quot;[&quot;,&quot;]&quot;);
+j.add(&quot;A&quot;).add(&quot;B&quot;);
+System.out.println(j); // [A, B]
+System.out.println(String.join(&quot;-&quot;,&quot;a&quot;,&quot;b&quot;)); // a-b</code></pre></p>
+<p>String switch compares by string content; traditional switch on null throws NPE (modern Java 21 switch can explicitly handle null in supported contexts). <code>switch</code> expressions can return a value. String comparison is case-sensitive unless explicitly using case-insensitive methods.</p>
+<h3 id="unicode">Unicode</h3>
+<p><pre><code>String s = &quot;😀&quot;;
+System.out.println(s.length()); // 2 UTF-16 code units
+System.out.println(s.codePointCount(0,s.length())); // 1 code point
+System.out.println(s.codePointAt(0)); // 128512</code></pre></p>
+<p><code>char</code> is a 16-bit UTF-16 code unit, not necessarily a whole Unicode character. Supplementary code points use surrogate pairs; <code>codePoints()</code> iterates code points. A user-perceived grapheme can contain multiple code points.</p>
+<h2 id="37-primitive-and-wrapper-classes">3.7 Primitive and Wrapper Classes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>primitive</th>
+<th>wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>byte</td>
+<td>Byte</td>
+</tr>
+<tr>
+<td>short</td>
+<td>Short</td>
+</tr>
+<tr>
+<td>int</td>
+<td>Integer</td>
+</tr>
+<tr>
+<td>long</td>
+<td>Long</td>
+</tr>
+<tr>
+<td>float</td>
+<td>Float</td>
+</tr>
+<tr>
+<td>double</td>
+<td>Double</td>
+</tr>
+<tr>
+<td>char</td>
+<td>Character</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>Boolean</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wrapper objects are immutable. Boxing converts primitive to wrapper, unboxing wrapper to primitive. Null unboxing throws NullPointerException.</p>
+<p><pre><code>Integer x = null;
+// int y = x; // NPE
+Integer a=127,b=127;
+System.out.println(a==b); // true: required boxing identity for these constants
+Integer c=200,d=200;
+System.out.println(c==d); // typically false, may be true with larger cache
+System.out.println(c.equals(d)); // true
+System.out.println(c==200); // true: unboxing
+System.out.println(Integer.valueOf(1).equals(Long.valueOf(1))); // false</code></pre></p>
+<p>Required identity for boxing certain constant expressions: true/false, char U+0000..U+007F, integral values -128..127 (byte/short/int/long). Implementations may cache more. Float/Double do not have analogous guaranteed identity cache. Do not use wrapper <code>==</code> to compare values between wrapper references.</p>
+<p><pre><code>int n = Integer.parseInt(&quot;42&quot;); // primitive
+Integer o = Integer.valueOf(&quot;42&quot;); // wrapper
+int hex = Integer.parseInt(&quot;ff&quot;,16); // 255</code></pre></p>
+<p>Invalid or out-of-range string → NumberFormatException.</p>
+<h3 id="numeric-promotion-and-overflow">Numeric promotion and overflow</h3>
+<p><pre><code>byte a=10,b=20;
+int c=a+b; // promoted to int
+// byte d=a+b; // ERROR
+byte z=127;
+z++; // -128: implicit narrowing in increment
+System.out.println(Integer.MAX_VALUE+1); // -2147483648
+System.out.println(Integer.MIN_VALUE-1); // 2147483647
+// Math.addExact(Integer.MAX_VALUE,1); // ArithmeticException</code></pre></p>
+<p>Binary numeric promotion: double &gt; float &gt; long &gt; int; byte/short/char usually promote to int. Integer overflow wraps modulo 2^width for arithmetic operators. <code>long x = 100000 * 100000;</code> overflows in int before widening; use <code>100000L * 100000</code>.</p>
+<p><pre><code>double inf = 1.0/0.0;
+double nan = 0.0/0.0;
+System.out.println(inf); // Infinity
+System.out.println(nan==nan); // false
+System.out.println(Double.isNaN(nan)); // true
+System.out.println(Double.valueOf(nan).equals(Double.valueOf(nan))); // true</code></pre></p>
+<p>Floating-point division by zero may yield +/-Infinity or NaN; integer division by zero throws ArithmeticException. Double.equals distinguishes +0.0 and -0.0 although primitive <code>==</code> treats them equal; wrapper NaNs compare equal via equals.</p>
+<p>Overload trap: <code>f(long)</code> wins over <code>f(Integer)</code> for int literal; <code>f(Integer)</code> wins for Integer reference. <code>f(Long)</code> alone cannot accept int literal by implicit widening then boxing. See Advanced OOP overload resolution.</p>
+<h2 id="38-jvm-architecture-and-memory-management">3.8 JVM Architecture and Memory Management</h2>
+<h3 id="classloaders-and-lifecycle">Classloaders and lifecycle</h3>
+<p><pre><code>Bootstrap loader (core Java, represented by null in getClassLoader())
+        ↑ parent
+Platform loader (platform libraries)
+        ↑ parent
+Application/system loader (application classes)</code></pre></p>
+<p>Typical parent delegation: check already loaded → ask parent → find class locally if parent cannot. Custom classloaders may use different delegation strategies. A class is identified by binary name + defining loader; same name loaded by different loaders may be different types.</p>
+<p>Class lifecycle: <strong>loading → linking → initialization</strong>. Loading obtains bytecode and creates Class representation. Linking verifies bytecode, prepares static storage/default values, resolves symbolic references (may be lazy). Initialization executes static initializers and nonconstant static field initializations, once per class initialization. Superclasses initialize first (with applicable interface rules). Active uses include new, certain static member accesses, and Class.forName with initialization enabled. Reading a compile-time constant may not initialize its declaring class.</p>
+<p><pre><code>class A {
+    static final int X=10;
+    static int Y=20;
+    static { System.out.println(&quot;init&quot;); }
+}
+System.out.println(A.X); // 10; no initialization solely from this use
+System.out.println(A.Y); // init, then 20</code></pre></p>
+<h3 id="jvm-runtime-data-areas">JVM runtime data areas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Shared?</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heap</td>
+<td>shared</td>
+<td>objects and arrays, GC managed</td>
+</tr>
+<tr>
+<td>Method area</td>
+<td>shared</td>
+<td>class metadata, runtime constant pools, method data (logical JVM concept)</td>
+</tr>
+<tr>
+<td>Java VM stack</td>
+<td>per thread</td>
+<td>stack frames for method calls</td>
+</tr>
+<tr>
+<td>PC register</td>
+<td>per thread</td>
+<td>execution location for current nonnative method</td>
+</tr>
+<tr>
+<td>Native method stack</td>
+<td>per thread where used</td>
+<td>native execution</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each frame contains local-variable array, operand stack, and linkage to runtime constant pool. Java local references may be in frames; referenced objects generally reside on heap in the JVM model, but optimization may eliminate physical allocations. Stack frame lifetime normally ends on method return or exception.</p>
+<p>HotSpot PermGen (older than Java 8) stored class metadata in a special memory region; Java 8+ Metaspace allocates much class metadata from native memory. Method area is specification abstraction, not exactly identical to Metaspace. Class objects and interned strings are heap objects in modern HotSpot.</p>
+<h3 id="jit-and-escape-analysis">JIT and escape analysis</h3>
+<p>JVM may interpret bytecode initially and compile hot code to optimized native machine code. HotSpot tiered compilation uses profiling and different optimization levels. Inlining, escape analysis, scalar replacement and lock elimination may improve performance. Escape analysis determines whether an object escapes method/thread context; it does not guarantee stack allocation. JIT can deoptimize if assumptions change. Avoid benchmarks without warm-up; JMH is preferred for serious microbenchmarks.</p>
+<h3 id="stackoverflowerror-vs-outofmemoryerror">StackOverflowError vs OutOfMemoryError</h3>
+<p>StackOverflowError typically from excessive recursion/stack depth. OutOfMemoryError when JVM cannot allocate required memory/resource, e.g. Java heap, Metaspace, direct memory, native thread creation. Do not assume all OOME means heap exhausted.</p>
+<h3 id="gc-roots-and-memory-leaks">GC roots and memory leaks</h3>
+<p><pre><code>GC roots (live thread stacks, static references via live classes, JNI etc.)
+        ↓
+Reachable objects → retained
+Unreachable objects → eligible for reclamation</code></pre></p>
+<p>Unreachable cycles can be collected; Java GC is not simple reference counting. Strong reachable references prevent ordinary reclamation. Soft/weak/phantom references have different policies; weakly reachable objects may have references cleared by GC, not guaranteed at a specific time. Phantom references with ReferenceQueue can aid post-mortem cleanup tracking; Cleaner is not a deterministic resource-management substitute. Use try-with-resources for files/sockets.</p>
+<p>Memory leak examples: unbounded static cache, listener never removed, ThreadLocal retained in pooled worker threads, retained classloader through thread/context/class metadata references. Class unloading requires the defining loader and its classes to become eligible (implementation/collector dependent). Diagnose with heap dumps, retained size, dominators and reference paths; bound caches and release listeners, call ThreadLocal.remove() in finally.</p>
+<p><code>System.gc()</code> requests best effort; it does not force immediate collection or guarantee reclaiming a particular object. Garbage collectors such as G1/ZGC differ in implementation. Object lifetime is based on reachability, not variable scope alone or composition ownership. <code>finalize()</code> is deprecated for removal; do not use for resource cleanup.</p>
+<h2 id="39-java-inputoutput">3.9 Java Input/Output</h2>
+<h3 id="byte-vs-character-streams">Byte vs character streams</h3>
+<p><pre><code>InputStream / OutputStream (bytes)
+    FileInputStream, FileOutputStream
+    BufferedInputStream, BufferedOutputStream
+    ObjectInputStream, ObjectOutputStream
+Reader / Writer (characters)
+    FileReader, FileWriter
+    BufferedReader, BufferedWriter
+    InputStreamReader, OutputStreamWriter (bridges bytes ↔ characters)</code></pre></p>
+<p>Byte streams for binary data (images etc.), character streams for text using a charset. Explicit UTF-8 avoids platform-dependent encoding assumptions. Buffered streams reduce underlying I/O calls.</p>
+<p><pre><code>try (BufferedReader br = new BufferedReader(new InputStreamReader(
+        System.in, java.nio.charset.StandardCharsets.UTF_8))) {
+    int n = Integer.parseInt(br.readLine().trim());
+    System.out.println(n);
+}</code></pre></p>
+<p>Closing this reader also closes System.in; only do so when finished with global input. Scanner is convenient tokenization/parsing, often slower than BufferedReader with manual token parsing. <code>nextInt()</code> then <code>nextLine()</code> may consume remaining line (possibly empty), not the next intended line. <code>readLine()</code> returns null at EOF.</p>
+<h3 id="serialization">Serialization</h3>
+<p>Convert object graph to bytes and reconstruct it later using ObjectOutputStream/ObjectInputStream (Java native serialization). Class implements Serializable; default serialization includes nonstatic nontransient instance fields. Referenced objects must be serializable unless excluded or specially handled. It preserves graph references. Non-serializable superclass's accessible no-arg constructor runs during ordinary Serializable deserialization; serializable constructors generally do not (records and Externalizable differ).</p>
+<p><pre><code>class Student implements Serializable {
+    private static final long serialVersionUID=1L;
+    int roll;
+    String name;
+    transient String password;
+    Student(int roll,String name,String password) {
+        this.roll=roll; this.name=name; this.password=password;
+    }
+}
+try (ObjectOutputStream out = new ObjectOutputStream(
+        Files.newOutputStream(Path.of(&quot;student.ser&quot;)))) {
+    out.writeObject(new Student(1,&quot;A&quot;,&quot;secret&quot;));
+}
+try (ObjectInputStream in = new ObjectInputStream(
+        Files.newInputStream(Path.of(&quot;student.ser&quot;)))) {
+    Student s = (Student)in.readObject();
+    System.out.println(s.password); // null (default deserialization)
+}</code></pre></p>
+<p><code>serialVersionUID</code> identifies serialization version compatibility; mismatch can throw InvalidClassException. Explicit ID helps control evolution but cannot make incompatible changes safe. Never deserialize untrusted native Java data without robust controls; prefer structured formats and validation for backend APIs. <code>transient</code> is not encryption.</p>
+<h3 id="nio-path-and-files">NIO Path and Files</h3>
+<p><pre><code>Path p = Path.of(&quot;data.txt&quot;);
+Files.writeString(p,&quot;Hello\n&quot;);
+String text = Files.readString(p);
+try (Stream&lt;String&gt; lines = Files.lines(p)) {
+    System.out.println(lines.count());
+}
+System.out.println(Files.exists(p));</code></pre></p>
+<p>Path represents filesystem path, Files supplies static operations: createDirectories, copy, move, deleteIfExists, size, list, walk, readAllLines. Streams from Files.lines/list/walk require closing. For large files prefer streaming instead of loading everything into memory. NIO channels/buffers support more advanced I/O (ByteBuffer, FileChannel); not every NIO operation is nonblocking.</p>
+<p><code>flush()</code> pushes buffered data to underlying stream but does not close it or guarantee durable disk write; <code>close()</code> releases resources and output streams/writers usually flush pending data. try-with-resources makes cleanup reliable on ordinary exceptions.</p>
+<h2 id="quick-revision-frequently-missed-oa-answers">Quick revision — frequently missed OA answers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can List<Integer> be assigned to List<Number>?</td>
+<td>No, generic invariance</td>
+</tr>
+<tr>
+<td>Can <code>List&lt;? extends Number&gt;</code> accept Integer?</td>
+<td>No non-null insertion through that reference</td>
+</tr>
+<tr>
+<td>What does compareTo=0 mean to TreeSet?</td>
+<td>Duplicate by ordering</td>
+</tr>
+<tr>
+<td>Is HashMap iterator fail-fast guaranteed?</td>
+<td>No, best effort</td>
+</tr>
+<tr>
+<td>Does PriorityQueue iteration give sorted values?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Does <code>finally</code> return override try return?</td>
+<td>Yes; avoid finally return</td>
+</tr>
+<tr>
+<td>Can a stream be reused?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Does count always execute peek?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Is <code>Stream.toList()</code> mutable?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Does <code>Integer a=200,b=200</code> always give a!=b?</td>
+<td>Not guaranteed</td>
+</tr>
+<tr>
+<td>Does System.gc force reclamation?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Is a transient field automatically encrypted?</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reference-reading">Reference reading</h2>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/doc-files/coll-overview.html">Collections Framework overview</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html">Stream API</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html">Stream package</a></li>
+<li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html">JLS types and generics</a></li>
+<li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html">JLS exceptions</a></li>
+<li><a href="https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html">JVM specification runtime areas</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/index.html">Java 21 API</a></li>
+</ul>
+<nav class="note-nav"><a class="prev" href="/n/oops/advanced-oop/"><span>Previous</span>Advanced-OOP</a><a class="next" href="/n/oops/multithreading/"><span>Next</span>Multithreading</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#core-java-additional-interview-and-oa-notes">Core Java — Additional Interview and OA Notes</a><a class="note-link toc-h2" href="#31-collections-framework">3.1 Collections Framework</a><a class="note-link toc-h3" href="#hierarchy">Hierarchy</a><a class="note-link toc-h3" href="#comparison-table">Comparison table</a><a class="note-link toc-h3" href="#arraylist-internals">ArrayList internals</a><a class="note-link toc-h3" href="#linkedlist-internals">LinkedList internals</a><a class="note-link toc-h3" href="#hashmap-and-hashset">HashMap and HashSet</a><a class="note-link toc-h3" href="#linkedhashset-linkedhashmap">LinkedHashSet / LinkedHashMap</a><a class="note-link toc-h3" href="#treeset-and-treemap">TreeSet and TreeMap</a><a class="note-link toc-h3" href="#priorityqueue">PriorityQueue</a><a class="note-link toc-h3" href="#arraydeque">ArrayDeque</a><a class="note-link toc-h3" href="#hashtable-vs-hashmap-vs-concurrenthashmap">Hashtable vs HashMap vs ConcurrentHashMap</a><a class="note-link toc-h3" href="#comparable-vs-comparator">Comparable vs Comparator</a><a class="note-link toc-h3" href="#iterator-vs-listiterator">Iterator vs ListIterator</a><a class="note-link toc-h3" href="#collections-and-arrays-utilities">Collections and Arrays utilities</a><a class="note-link toc-h3" href="#factories-and-mutability-traps">Factories and mutability traps</a><a class="note-link toc-h3" href="#oa-traps">OA traps</a><a class="note-link toc-h2" href="#32-generics-and-wildcards">3.2 Generics and Wildcards</a><a class="note-link toc-h3" href="#generic-method-interface-and-bounded-type">Generic method, interface and bounded type</a><a class="note-link toc-h3" href="#invariance-vs-arrays">Invariance vs arrays</a><a class="note-link toc-h3" href="#wildcards-and-pecs">Wildcards and PECS</a><a class="note-link toc-h3" href="#raw-types-and-heap-pollution">Raw types and heap pollution</a><a class="note-link toc-h3" href="#type-erasure-and-bridge-methods">Type erasure and bridge methods</a><a class="note-link toc-h2" href="#33-exception-handling">3.3 Exception Handling</a><a class="note-link toc-h3" href="#hierarchy_1">Hierarchy</a><a class="note-link toc-h3" href="#multi-catch-and-catch-ordering">Multi-catch and catch ordering</a><a class="note-link toc-h3" href="#try-with-resources">try-with-resources</a><a class="note-link toc-h3" href="#finally-and-return-traps">finally and return traps</a><a class="note-link toc-h3" href="#constructors-overriding-and-threads">Constructors, overriding and threads</a><a class="note-link toc-h2" href="#34-streams-api-and-optional">3.4 Streams API and Optional</a><a class="note-link toc-h3" href="#common-operations-with-examples">Common operations with examples</a><a class="note-link toc-h3" href="#lazy-execution-and-short-circuiting">Lazy execution and short-circuiting</a><a class="note-link toc-h3" href="#optional">Optional</a><a class="note-link toc-h3" href="#six-interview-stream-problems">Six interview stream problems</a><a class="note-link toc-h2" href="#35-lambdas-advanced-topics">3.5 Lambdas — advanced topics</a><a class="note-link toc-h2" href="#36-strings-advanced-interview-rules">3.6 Strings — advanced interview rules</a><a class="note-link toc-h3" href="#pool-intern-and-constant-expressions">Pool, intern and constant expressions</a><a class="note-link toc-h3" href="#stringbuilder-vs-string">StringBuilder vs String</a><a class="note-link toc-h3" href="#immutability-and-storage">Immutability and storage</a><a class="note-link toc-h3" href="#unicode">Unicode</a><a class="note-link toc-h2" href="#37-primitive-and-wrapper-classes">3.7 Primitive and Wrapper Classes</a><a class="note-link toc-h3" href="#numeric-promotion-and-overflow">Numeric promotion and overflow</a><a class="note-link toc-h2" href="#38-jvm-architecture-and-memory-management">3.8 JVM Architecture and Memory Management</a><a class="note-link toc-h3" href="#classloaders-and-lifecycle">Classloaders and lifecycle</a><a class="note-link toc-h3" href="#jvm-runtime-data-areas">JVM runtime data areas</a><a class="note-link toc-h3" href="#jit-and-escape-analysis">JIT and escape analysis</a><a class="note-link toc-h3" href="#stackoverflowerror-vs-outofmemoryerror">StackOverflowError vs OutOfMemoryError</a><a class="note-link toc-h3" href="#gc-roots-and-memory-leaks">GC roots and memory leaks</a><a class="note-link toc-h2" href="#39-java-inputoutput">3.9 Java Input/Output</a><a class="note-link toc-h3" href="#byte-vs-character-streams">Byte vs character streams</a><a class="note-link toc-h3" href="#serialization">Serialization</a><a class="note-link toc-h3" href="#nio-path-and-files">NIO Path and Files</a><a class="note-link toc-h2" href="#quick-revision-frequently-missed-oa-answers">Quick revision — frequently missed OA answers</a><a class="note-link toc-h2" href="#reference-reading">Reference reading</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

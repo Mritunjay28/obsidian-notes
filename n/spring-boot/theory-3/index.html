@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory | My Obsidian Notes</title>
+<meta name="description" content="Spring Boot notes: Theory">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link active" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Theory</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 2 Spring JPA</nav>
+<p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929185715.png" alt="Pasted image 20250929185715.png" loading="lazy"><br />
+⚡ <strong>Analogy</strong>:</p>
+<ul>
+<li>Hibernate = The car engine (powerful but complex).</li>
+<li>JPA = The driving standard (rules everyone follows).</li>
+<li>Spring Data JPA = Automatic gear system (you just press the pedal, no need to change gears manually).</li>
+</ul>
+<p><strong>JPA (specification)</strong>, <strong>Hibernate (implementation)</strong>, and <strong>Spring Data JPA (abstraction)</strong>.</p>
+<h4 id="the-internal-working-of-jparepository">The Internal Working of JPARepository</h4>
+<ul>
+<li>Spring creates a <strong>proxy implementation</strong> of your repository interface at runtime.</li>
+<li>It uses <strong>EntityManager</strong> under the hood to execute queries.</li>
+<li>This is why you don’t see the implementation class — Spring wires it automatically.<br />
+Under the hood: Repository → EntityManager → Hibernate → Database.</li>
+</ul>
+<h4 id="entity-annotation-in-spring-data-jpa">**Entity Annotation in Spring Data JPA</h4>
+<ul>
+<li><code>@Entity</code> → marks class as JPA entity.</li>
+<li><code>@Table(name = &quot;users&quot;)</code> → map entity to DB table.</li>
+<li>Primary keys with <code>@Id</code> and <code>@GeneratedValue</code>.</li>
+</ul>
+<h4 id="get-query-using-jparepository">Get Query using JPARepository</h4>
+<ul>
+<li>Built-in methods like <code>findAll()</code>, <code>findById()</code>, <code>save()</code>.</li>
+<li>Custom query methods → `findByName(String name)</li>
+<li>Queries auto-generated based on method name</li>
+<li>Use Camel case to write queries  like in example we must have name field in entity then only we use FindByName , if suppose age is their then FindByAge .</li>
+</ul>
+<p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929192942.png" alt="Pasted image 20250929192942.png" loading="lazy"></p>
+<p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929190634.png" alt="Pasted image 20250929190634.png" loading="lazy"><br />
+- States of an entity:</p>
+<ol>
+<li><strong>Transient</strong> (new object, not persisted).</li>
+<li><strong>Persistent</strong> (managed by EntityManager, synced with DB).</li>
+<li><strong>Detached</strong> (no longer managed).</li>
+<li><strong>Removed</strong> (marked for deletion).</li>
+</ol>
+<ul>
+<li><code>EntityManager</code> handles these transitions.</li>
+<li>PersistenceContext = the <strong>first-level cache</strong> of Hibernate.</li>
+<li>Ensures identity (same object reference returned for the same DB row).</li>
+<li>Optimizes queries and updates.</li>
+</ul>
+<p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929190931.png" alt="Pasted image 20250929190931.png" loading="lazy"></p>
+<p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929190839.png" alt="Pasted image 20250929190839.png" loading="lazy"></p>
+<h3 id="database-initialization-or-data-seeding">**Database Initialization or Data Seeding</h3>
+<pre><code>- make <code>data.sql</code> or <code>schema.sql</code> in resources package and add sql query / dummy data sql query → Spring Boot auto-runs them at startup.
+- in application property added these here classpath mean file is in resources folder
+</code></pre>
+<p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929191813.png" alt="Pasted image 20250929191813.png" loading="lazy"></p>
+<ul>
+<li>Insert initial data into DB.</li>
+</ul>
+<h4 id="enumerated-types-in-entity">Enumerated Types in Entity</h4>
+<ul>
+<li>Store Java <code>enum</code> in DB.</li>
+<li><code>@Enumerated(EnumType.STRING)</code> → saves as text (recommended).</li>
+<li><code>@Enumerated(EnumType.ORDINAL)</code> → saves as integer (not safe if Enum order changes).</li>
+</ul>
+<p>JPA QUERY METHOD<br />
+<img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929193512.png" alt="Pasted image 20250929193512.png" loading="lazy"><br />
+<img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929193530.png" alt="Pasted image 20250929193530.png" loading="lazy"><br />
+<img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929193546.png" alt="Pasted image 20250929193546.png" loading="lazy"></p>
+<h3 id="dirty-checking-with-transactional-annotation">**Dirty Checking with Transactional Annotation</h3>
+<ul>
+<li>Hibernate tracks changes in persistent entities inside a transaction.</li>
+<li>At commit, it automatically generates SQL <code>UPDATE</code> if something changed.</li>
+<li>No need to explicitly call <code>update()</code>.</li>
+<li>if all query are successfully executed in the method then it commit the changes , but if any error occur then i rollback whole changes done by method.</li>
+<li>
+<p>Very IMP annotation<br />
+<img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251222141159.png" alt="Pasted image 20251222141159.png" loading="lazy"><br />
+@Transaction Annotation helps as it follow ACID Conditions<br />
+ACID guarantees:</p>
+</li>
+<li>
+<p><strong>Atomicity</strong>: both steps or none. Ensure that transaction commit only if all steps occur else role back change in that session</p>
+</li>
+<li><strong>Consistency</strong>: balances never violate rules . Ensure Data is Consistent in DB before and after transaction</li>
+<li><strong>Isolation</strong>: no one sees half-transfer, If multiple transaction simultaneously do not interfere with each other </li>
+<li><strong>Durability</strong>: once done, it stays done. Ensure Committed transaction will never be lose despite system failure</li>
+</ul>
+<h4 id="annotation">Annotation:</h4>
+<ul>
+<li><code>@Table(name=&quot;users&quot;, uniqueConstraints = {...}, indexes = {...})</code>.</li>
+<li>Define <strong>unique columns</strong> or create <strong>DB indexes</strong> from entity itself.</li>
+<li><code>@Column</code> properties :- <code>nullable</code>, <code>unique</code>, <code>length</code>, <code>precision</code>, <code>scale</code>.</li>
+</ul>
+<h2 id="as-dirty-check-is-then-when-should-you-call-b26-then"><strong>As Dirty check is then When should you call <code>save()</code> then?</strong></h2>
+<h3 id="when-repository-save-is-useful">When repository save is useful</h3>
+<ol>
+<li>
+<p><strong>Creating a new entity</strong><br />
+    <code>User u = new User(&quot;Rahul&quot;, 25); repo.save(u);  // SQL may wait until flush</code></p>
+</li>
+<li>
+<p><strong>Working with a detached entity</strong> (not in persistence context).  (no longer associated with the current persistence context)<br />
+    Example: If you received an object from outside a transaction (like from Controller), Hibernate doesn’t track it.</p>
+<ul>
+<li>Merge copies state into a managed instance. Use the returned instance or load the target and apply allowed changes.<br />
+<code>@Transactional </code><br />
+<code>public void update(User incomingUser) {    </code><br />
+<code> User managed = repo.save(incomingUser); }</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Bulk updates/inserts outside managed scope</strong> → because dirty checking only works on managed entities.</p>
+</li>
+</ol>
+<p><pre><code>@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository repo;
+
+    // Step 1: Load inside a transaction (Managed)
+    @Transactional
+    public User loadUser(Long id) {
+        User user = repo.findById(id).get(); // managed here
+        System.out.println(&quot;Loaded user: &quot; + user.getName());
+        return user; // returning outside transaction
+    }
+
+    // Step 2: Try to modify outside transaction (Detached)
+    public void updateUser(User user) {
+        user.setName(&quot;Updated Name&quot;); // no transaction -&gt; detached
+        // Hibernate won’t know about this change!
+        // You must call repo.save(user) to merge it back
+    }
+}
+</code></pre></p>
+<p>Let’s break this down carefully:<br />
+<pre><code>@Transactional
+public void update(User incomingUser) {     repo.save(incomingUser); }</code></pre></p>
+<h3 id="1-whats-going-on-here">1. What’s going on here?</h3>
+<ul>
+<li><code>incomingUser</code> is coming <strong>from outside the persistence context</strong> (maybe from the controller → JSON request body → deserialized into a <code>User</code> object).</li>
+<li>This object is <strong>not managed by Hibernate</strong>.<br />
+    👉 It’s in the <strong>detached / transient</strong> state.</li>
+<li>Spring Data chooses persist for entities detected as new and merge otherwise. A non-null assigned ID alone does not establish that a row exists. Never merge an untrusted request wholesale.</li>
+</ul>
+<h3 id="2-alternative-approach-preferred">2. Alternative approach (preferred)</h3>
+<p>Instead of blindly calling <code>save(incomingUser)</code>, you usually do this:</p>
+<p><pre><code>@Transactional
+public void update(User incomingUser) {
+    User managedUser = repo.findById(incomingUser.getId())
+                           .orElseThrow(...);
+
+    // copy only fields you want to update (prevents overwriting everything)
+    managedUser.setName(incomingUser.getName());
+    managedUser.setEmail(incomingUser.getEmail());
+
+    // no need to call save(managedUser)!
+    // Hibernate will dirty-check and flush update automatically
+}
+</code></pre><br />
+Here:</p>
+<ul>
+<li><code>managedUser</code> is attached to the persistence context.</li>
+<li>When you change it, dirty checking will detect modifications and auto-<code>UPDATE</code> at commit.</li>
+<li>This avoids overwriting unintended fields (like password, roles, etc.) that may be <code>null</code> in <code>incomingUser</code>.</li>
+</ul>
+<h3 id="3-key-takeaway">3. Key takeaway</h3>
+<ul>
+<li><strong>Detached</strong> — merge and use the result, or load and patch a managed instance.</li>
+<li><strong>Case B: Loading entity inside transaction, modifying it → no <code>save()</code> needed (dirty check works).</strong></li>
+</ul>
+<p><strong><em>Managed by Hibernate</em></strong><br />
+- A new entity may become managed via persist, repository save or cascading persist.<br />
+- <strong>Once managed in same transaction → no save needed for changes.</strong><br />
+- Detachment depends on the persistence context lifetime. These examples assume a transaction-scoped context that closes on completion.<br />
+<img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251222132850.png" alt="Pasted image 20251222132850.png" loading="lazy"></p>
+<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/theory/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/jpa-mapping/"><span>Next</span>JPA Mapping</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#database-initialization-or-data-seeding">**Database Initialization or Data Seeding</a><a class="note-link toc-h3" href="#dirty-checking-with-transactional-annotation">**Dirty Checking with Transactional Annotation</a><a class="note-link toc-h2" href="#as-dirty-check-is-then-when-should-you-call-b26-then">As Dirty check is then When should you call  B26  then?</a><a class="note-link toc-h3" href="#when-repository-save-is-useful">When repository save is useful</a><a class="note-link toc-h3" href="#1-whats-going-on-here">1. What’s going on here?</a><a class="note-link toc-h3" href="#2-alternative-approach-preferred">2. Alternative approach (preferred)</a><a class="note-link toc-h3" href="#3-key-takeaway">3. Key takeaway</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

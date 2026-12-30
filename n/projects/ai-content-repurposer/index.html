@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Content Repurposer | My Obsidian Notes</title>
+<meta name="description" content="Projects notes: AI Content Repurposer">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link active" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">AI Content Repurposer</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/projects/">Projects</a></nav>
+<h2 id="ai-content-repurposer">AI Content Repurposer</h2>
+<p><a href="/n/projects/projects/">All projects</a> · <a href="/n/projects/practical-interview-exercises/">Whiteboard exercises</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/tree/feb6631b3f455c0e7f2ca47987125383ba648285">GitHub snapshot</a></p>
+<p><strong>Video URL → transcript → three drafts → owner’s history</strong></p>
+<p><a href="#basic-interview-questions">20 basic questions</a> · <a href="#detailed-follow-up-questions">Detailed follow-ups</a></p>
+<h2 id="basic-interview-questions">Basic interview questions</h2>
+<p>Start here. Answer each question in two or three sentences, then open the answer. For questions about your contribution, use a real example from your work. The follow-up links are optional.</p>
+<h3 id="project-overview">Project overview</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>01</strong> Can you explain your project in simple terms? <a id="basica01"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A creator pastes a YouTube link and gets three drafts from the video’s captions. They get a thread for X, a LinkedIn post and a blog summary. They can sign in later and reopen saved drafts.</p>
+<p><a href="#a01">Follow-up · A01</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>02</strong> Why would someone use this instead of asking Gemini directly? <a id="basica02"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The app fetches the transcript, asks for all three formats in one request and keeps the results in the user’s history. That saves the creator from copying captions and organizing separate responses.</p>
+<p><a href="#a14">Follow-up · A14</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>03</strong> What part of this project did you build yourself? <a id="basica03"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">How to frame your answer</summary><p>Choose one part you actually wrote. Explain its input, one decision you made and the result you checked. If you worked on history, for example, walk through how the service finds the signed-in user. Credit the APIs for transcription data and text generation.</p>
+<p><a href="#a06">Follow-up · A06</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>04</strong> What happens when I click Generate? <a id="basica04"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The browser sends the link and my login token to Spring Boot. After checking my identity, the backend gets the transcript, sends it to Gemini, saves the drafts under my account and returns them to the page.</p>
+<p><a href="#a14">Follow-up · A14</a></p></details></p>
+<h3 id="java-and-spring-boot">Java and Spring Boot</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>05</strong> Why did you use Spring Boot for this project? <a id="basica05"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It brings together three things this app needs. Spring MVC handles requests, Spring Security checks identity and Spring Data JPA saves users and drafts. That leaves the service code free to coordinate the two external APIs.</p>
+<p><a href="#a02">Follow-up · A02</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>06</strong> What does your controller do? Why do you need a service? <a id="basica06"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>ContentController receives the request and passes the URL to ContentGenerationService. The service coordinates captions, generation and saving. This lets me test the workflow separately from HTTP handling.</p>
+<p><a href="#a15">Follow-up · A15</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>07</strong> Where did you use Java Streams? <a id="basica07"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The transcript arrives as a list of short segments. The code uses <code>map</code> to take the text from each segment and <code>joining</code> to put those strings together with spaces, in the same order.</p>
+<p><a href="#a07">Follow-up · A07</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>08</strong> What is a DTO? Can you give me one example from your code? <a id="basica08"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A DTO carries the fields needed for a particular request or response. ContentHistoryResponse gives the sidebar an ID, URL and creation time. The browser only needs the full text when the user opens an item.</p>
+<p><a href="#a44">Follow-up · A44</a></p></details></p>
+<h3 id="login-and-spring-security">Login and Spring Security</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>09</strong> What is the difference between signing up and signing in? <a id="basica09"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Signup creates a user after checking the username and email and hashing the password. Signin checks the credentials of an existing user. On success the backend returns a signed token.</p>
+<p><a href="#a21">Follow-up · A21</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>10</strong> How do you store passwords? Can you get the original password back? <a id="basica10"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The app stores a BCrypt hash. At login the password encoder checks the submitted password against the stored value. There is no decryption step. A random salt lets two users with the same password have different stored hashes.</p>
+<p><a href="#a22">Follow-up · A22</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>11</strong> What is a JWT, and why did you use it? <a id="basica11"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A JSON Web Token is a way to carry claims. This app signs a token containing the username and time information. The browser sends it on later requests so the backend can identify the user without keeping an HTTP login session.</p>
+<p><a href="#a32">Follow-up · A32</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>12</strong> What are the three parts of your JWT? <a id="basica12"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The header describes the signing method. The payload contains the username, issue time and expiry. The signature lets the server check that the signed data is intact. Anyone holding the token can read its payload.</p>
+<p><a href="#a30">Follow-up · A30</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>13</strong> When I open my history, what checks my token first? <a id="basica13"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A Spring Security filter reads the bearer token before the controller runs. It verifies the token, loads the user and puts the authenticated identity into the security context. The service uses that identity to fetch my history.</p>
+<p><a href="#a23">Follow-up · A23</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>14</strong> What is the difference between authentication and authorization in your app? <a id="basica14"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Authentication answers “Who are you?” A valid login establishes that I am Alice. Authorization answers “Can you do this?” When I open a saved draft the service checks whether Alice owns it.</p>
+<p><a href="#a29">Follow-up · A29</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>15</strong> What happens when my token expires? <a id="basica15"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The configured lifetime is 15 minutes. An expired token cannot establish identity for a protected request, so the API can return 401. The Generate screen clears the token and redirects to login. The current app has no automatic refresh flow.</p>
+<p><a href="#a31">Follow-up · A31</a></p></details></p>
+<h3 id="database-and-external-apis">Database and external APIs</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>16</strong> How are users and generated posts connected in the database? <a id="basica16"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>One user can have many history entries. Each entry has a <code>user_id</code> pointing back to its owner. That lets the app list one user’s drafts and check ownership when opening or deleting one.</p>
+<p><a href="#a41">Follow-up · A41</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>17</strong> Which two external APIs did you use? What does each one do? <a id="basica17"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The transcript API through RapidAPI supplies the caption segments. Gemini takes the combined text and drafts the three formats. Gemini receives the transcript in this flow, so it does not need to watch the video.</p>
+<p><a href="#a50">Follow-up · A50</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>18</strong> What happens if a video has no captions? <a id="basica18"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The current code expects caption segments. An empty list can turn into an empty string, and missing data can cause an error. I would stop before calling Gemini and tell the user that captions are unavailable.</p>
+<p><a href="#a51">Follow-up · A51</a></p></details></p>
+<h3 id="testing-and-improvement">Testing and improvement</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>19</strong> How would you test whether my saved content is private? <a id="basica19"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Create two test users and save a draft for each. Sign in as one user and check that the other person’s draft is absent from the list. Try opening and deleting the other draft by ID, then verify the original owner can still read it.</p>
+<p><a href="#a61">Follow-up · A61</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>20</strong> What was a difficult part of this project, and how did you handle it? <a id="basica20"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">How to frame your answer</summary><p>Pick an issue you actually worked on. One example in the code is reading Gemini output as JSON. The service strips Markdown fences before parsing. Explain what you personally observed, how you checked the fix and what happens if a required field is still missing.</p>
+<p><a href="#a53">Follow-up · A53</a></p></details></p>
+<p><a href="#basic-interview-questions">Repeat the basics</a> · <a href="/n/projects/projects/">Choose another project</a></p>
+<h2 id="detailed-follow-up-questions">Detailed follow-up questions</h2>
+<p>Start with the request path. Then explain which facts come from the token, which come from the database and what happens if generation only partly succeeds.</p>
+<p>63 follow-ups · 23 marked ★ for deeper revision. Say your answer aloud, then open the fold. Tick only after you can explain the trade-off and a test. Changes suggested with <em>would</em>, <em>add</em> or <em>proposed</em> are design exercises.</p>
+<ul>
+<li><a href="#pitch-and-résumé-claims">&gt; Pitch and résumé claims</a> · A01–A06</li>
+<li><a href="#java-and-oop">&gt; Java and OOP</a> · A07–A13</li>
+<li><a href="#spring-boot-and-rest">&gt; Spring Boot and REST</a> · A14–A20</li>
+<li><a href="#spring-security-and-passwords">&gt; Spring Security and passwords</a> · A21–A29</li>
+<li><a href="#jwt-lifecycle-and-browser-security">&gt; JWT lifecycle and browser security</a> · A30–A40</li>
+<li><a href="#jpa-sql-and-transactions">&gt; JPA, SQL and transactions</a> · A41–A48</li>
+<li><a href="#rapidapi-gemini-and-reliability">&gt; RapidAPI, Gemini and reliability</a> · A49–A58</li>
+<li><a href="#frontend-tests-and-deployment">&gt; Frontend, tests and deployment</a> · A59–A63</li>
+</ul>
+<h2 id="pitch-and-résumé-claims">Pitch and résumé claims</h2>
+<p>ai.pdf pp. 1–2 and 8–9 cover the pitch and database choice. Reconcile them with the current build.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/pom.xml">pom.xml</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/controller/AuthenticateController.java">AuthenticateController.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/controller/ContentController.java">ContentController.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/controller/HealthController.java">HealthController.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/security/WebSecurityConfig.java">WebSecurityConfig.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/resources/application.properties">application.properties</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A01 ★</strong> Explain your project in 45 seconds. Why does a creator need it? <a id="a01"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A creator has one video and three different writing tasks. The browser sends a YouTube link to a Spring API. RapidAPI supplies captions, Gemini drafts a thread, a LinkedIn post and a blog summary, and the API saves the drafts against the signed-in user. The useful result is three editable drafts and a way to reopen them. The main dependency is caption availability.</p>
+<p><strong>Follow-up</strong> · Can it handle a silent video? There is no audio transcription stage in this path. Report missing captions and offer a transcript input as an extension.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A02</strong> Why Spring Boot and Java 21 for two HTTP calls? <a id="a02"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The workflow also needs identity, ownership checks, validation, persistence and error handling. Spring integrates those with a typed Java model. The cost is framework configuration and a JVM footprint. Compare a smaller Python API on team skills, deployment cost and maintenance. Provider latency would still dominate a slow generation.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A03 ★</strong> The résumé says MySQL. What database would a fresh build expect? <a id="a03"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The current POM includes the PostgreSQL driver. The datasource URL comes from DB_URL and the history fields use TEXT. MySQL is the résumé description. Verify the deployment's JDBC scheme and migration history before identifying the live database or claiming a migration. Keep credentials off screen.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A04 ★</strong> Can you list the nine protected endpoints and show an admin restriction? <a id="a04"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>I count nine application mappings. Two public POSTs under <code>/api/v1/auth</code> are signup and signin. Under <code>/api/v1/content</code> there are GET test, POST transcript, POST generate, GET history, GET history/{id} and DELETE history/{id}. GET <code>/api/v1/health/test</code> is also behind the catch-all. That gives seven authenticated mappings in this configuration. Documentation paths are separate.</p>
+<p><strong>Follow-up</strong> · The service checks history ownership. I found role authorities but no role-gated application mapping here. Demonstrate an actual role rule before claiming enforced RBAC.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A05</strong> How would you substantiate the 40+ minutes to under 3 minutes claim? <a id="a05"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use the same videos, formats and quality bar for manual and assisted work. Record video lengths, number of trials, provider time, editing, failures and total time to publishable drafts. Show the median and range with sample size. If only a demo is available, describe a single observed example and avoid a universal speedup.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A06</strong> What did you personally design, and where did AI help? <a id="a06"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Pick a real change you can open. Explain the first implementation, a failed input, your correction and the check you ran. Separate backend decisions, UI assistance and provider capabilities. The README mentions frontend assistance. Only describe debugging incidents you remember or can support with a commit.</p></details></p>
+<h2 id="java-and-oop">Java and OOP</h2>
+<p>Use <a href="/n/oops/streams/">Streams</a>, <a href="/n/oops/collections-internals/">Collections Internals</a> and <span class="unpublished" title="This note is not published on the site yet">Java from buckets to concurrent requests</span> for foundations. These prompts use the actual service methods.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/ContentGenerationService.java">ContentGenerationService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/CustomUserDetailService.java">CustomUserDetailService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/GeminiService.java">GeminiService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/TranscriptService.java">TranscriptService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/utility/YoutubeUtil.java">YoutubeUtil.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A07 ★</strong> Walk through the transcript stream. What happens on missing data? <a id="a07"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The ordered segment list becomes a stream. <code>map(TranscriptSegment::getText)</code> extracts strings and <code>Collectors.joining(&quot; &quot;)</code> concatenates them in encounter order. Work grows with segments plus output characters. An empty list yields an empty string, a null list or null segment can fail, and blank values can produce unusable input. Validate before calling Gemini.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A08</strong> Why precompile a Pattern but create a new Matcher? <a id="a08"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>YoutubeUtil recompiles the same expression for every call. A static final Pattern can be shared. Matcher stores progress for one input, so keep it local. Test simultaneous parses with different IDs. A faster regex still cannot establish that the host is YouTube.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A09</strong> What does <code>final</code> protect in a singleton Spring service? <a id="a09"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>It prevents reassignment of the field. The referenced builder or list can still change. Keep transcript, user and candidate state in method variables. Configure separate provider clients once and avoid mutating a shared builder during requests. Two parallel users should never share a draft.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A10</strong> Why use <code>equals</code> on a username and <code>orElseThrow</code> on the lookup? <a id="a10"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>String equality compares content. Reference identity can fail for separately loaded equal strings. Optional represents an absent row, and a typed exception at the boundary can distinguish an absent owner from infrastructure failure. A stable numeric subject also avoids identity changes on rename.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A11</strong> How would you support another LLM without scattering conditionals? <a id="a11"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Introduce a <code>DraftGenerator</code> interface whose input is a transcript and whose output is a validated draft. Keep authentication and history in the orchestration service. Put Gemini response traversal inside its adapter. Inject a fake for tests. Add provider selection only when a second implementation is real.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A12</strong> Why do Java 21 <code>getFirst()</code> and <code>Stream.toList()</code> matter here? <a id="a12"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>An empty candidate or parts list makes getFirst fail before JSON parsing. Check both and handle blocked responses. History mapping uses toList, which produces an unmodifiable list. Sort in the query or build a mutable copy before in-place sorting.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A13</strong> How does a checked JSON parsing error become an HTTP error? <a id="a13"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>GeminiService catches parsing exceptions and wraps the cause in a RuntimeException. The advice returns 500. Keep the cause in protected logs, classify invalid provider output separately, and expose a safe error code. A failure during candidate traversal occurs before that catch.</p></details></p>
+<h2 id="spring-boot-and-rest">Spring Boot and REST</h2>
+<p>ai.pdf pp. 3–4 discuss injection and failure handling. Compare <a href="/n/spring-boot/exception-handling/">Spring MVC exception handling</a> and <a href="/n/spring-boot/jpa-mapping/">JPA Mapping</a>.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/AiContentRepurposerApplication.java">AiContentRepurposerApplication.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/config/WebClientConfig.java">WebClientConfig.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/controller/AuthenticateController.java">AuthenticateController.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/controller/ContentController.java">ContentController.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/dto/GenerateContentRequest.java">GenerateContentRequest.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/dto/RegisterRequest.java">RegisterRequest.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/exception/GlobalExceptionHandler.java">GlobalExceptionHandler.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/ContentGenerationService.java">ContentGenerationService.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A14 ★</strong> From a click to a saved row, identify each boundary. <a id="a14"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>dashboard.js sends a bearer-authenticated POST to <code>/api/v1/content/generate</code>. After security, MVC binds the body to GenerateContentRequest. ContentGenerationService gets captions, calls Gemini, reads the authenticated name, loads User, fills ContentHistory and saves it. The DTO is returned and the browser refreshes history. The transcript-only route skips generation and persistence.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A15</strong> How do the controller and service become beans? <a id="a15"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The application class starts Boot and scans its package tree. A RestController exposes request mappings and serializes response bodies. Service marks the workflow bean. Spring Data constructs repository proxies. Configuration supplies objects like the WebClient builder via Bean methods. A class outside scanning needs explicit registration.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A16</strong> Why does Lombok injection work without field annotations? <a id="a16"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>RequiredArgsConstructor supplies a constructor for required fields such as the final repositories. Spring can use a sole constructor. An explicit constructor like the one in ContentController works too. A unit test can supply fakes directly. Two provider beans implementing the same interface need a qualifier or a default.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A17 ★</strong> Does <code>@NotBlank</code> stop an empty generation request today? <a id="a17"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The DTO declares the constraint, but generate and transcript take a RequestBody without Valid. Signup and signin explicitly use Valid. Add validation to both content routes, map validation failures to 400, and verify a blank request makes zero provider calls. A missing body and a present blank field fail at different stages.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A18</strong> Why could a bad password or malformed body become a 500? <a id="a18"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The application advice has broad RuntimeException and Exception handlers. MVC exceptions can reach these handlers, while filter errors have separate security handling. Add specific mappings and test bad credentials, invalid JSON, field validation and missing tokens separately. Do not return raw exception messages.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A19</strong> How would you evolve the API contract? <a id="a19"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Keep compatible additions optional. For a breaking change from synchronous drafts to asynchronous jobs, add a distinct job endpoint or version. Return 202 plus a status URL, then expose pending, completed and failed states. Scope every status and result read to the owner.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A20</strong> How do you prevent two signups from creating the same username? <a id="a20"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The controller first checks username and email. Both checks can pass concurrently. The entity declares unique columns. Verify the deployed constraints and translate the specific conflicting insert to a stable conflict response. Also decide normalization and case rules before enforcing uniqueness.</p></details></p>
+<h2 id="spring-security-and-passwords">Spring Security and passwords</h2>
+<p>Build on <a href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a> and <span class="unpublished" title="This note is not published on the site yet">Repurposer authentication and ownership</span>. Distinguish credential login from later bearer requests.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/controller/AuthenticateController.java">AuthenticateController.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/security/AuthEntryPointJwt.java">AuthEntryPointJwt.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/security/WebSecurityConfig.java">WebSecurityConfig.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/CustomUserDetailService.java">CustomUserDetailService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/security/AuthTokenFilter.java">AuthTokenFilter.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A21 ★</strong> Trace login from plaintext credentials to the response. <a id="a21"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use HTTPS. POST signin binds a validated LoginRequest. AuthenticateController builds an unauthenticated UsernamePasswordAuthenticationToken. AuthenticationManager delegates to a supporting provider. In the usual DAO flow the provider obtains UserDetails and checks the supplied password through PasswordEncoder. On success the controller reads the principal username and signs a token. The response body is a plain token string.</p>
+<p><strong>Follow-up</strong> · Why does the controller call authenticate here? This is explicit credential login. On protected history reads the bearer filter has already established identity before MVC.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A22</strong> Why hash passwords with BCrypt? Where is the salt? <a id="a22"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A password verifier should be costly to guess offline. BCrypt combines a random salt and adjustable work factor with the password. The encoded value stores the information needed by matches. Re-encoding a password and comparing the strings is wrong because the salts differ. Benchmark the cost on the login hardware and throttle repeated attempts.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A23 ★</strong> Draw the exact <code>GET /api/v1/content/history</code> path. <a id="a23"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Servlet filter chain → Spring Security chain → AuthTokenFilter reads Bearer, verifies signed claims and gets the username → CustomUserDetailService reads the user and builds authorities → authenticated token enters SecurityContextHolder → downstream authorization requires authentication → DispatcherServlet → ContentController → getHistory → repository → summary DTOs. The request context is cleared after handling.</p>
+<p><strong>Follow-up</strong> · Where is the user ID? The signed subject is a username. The repository navigates through the history row's user.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A24</strong> What does <code>addFilterBefore</code> actually guarantee? <a id="a24"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>It positions AuthTokenFilter relative to the standard username/password filter order. It does not establish that form login runs for every request. OncePerRequestFilter controls repeated filtering within the relevant dispatch. Calling the next filter continues processing. Omitting that call stops normal dispatch.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A25 ★</strong> What happens when the bearer token is invalid? <a id="a25"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Validation returns false or the filter catches an error and continues without establishing identity. On a protected route the downstream security decision invokes AuthEntryPointJwt for 401. A permitted route can still proceed. Distinguish a genuinely invalid token from a database outage in internal metrics.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A26</strong> Why read a user after validating a signature? <a id="a26"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>JwtUtil signs no roles. CustomUserDetailService uses findByUsername, builds a new Spring UserDetails with ROLE_ plus the database role and supplies current authorities. This is a read, with a per-request cost. It does not create a database user. A generation can also load a domain User later for the foreign key.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A27</strong> Which account changes are actually checked? <a id="a27"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A missing user makes lookup fail. The three-argument Spring User constructor receives username, stored password and authorities. I see no custom disabled flag or password-version comparison here. A password change alone need not invalidate an existing token. Enforce an explicit account-status or token-version policy if required.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A28</strong> How would you create an admin-only operation? <a id="a28"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Method security is enabled. On a proposed admin service operation require <code>@PreAuthorize(&quot;hasRole(&#x27;ADMIN&#x27;)&quot;)</code> with the usual ROLE_ convention or use hasAuthority with ROLE_ADMIN. Test anonymous, USER and ADMIN callers. A regular user's history still needs object-level access checks.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A29 ★</strong> Alice knows Bob's history ID. Trace read and delete. <a id="a29"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Both detail and delete find the row by ID, compare its owner's username to the authenticated name, and throw RuntimeException on mismatch. The advice maps that to 500 despite a separate AccessDeniedException handler. Query by ID and owner together and return a consistent 404 for unavailable rows, or use a deliberate 403 policy. Verify Bob's row survives.</p></details></p>
+<h2 id="jwt-lifecycle-and-browser-security">JWT lifecycle and browser security</h2>
+<p>ai.pdf pp. 5–8 cover token structure and revocation. <a href="/n/spring-boot/jwt-implementation/">JWT Implementation</a> gives a generic example. Apply the exact signed fields below.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/security/JwtUtil.java">JwtUtil.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/security/WebSecurityConfig.java">WebSecurityConfig.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/security/AuthTokenFilter.java">AuthTokenFilter.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/Frontend/js/auth.js">auth.js</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/Frontend/js/dashboard.js">dashboard.js</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A30 ★</strong> What is signed and what remains visible? <a id="a30"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>For this compact signed token, the first two Base64URL segments carry a header and claims. An HMAC over those two encoded segments joined by a dot authenticates them. JwtUtil sets subject, issued-at and expiry, then uses signWith(key). Decoding reveals claims. Verification checks integrity and validity. Never put private content in them or assume a specific algorithm from the PDF alone.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A31</strong> How long does this token last? What is parsed twice? <a id="a31"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The checked-in property is 900000 milliseconds, or 15 minutes, subject to runtime overrides. validateJwtToken and getUserFromToken both parse signed claims. Parse once into verified claims, then use the subject. Test clearly valid and expired timestamps with a controlled clock.</p>
+<p><strong>Follow-up</strong> · For several APIs, pin allowed algorithms and validate issuer and audience against the intended service. Those additional claims are a proposal.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A32 ★</strong> What is stateless if you still use PostgreSQL? <a id="a32"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Each request supplies its own bearer credential. The backend does not need a saved HTTP login session to recover identity. Users, drafts and authorization data remain stored. A shared session store is a viable alternative with simpler immediate invalidation. JWT trades session coordination for key distribution, expiry and revocation work.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A33 ★</strong> An owner is demoted. Does their existing signature break? <a id="a33"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A role update changes a database row. It leaves the previously signed bytes intact. In a hypothetical token-only role design, stale OWNER can continue until expiry or invalidation. This filter reloads authorities, so a real role check can use the new role. The current content routes mostly ask for authentication and ownership.</p>
+<p><strong>Follow-up</strong> · Separate three questions in order. Is the signature valid? Is the role current? Is this resource allowed?</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A34 ★</strong> How would you enforce demotion on the next sensitive call without querying the user table on every request? <a id="a34"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Proposed design. Use a strongly consistent authorization record per user for sensitive operations. Publish a new role or authorization version there before acknowledging demotion. Check that record on every protected decision requiring freshness, reject stale versions and fail closed if it is unavailable. Define how concurrent changes and recovery are serialized. Ordinary low-risk reads can follow a weaker policy.</p>
+<p><strong>Follow-up</strong> · A TTL or asynchronous eviction leaves a stale window. If authoritative state cannot be consulted, promise a bounded delay instead of immediate enforcement.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A35</strong> What if both access and refresh tokens are copied? <a id="a35"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Only access-token issuance is visible here. In a proposed rotation design store hashed refresh credentials with family and expiry, consume and replace atomically, and invalidate the family on detected reuse. A copied access token can still work until expiry unless checked against current state. Theft may stay invisible until reuse. Handle concurrent legitimate refreshes explicitly.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A36</strong> Does logout revoke the token? What if the signing key changes? <a id="a36"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>dashboard.js removes local storage. A previously copied token survives client logout. For selective revocation add a session or token identifier checked against expiring revocation state. For planned key changes sign with a new key and briefly accept known old keys. For compromise remove trust in the affected key and require reauthentication.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A37</strong> What changes between HMAC and asymmetric signing? <a id="a37"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The current HMAC verification key can also mint tokens. That is manageable inside one trusted backend. With multiple independent verifiers, a private signing key and distributed public verification keys reduce signing authority. Both approaches need secure key storage, rotation and explicit trust policy.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A38 ★</strong> Why disable CSRF and still configure CORS? <a id="a38"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The frontend explicitly adds Authorization. A browser does not automatically attach that bearer string on unrelated cross-site submissions. Reassess CSRF defenses if moving credentials to cookies. CORS controls browser cross-origin access. The config names origins, permits credentials and allows wildcard method and header lists. It cannot authorize a user.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A39</strong> Postman works but the browser fails. What do you inspect? <a id="a39"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Compare exact origin including scheme and port. Inspect the OPTIONS preflight for the requested method, Authorization and Content-Type and the response allow headers. Then inspect the actual status. A preflight failure, an expired token and an upstream error require different fixes.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A40</strong> Where is a JavaScript-readable token particularly risky here? <a id="a40"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>auth.js stores the bearer in localStorage. Generated drafts use textContent, while history interpolates URL data into innerHTML. Construct nodes and assign textContent and title directly, validate URLs, limit third-party scripts and use a content security policy. Consider HttpOnly Secure cookies with appropriate SameSite and CSRF controls.</p></details></p>
+<h2 id="jpa-sql-and-transactions">JPA, SQL and transactions</h2>
+<p>ai.pdf pp. 3–4 and 8 cover relationships, N+1 and transactions. Revisit <a href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a> for derived queries.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/entity/ContentHistory.java">ContentHistory.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/entity/User.java">User.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/repository/ContentHistoryRepository.java">ContentHistoryRepository.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/repository/UserRepository.java">UserRepository.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/ContentGenerationService.java">ContentGenerationService.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A41 ★</strong> Who owns the relationship? What prevents recursive JSON? <a id="a41"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>ContentHistory holds the user_id join column. User.contentHistoryList uses mappedBy = user, so set the owning reference before saving. Both sides request lazy loading. JsonIgnore suppresses the user collection during serialization. Summary and detail DTOs control exposure independently and exclude the password hash.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A42</strong> What happens when you delete a user? <a id="a42"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The mapping shown supplies no automatic cascade from User to its histories. Check actual foreign keys and nullability. Choose explicit deletion, retention with anonymization or refusal. Enforce the policy transactionally and test orphans and retained text. A Java association alone does not establish the database's delete behavior.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A43 ★</strong> Does <code>findByUserUsername</code> eliminate N+1? How would you prove it? <a id="a43"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>It filters by a related property. The list mapper reads ID, URL and creation time without navigating each owner. Filtering does not promise a fetch join. With multiple distinct owners, dereferencing lazy associations in a loop can cause additional selects. Clear the persistence context and count SQL at 1 and 50 rows. A shared owner may hide the problem.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A44</strong> Why can a tiny history response still be slow? <a id="a44"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The repository loads entities including transcript and generated text, then maps them to small DTOs. Select only ID, URL and time. Use a bounded page ordered by created_at descending and id descending within user_id. Try a matching composite index and check a realistic query plan before keeping it.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A45</strong> Does this code actually store LONGTEXT? What about timestamps? <a id="a45"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The mapping uses TEXT for all four long strings. The capacity and migration details depend on the engine. PrePersist assigns LocalDateTime.now on the application host. For cross-zone ordering use an agreed UTC instant and a stable tie-breaker. Test maximum input size and two writes sharing a timestamp.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A46 ★</strong> Which parts of generation roll back together? <a id="a46"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The class requests read-only transactions. Generate and delete override that with writable transactions. A typical unchecked failure escaping the proxy can roll back database changes. An external API call already billed cannot be rolled back. Read-only is an optimization hint, so keep authorization independent.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A47</strong> How would you shorten the transaction without losing the owner? <a id="a47"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Capture an authenticated stable owner ID, call providers outside the database transaction, then invoke a separate proxied writer bean that rechecks owner validity and saves in a short transaction. A direct call to another annotated method on the same instance normally bypasses proxy interception. Measure connection usage before asserting when a connection is held.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A48</strong> Why use migrations when Hibernate already updates the schema? <a id="a48"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The checked-in setting is ddl-auto=update. For a growing shared database, review a versioned migration, add compatible columns first, backfill in batches, switch reads and then tighten constraints. Validate the mapping on startup. Parameter binding protects query values, while dynamic sort column choices still need an allowlist.</p></details></p>
+<h2 id="rapidapi-gemini-and-reliability">RapidAPI, Gemini and reliability</h2>
+<p><span class="unpublished" title="This note is not published on the site yet">Repurposer content workflow and failures</span> and ai.pdf pp. 2–5 already outline the happy path. Practise the failure boundaries here.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/config/WebClientConfig.java">WebClientConfig.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/dto/TranscriptApiResponse.java">TranscriptApiResponse.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/dto/TranscriptSegment.java">TranscriptSegment.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/ContentGenerationService.java">ContentGenerationService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/GeminiService.java">GeminiService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/service/TranscriptService.java">TranscriptService.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/utility/YoutubeUtil.java">YoutubeUtil.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A49 ★</strong> Which URLs can fool the video ID check? <a id="a49"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The matcher searches for v= or a slash followed by eleven allowed characters. It can find a substring on an unrelated host or take a prefix of a longer ID. Parse an HTTPS URI, allow approved hosts and route shapes, require an exact ID, then build a canonical URL. Test watch, short links, extra parameters, empty and overlong IDs.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A50</strong> What exactly does RapidAPI receive and return? <a id="a50"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>WebClientConfig supplies the transcript base. TranscriptService sends a GET to <code>/youtube/transcript</code> with URL, videoId, chunkSize 500, text false and language en, plus provider headers. It joins content segments and drops offsets and duration. A chunk parameter here does not enforce Gemini's input budget.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A51 ★</strong> Why could a video with no subtitles still reach Gemini? <a id="a51"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The merge step has no explicit empty-transcript rejection. An empty list produces an empty string, while a missing body or content can throw. Reject unusable transcripts before generation. Distinguish unsupported captions from provider outage. Test both with stub responses and verify no paid follow-up or history write.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A52</strong> Why use WebClient if the service blocks? <a id="a52"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The client offers fluent request construction and response conversion. Both services call block, so the caller waits. A slow provider can occupy MVC request threads. For low volume a bounded synchronous flow is simple. For long jobs limit concurrent provider calls and move work to a bounded worker pool.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A53 ★</strong> Why can valid provider JSON still fail to produce a draft? <a id="a53"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>There are two JSON layers. WebClient maps the provider envelope. GeminiService takes the first candidate and first part, strips code fences, then Jackson parses the text as a GeneratedContentResponse. A missing candidate, blocked output, extra prose or missing properties can break different stages. Validate the envelope and all required nonblank fields before save.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A54</strong> How do you test quality beyond JSON syntax? <a id="a54"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use short, technical, multilingual and noisy transcripts with reference facts. Score claim support, omissions, tone, length compliance and human edit time separately. Include a transcript containing irrelevant instructions. Treat captions as data, constrain outputs and render as plain text. Never grant the model access to credentials or automatic publishing.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A55</strong> How would you handle a two-hour transcript? <a id="a55"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Estimate token use including instructions and reserved output. Split along time or topic boundaries, retain source offsets, summarize each part and merge while removing overlap. Check facts from the middle and end against the input. Measure additional requests, time and cost before deploying chunking.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A56</strong> How would you handle provider 429, timeout and invalid input differently? <a id="a56"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Set a total deadline and per-call limits. Respect Retry-After when present and use bounded jittered retries for suitable transient failures. Reject invalid requests without retry. A timeout after a paid POST leaves the outcome uncertain. Track attempts and reconcile before duplicating spend. Open a circuit on sustained dependency failure.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A57 ★</strong> Two tabs submit the same generation. What must be atomic? <a id="a57"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The disabled button helps one page only. Uniquely reserve owner plus idempotency key with a request fingerprint, then return the existing job for identical repeats. Reject key reuse for a different input. A worker must claim a job atomically. A crash after provider success still needs a recovery policy.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A58</strong> What would you cache, and what would you never share? <a id="a58"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>If permitted, key transcript cache entries by canonical video, language and revision with expiry. A generated result also depends on prompt version, model, settings and access scope. Keep owner history authorization on every read. Coalesce concurrent misses, meter per-user generation and measure saved provider calls.</p></details></p>
+<h2 id="frontend-tests-and-deployment">Frontend, tests and deployment</h2>
+<p>Use the browser and API as separate test boundaries. The earlier PDF gives a CORS story. Supply your own actual debugging evidence.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/Frontend/js/auth.js">auth.js</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/Frontend/js/dashboard.js">dashboard.js</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/main/java/com/project/AI_Content_Repurposer/exception/GlobalExceptionHandler.java">GlobalExceptionHandler.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/src/test/java/com/project/AI_Content_Repurposer/AiContentRepurposerApplicationTests.java">AiContentRepurposerApplicationTests.java</a> · <a href="https://github.com/Mritunjay28/AI_Content_Repurposer/blob/feb6631b3f455c0e7f2ca47987125383ba648285/Dockerfile">Dockerfile</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A59</strong> Why does signin use <code>response.text()</code> and generate use <code>response.json()</code>? <a id="a59"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The auth controller returns a token string. Generation returns a structured DTO. A fetch promise can resolve for an HTTP error, so check response.ok first. A successful DELETE returns 204 and needs no JSON parser. Centralize expiry handling because history list errors can currently return silently.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A60</strong> What if history response A arrives after the user clicks B? <a id="a60"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Capture a request sequence or abort the previous detail read. Apply a result only if it still matches the selected ID. Preserve loading and error states in finally. A browser abort does not guarantee the server stopped or that an upstream bill was avoided.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A61 ★</strong> Which tests do you have evidence for, and which would you add first? <a id="a61"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The application test is a context smoke test. Add a security integration test with two real users and a signed credential, a service test with stub providers and a database test for owner filtering. Assert status, returned fields, absence of unauthorized writes and provider call counts. A mocked principal alone skips token parsing.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A62</strong> What would you check when a deployment appears unhealthy? <a id="a62"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The current health test route requires authentication. Verify the probe path, status, port, datasource and key configuration without logging secrets. A minimal public liveness check can be separate from restricted readiness. The multistage Docker build skips test execution, so require a separate tested build before release.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>A63</strong> Which signals tell you where three minutes went? <a id="a63"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Correlate requests with a safe ID. Record transcript time, generation time, database time, queue delay if introduced, p50 and p95 completion, parse errors, quota failures and cost per usable draft. Mask provider URLs containing keys. Browser page analytics alone cannot measure a completed and accepted draft.</p></details></p>
+<h2 id="technical-references">Technical references</h2>
+<p><a href="https://docs.spring.io/spring-security/reference/servlet/architecture.html">Servlet filters</a> · <a href="https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html">Password storage</a> · <a href="https://www.rfc-editor.org/rfc/rfc8725.html">JWT validation</a> · <a href="https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14.2">Refresh token rotation</a> · <a href="https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html">CSRF</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html">Browser storage</a> · <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html">Transaction propagation</a></p>
+<p><a href="/n/projects/project-coverage-and-sources/">PDF and code comparison</a> · <a href="/n/projects/projects/">Choose another project</a></p>
+<nav class="note-nav"><a class="prev" href="/n/projects/project-coverage-and-sources/"><span>Previous</span>Project coverage and sources</a><a class="next" href="/n/projects/url-shortening-service/"><span>Next</span>URL Shortening Service</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#ai-content-repurposer">AI Content Repurposer</a><a class="note-link toc-h2" href="#basic-interview-questions">Basic interview questions</a><a class="note-link toc-h3" href="#project-overview">Project overview</a><a class="note-link toc-h3" href="#java-and-spring-boot">Java and Spring Boot</a><a class="note-link toc-h3" href="#login-and-spring-security">Login and Spring Security</a><a class="note-link toc-h3" href="#database-and-external-apis">Database and external APIs</a><a class="note-link toc-h3" href="#testing-and-improvement">Testing and improvement</a><a class="note-link toc-h2" href="#detailed-follow-up-questions">Detailed follow-up questions</a><a class="note-link toc-h2" href="#pitch-and-résumé-claims">Pitch and résumé claims</a><a class="note-link toc-h2" href="#java-and-oop">Java and OOP</a><a class="note-link toc-h2" href="#spring-boot-and-rest">Spring Boot and REST</a><a class="note-link toc-h2" href="#spring-security-and-passwords">Spring Security and passwords</a><a class="note-link toc-h2" href="#jwt-lifecycle-and-browser-security">JWT lifecycle and browser security</a><a class="note-link toc-h2" href="#jpa-sql-and-transactions">JPA, SQL and transactions</a><a class="note-link toc-h2" href="#rapidapi-gemini-and-reliability">RapidAPI, Gemini and reliability</a><a class="note-link toc-h2" href="#frontend-tests-and-deployment">Frontend, tests and deployment</a><a class="note-link toc-h2" href="#technical-references">Technical references</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

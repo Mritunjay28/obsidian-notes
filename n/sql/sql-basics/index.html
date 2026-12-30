@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Basics | My Obsidian Notes</title>
+<meta name="description" content="SQL notes: SQL Basics">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link active" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">SQL Basics</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/sql/">SQL</a></nav>
+<p>Structured Query Language (SQL) is the standard language used to interact with relational databases.</p>
+<ul>
+<li>It allows users to store, retrieve, update and manage data efficiently through simple commands.</li>
+<li>It is known for its user-friendly syntax and powerful capabilities, SQL is widely used across industries.</li>
+</ul>
+<p>SQL query execution.<br />
+- <strong><em>*Input:</em></strong><em> The user sends a SQL query (like SELECT or INSERT).<br />
+- </em><strong><em>Parsing:</em></strong><em> The system checks if the query is written correctly.<br />
+- </em><strong><em>Optimization:</em></strong><em> It chooses the fastest way to run the query.<br />
+- </em><strong><em>Execution:</em></strong><em> The database runs the query.<br />
+- </em><strong><em>Output:</em></strong>* The result or confirmation is sent back to the user.</p>
+<h3 id="the-exact-order-of-sql-execution">The Exact Order of SQL Execution</h3>
+<p>Never confuse how you <em>write</em> a query with how the SQL engine <em>executes</em> it:</p>
+<ol>
+<li><code>FROM</code> &amp; <code>JOIN</code> (Builds the Cartesian product and filters via <code>ON</code>)</li>
+<li><code>WHERE</code> (Filters individual rows; <strong>cannot</strong> use aggregates or <code>SELECT</code> aliases)</li>
+<li><code>GROUP BY</code> (Buckets remaining rows into groups)</li>
+<li><code>HAVING</code> (Filters the grouped buckets; <strong>can</strong> use aggregates like <code>COUNT(*) &gt; 2</code>)</li>
+<li><code>Window Functions</code> (<code>OVER (PARTITION BY ...)</code> runs <em>after</em> <code>WHERE</code>, <code>GROUP BY</code>, and <code>HAVING</code>!)</li>
+<li><code>SELECT</code> (Projects columns and creates aliases)</li>
+<li><code>DISTINCT</code> (Deduplicates projected rows)</li>
+<li><code>UNION</code> / <code>INTERSECT</code> / <code>EXCEPT</code></li>
+<li><code>ORDER BY</code> (Sorts final result; <strong>can</strong> use <code>SELECT</code> aliases)</li>
+<li><code>LIMIT</code> / <code>OFFSET</code> (Truncates output)</li>
+</ol>
+<h2 id="rules-for-writing-sql-queries">Rules for Writing SQL Queries</h2>
+<ul>
+<li><strong><em>*Semicolon (;):</em></strong>* Ends an SQL statement.</li>
+<li><strong><em>*Case-Insensitive:</em></strong>* SQL keywords like SELECT and INSERT are not case-sensitive.</li>
+<li><strong><em>*Whitespace:</em></strong>* Spaces and new lines are allowed for better readability.</li>
+<li><strong><em>*Reserved Words:</em></strong>* Do not use SQL keywords as names, or write them in quotes/backticks.</li>
+<li>Single-line: -- comment</li>
+<li>Multi-line: /<em> comment  </em>/</li>
+<li><strong><em>*Data Constraints:</em></strong>* Use NOT NULL, UNIQUE, PRIMARY KEY, etc., to ensure data accuracy.</li>
+<li><strong><em>*String Values:</em></strong>* Enclose strings in single quotes ('text').</li>
+<li><strong><em>*Naming Rules:</em></strong>*<ul>
+<li>We Start with a letter</li>
+<li>We can only use Max 30 characters</li>
+<li>We only use letters, numbers and underscores (_)</li>
+</ul>
+</li>
+</ul>
+<h2 id="types">types :</h2>
+<h3 id="1-data-definition-language">1. Data Definition Language</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CREATE</td>
+<td>Creates a new table, a view on a table, or some other object in the database.</td>
+</tr>
+<tr>
+<td>ALTER</td>
+<td>Modifies an existing database object, such as a table</td>
+</tr>
+<tr>
+<td>DROP</td>
+<td>Deletes an entire table, a view of a table, or other objects in the database</td>
+</tr>
+<tr>
+<td>TRUNCATE</td>
+<td>Removes all records from a table but keeps the table structure intact.</td>
+</tr>
+<tr>
+<td>RENAME</td>
+<td>It is used to change the name of an existing database object, such as a table.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-data-manipulation-language">2. Data Manipulation Language</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INSERT</td>
+<td>Creates a record.</td>
+</tr>
+<tr>
+<td>UPDATE</td>
+<td>Modifies records.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Deletes records.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-data-query-language">3. Data Query Language</h3>
+<p>Data retrieval instructions are written in the data query language (<a href="https://www.geeksforgeeks.org/sql/dql-full-form/">DQL</a>), which is used to access relational databases. The <a href="https://www.geeksforgeeks.org/sql/sql-select-query/">SELECT</a> command is used by software programs to filter and return particular results from a SQL table.</p>
+<h3 id="4-data-control-language">4. Data Control language</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GRANT</td>
+<td>Gives a privilege to the user.</td>
+</tr>
+<tr>
+<td>REVOKE</td>
+<td>Takes back privileges granted by the user.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-transaction-control-language">5. Transaction Control Language</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COMMIT</td>
+<td>Saves all changes made during the current transaction on a permanent basis. Some databases provide an auto-commit feature, which can be configured using settings.</td>
+</tr>
+<tr>
+<td>ROLLBACK</td>
+<td>Reverts changes made during the current transaction, ensuring no unwanted changes are saved.</td>
+</tr>
+<tr>
+<td>SAVEPOINT</td>
+<td>Sets a point within a transaction to which changes can be rolled back, allowing partial rollbacks</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="benefits-of-sql">Benefits of SQL</h2>
+<ul>
+<li><strong><em>*Efficient:</em></strong>* Works fast even with large and complex data.</li>
+<li><strong><em>*Standard:</em></strong>* Works on most database systems.</li>
+<li><strong><em>*Scalable:</em></strong>* Can handle small to very large databases.</li>
+<li><strong><em>*Flexible:</em></strong>* Supports advanced logic using extensions like PL/SQL or T-SQL.</li>
+</ul>
+<h2 id="limitations-of-sql">Limitations of SQL</h2>
+<ul>
+<li><strong><em>*Complex:</em></strong>* Advanced tuning and optimization can be difficult.</li>
+<li><strong><em>*Scalability Issues:</em></strong>* Not ideal for huge or unstructured data.</li>
+<li><strong><em>*Different Versions:</em></strong>* Some SQL features vary by database.</li>
+<li><strong><em>*Not Real-Time:</em></strong>* Traditional SQL is not built for real-time analytics.</li>
+</ul>
+<p><strong><em>*Syntax:</em></strong>*</p>
+<p><pre><code>CREATE DATABASE database_name;
+
+
+CREATE DATABASE IF NOT EXISTS GeeksForGeeks;
+
+SHOW DATABASES;
+
+USE database_name;
+
+DROP DATABASE GeeksForGeeks;</code></pre></p>
+<p><pre><code>CREATE TABLE table_name  
+(  
+Column1 datatype (size),  
+column2 datatype (size),  
+.  
+.  
+columnN datatype(size)  
+);
+
+CREATE TABLE Customer(  
+    CustomerID INT PRIMARY KEY,  
+    FirstName VARCHAR(50),  
+    LastName VARCHAR(50),  
+    Country VARCHAR(50),  
+    Age INT CHECK (Age &gt;= 0 AND Age &lt;= 99),  // CHECK constraint, ensuring it’s within the range of 0 to 99.
+    Phone int(10)  
+);
+
+INSERT INTO Customer (CustomerID, FirstName, LastName, Country, Age, Phone)  
+VALUES   
+(1, &#x27;Luca&#x27;, &#x27;Bianchi&#x27;, &#x27;Italy&#x27;, 23, &#x27;xxxxxxxxxx&#x27;),  
+(2, &#x27;Aiko&#x27;, &#x27;Tanaka&#x27;, &#x27;Japan&#x27;, 21, &#x27;xxxxxxxxxx&#x27;),  
+(3, &#x27;Carlos&#x27;, &#x27;Gomez&#x27;, &#x27;Spain&#x27;, 24, &#x27;xxxxxxxxxx&#x27;),  
+(4, &#x27;Sofia&#x27;, &#x27;Müller&#x27;, &#x27;Germany&#x27;, 22, &#x27;xxxxxxxxxx&#x27;),  
+(5, &#x27;Ethan&#x27;, &#x27;Johnson&#x27;, &#x27;USA&#x27;, 25, &#x27;xxxxxxxxxx&#x27;);
+
+// ## Create Table from Existing Table (CREATE TABLE AS SELECT)
+
+CREATE TABLE new_table_name AS  
+SELECT column1, column2, ...  
+FROM existing_table_name  
+WHERE ...;
+
+CREATE TABLE SubTable AS  
+SELECT CustomerID, CustomerName  
+FROM customer;
+
+
+</code></pre></p>
+<h2 id="select-query">SELECT Query</h2>
+<p><pre><code>SELECT column1,column2.... FROM table_name;
+
+### Select Specific Column
+
+SELECT FirstName, LastName   
+FROM Customer;
+
+### Select All Columns
+
+SELECT * FROM Customer;
+
+### SELECT Statement with WHERE Clause
+
+SELECT FirstName   
+FROM Customer   
+WHERE Age = 21;
+
+### SELECT with GROUP BY Clause
+
+SELECT Country, COUNT(*) AS customer_count  
+FROM Customer  
+GROUP BY Country;
+
+### SELECT with DISTINCT Clause
+
+SELECT DISTINCT Country  
+FROM Customer;
+
+### SELECT Statement with HAVING Clause
+
+SELECT Country, COUNT(*) AS customer_count  
+FROM Customer  
+GROUP BY Country  
+HAVING COUNT(*) &gt;= 2;
+
+### SELECT Statement with ORDER BY clause
+
+SELECT * FROM Customer ORDER BY Age DESC;
+
+</code></pre></p>
+<h2 id="where-clause">WHERE Clause</h2>
+<p><pre><code>### Where Clause with Logical Operators
+
+SELECT * FROM Employees WHERE Age=24;
+
+###  WHERE with Comparison Operators
+
+SELECT EmpID, Name, Country FROM Employees WHERE Age &gt; 21;
+
+### ****Where Clause with BETWEEN**** Operator
+
+SELECT * FROM Employees  
+WHERE Age BETWEEN 22 AND 24;
+
+### Where Clause with LIKE Operator
+
+SELECT * FROM Employees   
+WHERE Name LIKE &#x27;L%&#x27;;
+
+### ****Where Clause with IN**** Operator
+
+SELECT Name FROM Employees  
+WHERE Age IN (21,23);</code></pre><br />
+<img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260522173421.png" alt="Pasted image 20260522173421.png" loading="lazy"></p>
+<h2 id="delete-statement">DELETE Statement</h2>
+<p><pre><code>###  Deleting Single Record
+
+DELETE FROM Employees   
+WHERE NAME = &#x27;Ethan&#x27;;
+
+### Deleting Multiple Records
+
+DELETE FROM Employees   
+WHERE department = &#x27;Development&#x27;;
+
+### Delete All Records from a Table
+
+DELETE FROM Employees;
+
+
+## Rolling Back DELETE Operations
+
+BEGIN TRANSACTION;
+DELETE FROM Employees
+WHERE department = &#x27;Development&#x27;;  
+  
+-- If needed, you can rollback the deletion  
+ROLLBACK;</code></pre></p>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Filtered DELETE</p><p>The statement now ends after WHERE. A semicolon after the table name would run an unrestricted DELETE before the filter. The rollback example was tested on two disposable rows.</p></div></p>
+<p>^review-fix</p>
+<h2 id="insert-into-statement">INSERT INTO Statement</h2>
+<p><pre><code>### Inserting Data into All Columns
+
+  
+INSERT INTO Student (ROLL_NO, NAME, ADDRESS, PHONE, AGE)   
+VALUES  (1, &#x27;Liam&#x27;, &#x27;New York&#x27;, &#x27;xxxxxxxxxx&#x27;, 18),  
+   (2, &#x27;Sophia&#x27;, &#x27;Berlin&#x27;, &#x27;xxxxxxxxxx&#x27;, 18),  
+   (3, &#x27;Akira&#x27;, &#x27;Tokyo&#x27;, &#x27;xxxxxxxxxx&#x27;, 20),  
+   (4, &#x27;Carlos&#x27;, &#x27;Tokyo&#x27;, &#x27;xxxxxxxxxx&#x27;, 18);
+   
+### Inserting Data into Specific Columns
+
+INSERT INTO Student (ROLL_NO, NAME, AGE)   
+VALUES (6, &#x27;Hiroshi&#x27;, 19);
+
+### nserting Multiple Rows at Once
+
+INSERT INTO Student (ROLL_NO, NAME, ADDRESS, PHONE, AGE)   
+VALUES  
+(7, &#x27;Mateo Garcia&#x27;, &#x27;Madrid&#x27;, &#x27;xxxxxxxxxx&#x27;, 15),  
+(8, &#x27;Hana Suzuki&#x27;, &#x27;Osaka&#x27;, &#x27;xxxxxxxxxx&#x27;, 18),  
+(9, &#x27;Oliver Jensen&#x27;, &#x27;Copenhagen&#x27;, &#x27;xxxxxxxxxx&#x27;, 17),  
+(10, &#x27;Amelia Brown&#x27;, &#x27;London&#x27;, &#x27;xxxxxxxxxx&#x27;, 17);
+
+### Inserting Data from One Table into Another Table
+
+1)Insert All Columns from Another Table
+INSERT INTO Student  
+SELECT * FROM OldStudent;
+
+2) Insert Specific Columns from Another Table
+INSERT INTO Student (Name, Age)  
+SELECT Name, Age  
+FROM OldStudent;
+
+3)  Insert Specific Rows Based on Condition
+INSERT INTO Student  
+SELECT * FROM OldStudent  
+WHERE Age &gt; 20;
+</code></pre></p>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Added</mark> · SQL safety</p><p>Examples are independent. Practise in a disposable schema. A DELETE without WHERE affects every row. Check selected rows before changing them. DDL rollback, TRUNCATE behavior and identity reset vary by engine. Logical query order is separate from the optimizer’s physical plan.</p></div></p>
+<h2 id="drop-and-truncate">DROP and TRUNCATE</h2>
+<p><strong><em>*Syntax:</em></strong>*</p>
+<p>DROP object object_name ;</p>
+<p>eg : DROP TABLE table_name; , DROP DATABASE database_name;</p>
+<p><strong><em>*Syntax:</em></strong>*</p>
+<p>TRUNCATE TABLE  table_name;</p>
+<p><img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260522174102.png" alt="Pasted image 20260522174102.png" loading="lazy"></p>
+<p><a href="/review-register/">Review register</a></p>
+<nav class="note-nav"><a class="next" href="/n/sql/sql-operators/"><span>Next</span>SQL Operators</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#the-exact-order-of-sql-execution">The Exact Order of SQL Execution</a><a class="note-link toc-h2" href="#rules-for-writing-sql-queries">Rules for Writing SQL Queries</a><a class="note-link toc-h2" href="#types">types :</a><a class="note-link toc-h3" href="#1-data-definition-language">1. Data Definition Language</a><a class="note-link toc-h3" href="#2-data-manipulation-language">2. Data Manipulation Language</a><a class="note-link toc-h3" href="#3-data-query-language">3. Data Query Language</a><a class="note-link toc-h3" href="#4-data-control-language">4. Data Control language</a><a class="note-link toc-h3" href="#5-transaction-control-language">5. Transaction Control Language</a><a class="note-link toc-h2" href="#benefits-of-sql">Benefits of SQL</a><a class="note-link toc-h2" href="#limitations-of-sql">Limitations of SQL</a><a class="note-link toc-h1" href="#select-query">SELECT Query</a><a class="note-link toc-h1" href="#where-clause">WHERE Clause</a><a class="note-link toc-h1" href="#delete-statement">DELETE Statement</a><a class="note-link toc-h1" href="#insert-into-statement">INSERT INTO Statement</a><a class="note-link toc-h1" href="#drop-and-truncate">DROP and TRUNCATE</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

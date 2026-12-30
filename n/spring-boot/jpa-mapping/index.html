@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPA Mapping | My Obsidian Notes</title>
+<meta name="description" content="Spring Boot notes: JPA Mapping">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link active" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">JPA Mapping</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 2 Spring JPA</nav>
+<p>-&gt; Bidirectional Mapping : - Suppose we have two entities: <code>Student</code> and <code>Course</code>.<br />
+- From a <strong>student’s perspective</strong>, we want:<br />
+    <code>student.getCourses();</code><br />
+- From a <strong>course’s perspective</strong>, we also want:<br />
+    <code>course.getStudents();</code></p>
+<p>if we add both <br />
+<pre><code>class Student {
+   @ManyToMany
+   List&lt;Course&gt; courses;
+}
+
+class Course {
+   @ManyToMany
+   List&lt;Student&gt; students;
+}</code></pre><br />
+Now, Hibernate sees two mappings → it thinks there are two separate relationships and creates two join tables 🤯.</p>
+<p>to solve this we have <br />
+-&gt; <strong>Owning Side</strong> (responsible for writing to the database), and the other side as the <strong>Inverse side</strong> (just for reading/mirroring).<br />
+- <strong>Owning side</strong> → the side that actually controls the foreign key column in the database.<br />
+    - This side’s mapping decides what goes into the DB.<br />
+    - Example: in <code>@ManyToOne</code>, the “many” side is the owner because it physically has the foreign key.<br />
+- <strong>Inverse side (mappedBy)</strong> → the side that just mirrors the relationship.<br />
+    - You mark it with <code>mappedBy = &quot;fieldName&quot;</code>.<br />
+    - This side doesn’t generate extra updates. It just reflects what the owner says.</p>
+<p>Types:-</p>
+<h2 id="1-one-to-one">🏗 1. <strong>One-to-One</strong></h2>
+<p><strong>Real-world examples:</strong><br />
+- User ↔ Profile<br />
+- Order ↔ Payment<br />
+- Country ↔ Capital</p>
+<h3 id="first-principles">💡 First Principles</h3>
+<ul>
+<li>In DB, 1–1 can be modeled in <strong>two ways</strong>:<ol>
+<li>Add FK in either table (<code>user.profile_id</code> OR <code>profile.user_id</code>).</li>
+<li>Or merge both into a single table (but then not really two entities).</li>
+</ol>
+</li>
+<li>Question: <strong>Which entity depends on which?</strong></li>
+</ul>
+<h3 id="design-rules">🔥 Design Rules</h3>
+<ul>
+<li>The <strong>dependent entity (child)</strong> should own the FK → it can’t exist without the parent.</li>
+<li>The <strong>parent entity (root)</strong> should not carry FKs for optional dependents → wasteful <code>NULL</code>s.</li>
+</ul>
+<h4 id="example-1-user-profile">✅ Example 1: User ↔ Profile</h4>
+<ul>
+<li>A user may exist without a profile → profile depends on user.</li>
+<li>FK → <code>profile.user_id</code></li>
+<li><strong>Profile = owning side</strong><br />
+<pre><code>@Entity
+class User {
+    @Id Long id;
+
+    @OneToOne(mappedBy = &quot;user&quot;)
+    Profile profile;
+}
+
+@Entity
+class Profile {
+    @Id Long id;
+
+    @OneToOne
+    @JoinColumn(name = &quot;user_id&quot;) // FK here
+    User user;
+}
+</code></pre><br />
+ ✅ Example 2: Order ↔ Payment</li>
+<li>Payment cannot exist without an Order.</li>
+<li>FK → <code>payment.order_id</code></li>
+<li><strong>Payment = owning side</strong></li>
+</ul>
+<p>But if business rules say <em>every order MUST have exactly one payment record</em>, you could push FK into <code>order.payment_id</code>. But that’s less common.<br />
+👉 <strong>Rule of Thumb:</strong> In One-to-One, <strong>child/dependent entity = owning side.</strong></p>
+<h2 id="2-one-to-many-many-to-one">🏗 2. <strong>One-to-Many / Many-to-One</strong></h2>
+<p><strong>Real-world examples:</strong><br />
+- User ↔ Posts<br />
+- Department ↔ Employees<br />
+- Category ↔ Products</p>
+<h3 id="first-principles_1">💡 First Principles</h3>
+<ul>
+<li>For a conventional bidirectional one-to-many FK mapping the key sits on the <strong>many</strong> side (you don’t want an array of IDs inside User table).</li>
+</ul>
+<h3 id="design-rules_1">🔥 Design Rules</h3>
+<ul>
+<li>The <strong>“many” entity owns the relationship</strong>, because its table carries the FK.</li>
+</ul>
+<h3 id="example-user-posts">✅ Example: User ↔ Posts</h3>
+<p><code>post table → user_id (FK)</code></p>
+<p><pre><code>@Entity
+class User {
+    @Id Long id;
+
+    @OneToMany(mappedBy = &quot;user&quot;)
+    List&lt;Post&gt; posts;
+}
+
+@Entity
+class Post {
+    @Id Long id;
+
+    @ManyToOne
+    @JoinColumn(name = &quot;user_id&quot;) // FK
+    User user;
+}
+</code></pre><br />
+- <code>Post</code> = owning side<br />
+- <code>User</code> = inverse<br />
+👉 Always: <strong>Many side owns.</strong></p>
+<h2 id="3-many-to-many">🏗 3. <strong>Many-to-Many</strong></h2>
+<p><strong>Real-world examples:</strong><br />
+- Student ↔ Course<br />
+- Actor ↔ Movie<br />
+- Developer ↔ Project</p>
+<h3 id="first-principles_2">💡 First Principles</h3>
+<ul>
+<li>In DB, we must use a <strong>join table</strong> (<code>student_course</code>).</li>
+<li>Both sides are “many”, so who should own?</li>
+<li>Technically either can, but in practice: choose the side you query more often.</li>
+</ul>
+<h3 id="design-rules_2">🔥 Design Rules</h3>
+<ul>
+<li>Put <code>@JoinTable</code> in whichever entity is <strong>business primary</strong> (the one you’ll save/update more often).</li>
+<li>The other side just mirrors with <code>mappedBy</code>.</li>
+</ul>
+<h3 id="example-student-course">✅ Example: Student ↔ Course</h3>
+<p><pre><code>@Entity
+class Student {
+    @Id Long id;
+
+    @ManyToMany
+    @JoinTable(
+       name = &quot;student_course&quot;,
+       joinColumns = @JoinColumn(name = &quot;student_id&quot;),
+       inverseJoinColumns = @JoinColumn(name = &quot;course_id&quot;)
+    )
+    List&lt;Course&gt; courses;
+}
+
+@Entity
+class Course {
+    @Id Long id;
+
+    @ManyToMany(mappedBy = &quot;courses&quot;)
+    List&lt;Student&gt; students;
+}
+</code></pre></p>
+<ul>
+<li><code>Student</code> = owning side (chooses join table structure).</li>
+<li><code>Course</code> = inverse side.</li>
+</ul>
+<h2 id="4-owning-side-vs-inverse-side-big-picture">🏗 4. <strong>Owning Side vs Inverse Side (Big Picture)</strong></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mapping</th>
+<th>Who’s Owning Side?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-to-One</td>
+<td>Dependent/child entity (FK in its table)</td>
+</tr>
+<tr>
+<td>One-to-Many</td>
+<td>“Many” entity (FK in its table)</td>
+</tr>
+<tr>
+<td>Many-to-One</td>
+<td>Same as above (the “many” class)</td>
+</tr>
+<tr>
+<td>Many-to-Many</td>
+<td>The one with <code>@JoinTable</code> (business-driven choice)</td>
+</tr>
+<tr>
+<td><strong><em>Consistency</em></strong>:</td>
+<td></td>
+</tr>
+<tr>
+<td>- Always set both sides in code (<code>user.setProfile(p)</code> AND <code>p.setUser(user)</code>) to avoid weird states.</td>
+<td></td>
+</tr>
+<tr>
+<td># Cascading in JPA</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Problem without cascade:</strong><br />
+If you want to save a patient and its insurance, you’d need:<br />
+<code>repo.save(insurance); </code><br />
+<code>repo.save(patient);</code></p>
+<p>That’s repetitive. Cascade says: <em>“when I save/delete/merge the parent, do the same for children automatically.”</em></p>
+<p><strong>Cascade types:</strong></p>
+<ul>
+<li><code>PERSIST</code> → save children when saving parent.</li>
+<li><code>MERGE</code> → update children when updating parent.</li>
+<li><code>REMOVE</code> → delete children when deleting parent.</li>
+<li><code>REFRESH</code> → refresh children when refreshing parent.</li>
+<li><code>DETACH</code> → detach children from persistence context.</li>
+<li><code>ALL</code> → all of the above.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<p><strong><code>@OneToOne(mappedBy = &quot;patient&quot;, cascade = CascadeType.ALL) </code><br />
+<code>private Insurance insurance;</code></strong></p>
+<p><strong>Now just:</strong></p>
+<p><strong><code>Insurance insurance = new Insurance(); insurance.setPatient(patient); patient.setInsurance(insurance); </code><br />
+<code>repo.save(patient); // insurance auto-saved</code></strong></p>
+<h2 id="re-assign-appointment-cascading-example">Re-assign Appointment (Cascading Example)</h2>
+<p><strong>Problem:</strong><br />
+What if appointment was linked to <code>patient A</code>, now must move to <code>patient B</code>?<br />
+If you don’t update both sides correctly:</p>
+<ul>
+<li>Old patient still thinks appointment exists.</li>
+<li>DB may not update FK.</li>
+<li>Orphan removal may delete appointment unintentionally.</li>
+</ul>
+<p><strong>Solution:</strong>  Always maintain both sides.</p>
+<p><code>oldPatient.getAppointments().remove(appt);</code><br />
+<code>newPatient.getAppointments().add(appt);</code> for a reassignable child. Do not rely on moving an orphan-removal child after removal.<br />
+<code> appt.setPatient(newPatient);</code><br />
+Then save.</p>
+<h2 id="orphanremoval-vs-cascade-remove">OrphanRemoval vs Cascade REMOVE</h2>
+<p><strong>Problem:</strong><br />
+Suppose you want deleting a parent to also delete children. Easy → <code>CascadeType.REMOVE</code>.<br />
+But what if you just remove a child from the parent’s collection? By default, it only <em>unlinks</em> but doesn’t delete DB row.</p>
+<p>👉 That’s what <strong><code>orphanRemoval = true</code></strong> is for.<br />
+- <code>CascadeType.REMOVE</code>: delete children when parent is deleted.<br />
+- <code>orphanRemoval = true</code>: delete child if it’s removed from the collection.</p>
+<p><strong>Example:</strong></p>
+<p><code>@OneToMany(mappedBy = &quot;patient&quot;, cascade = CascadeType.ALL, orphanRemoval = true) private List&lt;Appointment&gt; appointments;</code><br />
+<code>patient.getAppointments().remove(appt);  // appt deleted in DB automatically</code></p>
+<h2 id="fetchtype-eager-vs-lazy">FetchType EAGER vs LAZY</h2>
+<h3 id="1-eager">1. <strong>EAGER</strong></h3>
+<p>The association must be available when returned. Separate selects are possible, so check for N+1 even here.</p>
+<ul>
+<li>Children are loaded <strong>immediately</strong> with parent.</li>
+<li>Hibernate may join or issue secondary queries.</li>
+<li>Good when you <em>always need</em> related data.</li>
+<li>Default for: <code>@OneToOne</code>, <code>@ManyToOne</code>.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<p><code>@OneToOne(fetch = FetchType.EAGER) private Insurance insurance;</code></p>
+<p>SQL behind the scenes:</p>
+<p><code>SELECT p.*, i.* FROM patient p LEFT JOIN insurance i ON p.id = i.patient_id;</code></p>
+<p>👉 Advantage: fewer queries if you always need children.<br />
+👉 Disadvantage: heavy joins even if you don’t need them → performance hit, Cartesian explosion if many children.</p>
+<h3 id="2-lazy">2. <strong>LAZY</strong></h3>
+<ul>
+<li>LAZY requests deferred fetching. JPA treats it as a hint.</li>
+<li>A collection wrapper may initialize on iteration or size access, requiring an open persistence context.</li>
+<li>Default for: <code>@OneToMany</code>, <code>@ManyToMany</code>.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<p><code>@OneToMany(mappedBy = &quot;patient&quot;, fetch = FetchType.LAZY) private List&lt;Appointment&gt; appointments;</code></p>
+<p>SQL behind the scenes:</p>
+<p><code>SELECT * FROM patient; -- first -- and only when you call p.getAppointments(): SELECT * FROM appointment WHERE patient_id = ?;</code></p>
+<p>👉 Advantage: faster initial queries, no unnecessary data.<br />
+👉 Disadvantage: can lead to <strong>N+1 problem</strong> if you loop over multiple parents.</p>
+<h2 id="best-practices">Best Practices</h2>
+<ul>
+<li>Default everything to <strong>LAZY</strong>.</li>
+<li>If you need related entities → fetch them explicitly with:<ul>
+<li><strong>JPQL JOIN FETCH</strong></li>
+<li><strong>EntityGraph</strong></li>
+<li><strong>DTO projections</strong></li>
+</ul>
+</li>
+<li>This gives you <strong>control</strong> instead of Hibernate deciding for you.</li>
+</ul>
+<h2 id="n1-query-problem">N+1 Query Problem</h2>
+<p>if default/ set fetch type is lazy then if you call an entity and you also want some related data the it will call each query for each access .<br />
+In JPA:</p>
+<p><code>List&lt;Patient&gt; patients = patientRepo.findAll();</code><br />
+<code> for(Patient p : patients) {    System.out.println(p.getAppointments().size()); }</code></p>
+<ul>
+<li>Query 1: <code>SELECT * FROM patient</code> → fetch all patients (say 100).</li>
+<li>Then, for each patient:<br />
+    Query 2: <code>SELECT * FROM appointment WHERE patient_id = 1</code><br />
+    Query 3: <code>SELECT * FROM appointment WHERE patient_id = 2</code><br />
+    ... up to Query 101.</li>
+</ul>
+<p>👉 That’s <strong>1 + N queries</strong> = <strong>N+1 problem</strong>.</p>
+<h2 id="why-does-this-happen">Why does this happen?</h2>
+<ul>
+<li>Because <strong>default fetch type for OneToMany is LAZY</strong>.</li>
+<li>JPA fetches patients first (cheap).</li>
+<li>Then, when you access <code>patient.getAppointments()</code>, Hibernate realizes:<br />
+<em>“Oops, I don’t have appointments in memory, let me fire a query for this patient.”</em></li>
+</ul>
+<p>This repeats for every patient.</p>
+<h2 id="why-is-it-bad">Why is it bad?</h2>
+<ul>
+<li><strong>Performance disaster</strong>:<ul>
+<li>If N = 1000 patients → 1001 queries.</li>
+<li>If each query takes ~5ms → 5 seconds wasted.</li>
+</ul>
+</li>
+<li><strong>Database overload</strong>: multiple round-trips, locks, caching overhead.</li>
+<li><strong>Scaling bottleneck</strong>: with bigger data, the issue explodes.</li>
+</ul>
+<h2 id="solutions">Solutions</h2>
+<h3 id="1-fetch-join">✅ 1. <strong>Fetch Join</strong></h3>
+<p>Force Hibernate to join in a single query:<br />
+<code>@Query(&quot;SELECT p FROM Patient p LEFT JOIN FETCH p.appointments&quot;)</code><br />
+<code> List&lt;Patient&gt; findAllWithAppointments();</code></p>
+<p>Now → <strong>1 query only</strong>.</p>
+<h3 id="2-entity-graphs">✅ 2. <strong>Entity Graphs</strong></h3>
+<p>Tell JPA which relationships to fetch:<br />
+<code>@EntityGraph(attributePaths = &quot;appointments&quot;) List&lt;Patient&gt; findAll();</code><br />
+Same result as fetch join, but cleaner with Spring Data JPA.</p>
+<h3 id="3-batch-fetching">✅ 3. <strong>Batch Fetching</strong></h3>
+<p>Hibernate feature: fetch children in batches.<br />
+<code>@OneToMany(mappedBy = &quot;patient&quot;) @BatchSize(size = 20) </code><br />
+<code>private List&lt;Appointment&gt; appointments;</code></p>
+<p>Instead of N queries, Hibernate groups them:</p>
+<ul>
+<li>Query 1: Patients</li>
+<li>Query 2: Appointments for patient 1–20</li>
+<li>Query 3: Appointments for patient 21–40<br />
+    👉 Reduces round-trips.</li>
+</ul>
+<h3 id="4-dto-projection">✅ 4. <strong>DTO Projection</strong></h3>
+<p>Skip fetching entities, directly fetch what you need:</p>
+<p>`@Query("SELECT new com.example.dto.PatientDTO(p.id, p.name, a.date) " +        "FROM Patient p LEFT JOIN p.appointments a") List<PatientDTO> </p>
+<p><code>findPatientWithAppointments();</code></p>
+<p>Loads exactly the fields → <strong>no lazy loading risk</strong>.</p>
+<p>// so basically if we have 2 tables </p>
+<p>student - id,name, dept_id<br />
+depatment - id,name </p>
+<p>deptid=id of deptartment <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020261224174541.png" alt="Pasted image 20261224174541.png" loading="lazy"></p>
+<p>foreign key : if in a table we have a column which primary key of another table then this column is foreign key.</p>
+<p>and entity with foreign key is the owning which contain @joincolumn . and in other table (department we have specify that to which we are mapping it )</p>
+<p>eg : </p>
+<h2 id="1-one-to-one_1">1. One-to-One</h2>
+<p><strong>Student.java</strong><br />
+<pre><code>@OneToOne
+@JoinColumn(name = &quot;card_id&quot;, unique = true)
+private IdCard card;</code></pre></p>
+<p><strong>IdCard.java</strong><br />
+<pre><code>@OneToOne(mappedBy = &quot;card&quot;)
+// we mappedBy as &quot;card&quot; because in student.java we have (private IdCard card;)
+
+private Student student;</code></pre><br />
+- Foreign key: <code>card_id</code> in Student.<br />
+- Owning side: Student.</p>
+<h2 id="2-one-to-many-and-many-to-one">2. One-to-Many and Many-to-One</h2>
+<p>These are opposite sides of the same relationship.<br />
+<strong>Department.java</strong><br />
+<pre><code>@OneToMany(mappedBy = &quot;department&quot;)
+private List&lt;Student&gt; students = new ArrayList&lt;&gt;();</code></pre></p>
+<p><strong>Student.java</strong><br />
+<pre><code>@ManyToOne
+@JoinColumn(name = &quot;department_id&quot;)
+private Department department;</code></pre><br />
+- Foreign key: <code>department_id</code> in Student.<br />
+- Owning side: Student (many side).</p>
+<h2 id="3-many-to-many_1">3. Many-to-Many</h2>
+<p><strong>Student.java</strong><br />
+<pre><code>@ManyToMany
+@JoinTable( // useful for conjuction 
+    name = &quot;student_course&quot;,  // Name of the third table.
+    
+    joinColumns = @JoinColumn(name = &quot;student_id&quot;), 
+    // Foreign key referencing the **current entity** (Student).
+    
+    inverseJoinColumns = @JoinColumn(name = &quot;course_id&quot;)
+    // Foreign key referencing the **other entity** (Course).
+)
+private Set&lt;Course&gt; courses = new HashSet&lt;&gt;();</code></pre></p>
+<p><strong>Course.java</strong><br />
+<pre><code>@ManyToMany(mappedBy = &quot;courses&quot;) // mappedby=courses (private Set&lt;Course&gt; courses)
+private Set&lt;Student&gt; students= new ArrayList&lt;&gt;();</code></pre></p>
+<ul>
+<li>Foreign keys: <code>student_id</code> and <code>course_id</code> in the third table.</li>
+<li>Owning side: Student.</li>
+</ul>
+<p><strong>Simple trick to remember</strong><br />
+ - <code>joinColumns</code> → My ID.<br />
+- <code>inverseJoinColumns</code> → Other entity's ID.<br />
+- <code>mappedBy</code> → Other entity's owning field name.<br />
+- <code>@JoinTable</code> → Third table connecting both entities.</p>
+<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/theory-3/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/jpql-and-query-method/"><span>Next</span>JPQL And Query Method</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#1-one-to-one">🏗 1. One-to-One</a><a class="note-link toc-h3" href="#first-principles">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules">🔥 Design Rules</a><a class="note-link toc-h1" href="#2-one-to-many-many-to-one">🏗 2. One-to-Many / Many-to-One</a><a class="note-link toc-h3" href="#first-principles_1">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules_1">🔥 Design Rules</a><a class="note-link toc-h3" href="#example-user-posts">✅ Example: User ↔ Posts</a><a class="note-link toc-h1" href="#3-many-to-many">🏗 3. Many-to-Many</a><a class="note-link toc-h3" href="#first-principles_2">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules_2">🔥 Design Rules</a><a class="note-link toc-h3" href="#example-student-course">✅ Example: Student ↔ Course</a><a class="note-link toc-h1" href="#4-owning-side-vs-inverse-side-big-picture">🏗 4. Owning Side vs Inverse Side (Big Picture)</a><a class="note-link toc-h1" href="#re-assign-appointment-cascading-example">Re-assign Appointment (Cascading Example)</a><a class="note-link toc-h1" href="#orphanremoval-vs-cascade-remove">OrphanRemoval vs Cascade REMOVE</a><a class="note-link toc-h1" href="#fetchtype-eager-vs-lazy">FetchType EAGER vs LAZY</a><a class="note-link toc-h3" href="#1-eager">1. EAGER</a><a class="note-link toc-h3" href="#2-lazy">2. LAZY</a><a class="note-link toc-h2" href="#best-practices">Best Practices</a><a class="note-link toc-h1" href="#n1-query-problem">N+1 Query Problem</a><a class="note-link toc-h2" href="#why-does-this-happen">Why does this happen?</a><a class="note-link toc-h2" href="#why-is-it-bad">Why is it bad?</a><a class="note-link toc-h2" href="#solutions">Solutions</a><a class="note-link toc-h3" href="#1-fetch-join">✅ 1. Fetch Join</a><a class="note-link toc-h3" href="#2-entity-graphs">✅ 2. Entity Graphs</a><a class="note-link toc-h3" href="#3-batch-fetching">✅ 3. Batch Fetching</a><a class="note-link toc-h3" href="#4-dto-projection">✅ 4. DTO Projection</a><a class="note-link toc-h2" href="#1-one-to-one_1">1. One-to-One</a><a class="note-link toc-h2" href="#2-one-to-many-and-many-to-one">2. One-to-Many and Many-to-One</a><a class="note-link toc-h2" href="#3-many-to-many_1">3. Many-to-Many</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

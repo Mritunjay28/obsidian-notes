@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encapsulation &amp;&amp; Inheritance | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Encapsulation &amp;&amp; Inheritance">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link active" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Encapsulation &amp;&amp; Inheritance</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<pre><code>    **1. Introduction: The Four Pillars of OOP**
+</code></pre>
+<p>Object-Oriented Programming (OOP) mimics real-world entities and their characteristics in software. The four foundational pillars supporting Java OOP architecture are:</p>
+<ol>
+<li><strong>Encapsulation</strong></li>
+<li><strong>Inheritance</strong></li>
+<li><strong>Abstraction</strong></li>
+<li><strong>Polymorphism</strong></li>
+</ol>
+<hr />
+<p><strong>2. Pillar 1: Encapsulation</strong><br />
+<img src="/content/01%20OOPs/99%20images/Pasted%20image%2020261210200502.png" alt="Pasted image 20261210200502.png" loading="lazy"></p>
+<p><strong>A. Definition &amp; Dual Rules</strong></p>
+<p>Encapsulation comes from "en-capsule" — wrapping related components into a single protective container.</p>
+<p><pre><code>               ┌──────────────────────────────────────────────────┐
+               │                  CLASS / OBJECT                  │
+               │  ┌────────────────────┐  ┌────────────────────┐  │
+               │  │  Private Data /    │  │  Public Methods /  │  │
+               │  │  Fields (State)    │  │  Behaviors         │  │
+               │  └────────────────────┘  └────────────────────┘  │
+               └──────────────────────────────────────────────────┘</code></pre></p>
+<p>Encapsulation mandates two fundamental rules:</p>
+<ol>
+<li><strong>Data &amp; Behavior Bundling</strong>: Data (variables/fields) and behaviors (methods) must be encapsulated together within an object/class.</li>
+<li><strong>Restricted Data Access (Data Hiding)</strong>: Direct, unrestricted access to an object's internal data from outside the class must be prohibited.</li>
+</ol>
+<hr />
+<p><strong>B. Real-World Motivation: Bank Account Example</strong></p>
+<ul>
+<li><strong>Without Encapsulation</strong>: If <code>balance</code> is exposed publicly, external code can execute <code>ba.balance = 1000000;</code>, modifying account funds arbitrarily.</li>
+<li><strong>With Encapsulation</strong>: Direct modification of <code>balance</code> is forbidden. Modifications occur strictly through controlled behaviors (<code>deposit()</code> and <code>withdraw()</code>) containing business logic and validations.</li>
+</ul>
+<p><pre><code>// Encapsulated Class
+class BankAccount {
+    private double balance; // Data hidden from external modification
+
+    public void deposit(double amount) {
+        if (amount &gt; 0) {
+            balance += amount; // Internal modification after validation
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount &gt; 0 &amp;&amp; amount &lt;= balance) { // Validation check
+            balance -= amount;
+        }
+    }
+
+    public double getBalance() {
+        return balance; // Read-only access
+    }
+}</code></pre></p>
+<hr />
+<p><strong>C. Getters, Setters &amp; Validations</strong></p>
+<ul>
+<li><strong>Getters (</strong><strong>getField()</strong><strong>)</strong>: Public methods that return field values for read access without allowing direct mutation.</li>
+<li><strong>Setters (</strong><strong>setField()</strong><strong>)</strong>: Public methods that update field values after running validations.</li>
+<li><strong>Validation Advantages</strong>:<ul>
+<li><strong>Age Validation</strong>: Restrict setting age to a realistic range (e.g., $0 &lt; \text{age} &lt; 120$).</li>
+<li><strong>Roll Number Bounds</strong>: Restrict values within valid institutional bounds.</li>
+<li><strong>College Name Verification</strong>: Verify college validity against external API databases before updating.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p><strong>3. Access Modifiers in Java</strong></p>
+<p>Access modifiers dictate the visibility and accessibility of classes, variables, methods, and constructors.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Access Modifier</th>
+<th>Within Same Class</th>
+<th>Within Same Package</th>
+<th>Subclass (Other Package)</th>
+<th>World (Anywhere)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>private</strong></td>
+<td><strong>Yes</strong></td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>default</strong> <em>(no keyword)</em></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>protected</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>public</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><strong>Strictness Hierarchy &amp; Production Best Practices</strong></p>
+<p>$$\text{Strictness: } \text{private} &gt; \text{default} &gt; \text{protected} &gt; \text{public}$$</p>
+<ul>
+<li><strong>Production Usage</strong>: <code>private</code> and <code>public</code> represent the vast majority of real-world use cases24. <code>default</code> and <code>protected</code> are used sparingly.</li>
+<li><strong>Top-Level Class Restrictions</strong>: Root classes can <strong>only</strong> be marked <code>public</code> or <code>default</code>. Marking a root class <code>private</code> or <code>protected</code> causes a compile-time error because a root class has no outer class or inheritance context relative to which it could be restricted. <em>(Nested/Inner classes are the sole exception and can be</em> <em>private__)</em>.</li>
+</ul>
+<hr />
+<p><strong>4. Java Packages &amp; Imports</strong></p>
+<p><strong>A. What is a Package?</strong></p>
+<p>A <strong>Package</strong> is a directory/folder structure used to group related classes and interfaces together, avoiding naming conflicts.</p>
+<p><pre><code>package college; // Declares that this class belongs to the &#x27;college&#x27; package
+
+public class Student {
+    public void print() {
+        System.out.println(&quot;College Student&quot;);
+    }
+}</code></pre></p>
+<hr />
+<p><strong>B. Package Imports &amp; Disambiguation</strong></p>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Using another package</p><p>An accessible class can be named in full. An import saves typing and resolves the short name at compile time.</p></div></p>
+<p>^review-fix</p>
+<p>Use the fully qualified accessible type name or an import for its simple name. java.lang is implicitly imported.</p>
+<p><pre><code>import college.Student; // Imports specific class
+import school.*;         // Imports all public classes in package using wildcard (*)</code></pre></p>
+<p><strong>Resolving Naming Collisions</strong></p>
+<p>When two packages (<code>college</code> and <code>school</code>) contain classes with the same name (<code>Student</code>), explicit package qualification resolves ambiguity:</p>
+<p><pre><code>college.Student s1 = new college.Student();
+school.Student s2 = new school.Student();</code></pre></p>
+<hr />
+<p><strong>C. Inbuilt Java Packages &amp; JVM Class Loading</strong></p>
+<p>Java provides extensive standard library packages:</p>
+<ul>
+<li><strong>java.lang</strong>: Core language features (e.g., <code>String</code>, <code>System</code>). Automatically imported into every Java file.</li>
+<li><strong>java.util</strong>: Data structures &amp; frameworks (e.g., <code>ArrayList</code>, <code>Scanner</code>).</li>
+<li><strong>java.io</strong>: File handling and stream I/O operations.</li>
+</ul>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Loading a class</p><p>An unused import cannot by itself trigger runtime loading. Separate name resolution from the JVM’s runtime behavior.</p></div></p>
+<p><strong>JVM execution</strong> — Imports resolve names at compile time. An unused import alone does not load or initialize a class at runtime.</p>
+<hr />
+<p><strong>5. Pillar 2: Inheritance</strong><br />
+<img src="/content/01%20OOPs/99%20images/Pasted%20image%2020261210200610.png" alt="Pasted image 20261210200610.png" loading="lazy"></p>
+<p><strong>A. Concept &amp; IS-A Relationship</strong></p>
+<p><strong>Inheritance</strong> allows a child class (subclass) to acquire non-private properties and behaviors from a parent class (superclass).</p>
+<ul>
+<li><strong>IS-A Relationship</strong>: Represents natural hierarchical classification.<ul>
+<li><em>Car</em> <strong>IS-A</strong> _Vehicle</li>
+<li><em>EngineeringStudent</em> <strong>IS-A</strong> _Student</li>
+</ul>
+</li>
+<li><strong>Syntax Keyword</strong>: <strong>extends</strong>.</li>
+</ul>
+<p><pre><code>class Student { // Superclass / Parent Class
+    public void markAttendance() {
+        System.out.println(&quot;Attendance Marked&quot;);
+    }
+}
+
+class EngineeringStudent extends Student { // Subclass / Child Class
+    public void attendLab() {
+        System.out.println(&quot;Lab Attended&quot;);
+    }
+}</code></pre></p>
+<hr />
+<p><strong>B. Core Benefits of Inheritance</strong></p>
+<ol>
+<li><strong>Code Reusability</strong>: Common code defined in a superclass is inherited by all subclasses without code duplication.</li>
+<li><strong>Polymorphism Foundation</strong>: Enables dynamic method overriding and method dispatching.</li>
+</ol>
+<hr />
+<p><strong>C. Access Rules Across Inheritance Boundaries</strong></p>
+<ul>
+<li>Subclasses inherit and access <code>public</code> and <code>protected</code> superclass members directly.</li>
+<li>Subclasses <strong>cannot</strong> access <code>private</code> superclass fields or methods.</li>
+</ul>
+<hr />
+<p><strong>6. Types of Inheritance</strong></p>
+<p><pre><code> 1. Single             2. Multilevel            3. Hierarchical          4.Multiple
+   ┌───┐                 ┌───┐                    ┌───┐               ┌───┐   ┌───┐
+   │ A │                 │ A │                    │ A │               │ A │   │ B │
+   └───┘                 └───┘                    └───┘               └───┘   └───┘
+     │                     │                      ┌─┴─┐                 └───┬───┘
+     ▼                     ▼                      ▼   ▼                     ▼
+   ┌───┐                 ┌───┐                  ┌───┐ ┌───┐               ┌───┐
+   │ B │                 │ B │                  │ B │ │ C │               │ C │
+   └───┘                 └───┘                  └───┘ └───┘               └───┘
+                           │                   (Supported in Java)  (NOT Supported
+                           ▼                                          for Classes)
+                         ┌───┐
+                         │ C │
+                         └───┘
+                  (Supported in Java)</code></pre></p>
+<ol>
+<li><strong>Single Inheritance</strong>: One child class extends one parent class ($A \rightarrow B$).</li>
+<li><strong>Multilevel Inheritance</strong>: A child class acts as a parent for another class ($A \rightarrow B \rightarrow C$)7.</li>
+<li><strong>Hierarchical Inheritance</strong>: Multiple child classes extend a single parent class ($B \leftarrow A \rightarrow C$)</li>
+<li><strong>Multiple Inheritance</strong>: One child class attempts to extend multiple parent classes ($A, B \rightarrow C$). <strong>NOT supported in Java for classes</strong>.</li>
+</ol>
+<hr />
+<p><strong>Why Multiple Inheritance is Unsupported: The Diamond Problem</strong></p>
+<p><pre><code>         ┌───┐
+         │ A │ (defines show())
+         └───┘
+        ┌──┴──┐
+        ▼     ▼
+      ┌───┐ ┌───┐
+      │ B │ │ C │ (both override show())
+      └───┬─┴───┘
+          ▼
+        ┌───┐
+        │ D │ (inherits from B and C)
+        └───┘</code></pre></p>
+<ul>
+<li><strong>The Ambiguity Scenario</strong>: If Class <code>A</code> defines <code>show()</code>, and both Class <code>B</code> and Class <code>C</code> override <code>show()</code>, then Class <code>D</code> extending both <code>B</code> and <code>C</code> inherits two conflicting versions of <code>show()</code>.</li>
+<li>When <code>d.show()</code> is called, the JVM cannot resolve which parent method implementation to execute. This runtime ambiguity is known as the <strong>Diamond Problem</strong>.</li>
+<li><strong>Java's Solution</strong>: Java bans multiple class inheritance (<code>class D extends B, C</code> causes a compile error). Multiple inheritance is supported safely via <strong>Interfaces</strong>.Java prevents this problem for classes by not supporting multiple class inheritance. However, Java supports multiple inheritance through interfaces. Since Java 8 introduced default methods, conflicting implementations can occur in interfaces as well.</li>
+<li>Java resolves this by forcing the implementing class to explicitly override the conflicting method. We can also choose a particular interface's implementation using <code>InterfaceName.super.methodName()</code>.</li>
+</ul>
+<p>This resolves ambiguity at compile time.</p>
+<hr />
+<p><strong>7. The</strong> <strong>super</strong> <strong>Keyword</strong></p>
+<p><strong>A. Definition</strong></p>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · One object</p><p>Super accesses the superclass part of the current object. A second parent object is not allocated when a child is created.</p></div></p>
+<p><code>this</code> refers to the current object. Use <code>super</code> for superclass member access on that object or to invoke a superclass constructor.</p>
+<hr />
+<p><strong>B. Three Core Uses of</strong> <strong>super</strong></p>
+<p><pre><code>class Student {
+    String name = &quot;Default Student&quot;;
+
+    Student(String name) {
+        this.name = name;
+    }
+
+    public void print() {
+        System.out.println(&quot;Name: &quot; + name);
+    }
+}
+
+class EngineeringStudent extends Student {
+    String name = &quot;Engineering Student&quot;; // Field Shadowing
+
+    EngineeringStudent(String name, String parentName) {
+        // 1. Invoking Parent Class Constructor
+        super(parentName); // MUST be the first line in constructor
+    }
+
+    public void displayNames() {
+        // 2. Accessing Parent Class Variable
+        System.out.println(&quot;Parent Name: &quot; + super.name); 
+        System.out.println(&quot;Child Name: &quot; + this.name);
+
+        // 3. Invoking Parent Class Method
+        super.print(); 
+    }
+}</code></pre></p>
+<ol>
+<li><strong>Accessing Parent Variables (</strong><strong>super.variable</strong><strong>)</strong>: Accesses superclass fields when shadowed by child class fields with identical names.</li>
+<li><strong>Invoking Parent Methods (</strong><strong>super.method()</strong><strong>)</strong>: Calls superclass method implementations.</li>
+<li><strong>Invoking Parent Constructor (</strong><strong>super(args)</strong><strong>)</strong>:<ul>
+<li>Invokes superclass constructors during object creation.</li>
+</ul>
+</li>
+</ol>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Version-sensitive constructor rule</p><p>For Java 17 and 21 an explicit superclass call must come first. Java 25 permits restricted statements before it. State the Java version in an interview.</p></div></p>
+<pre><code>- **Constructor version** — For Java 17 and 21 place an explicit super invocation first. Java 25 allows a restricted prologue.
+</code></pre>
+<ol start="4">
+<li>Exact Execution Order of Blocks (Parent vs. Child)<br />
+    You have <code>static</code> blocks and <code>super()</code> in separate sections, but interviewers love asking for the exact printout order when <code>new Child()</code> is called for the first time:</li>
+</ol>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Parent and child initialization</p><p>Static blocks execute during initialization, with the superclass initialized first. A loaded class can still await initialization.</p></div></p>
+<pre><code>1. **Parent <code>static</code> block** (Runs once when Parent initializes)
+2. **Child <code>static</code> block** (Runs once when Child initializes)
+3. **Parent Instance Initializer block <code>{ ... }</code>** (Runs _after_ <code>super()</code> is invoked, _before_ Parent constructor body!)
+4. **Parent Constructor body**
+5. **Child Instance Initializer block <code>{ ... }</code>**
+6. **Child Constructor body**
+</code></pre>
+<p><a href="/review-register/">Review register</a></p>
+<nav class="note-nav"><a class="prev" href="/n/oops/keywords/"><span>Previous</span>KeyWords</a><a class="next" href="/n/oops/abstraction-polymorphism/"><span>Next</span>Abstraction &amp;&amp; Polymorphism</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

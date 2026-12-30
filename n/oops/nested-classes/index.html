@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested Classes | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Nested Classes">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link active" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Nested Classes</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<h3 id="type-1-static-nested-class"><strong>Type 1: Static Nested Class</strong></h3>
+<p>A static nested class is defined inside the outer class using the <code>static</code> keyword</p>
+<h4 id="key-characteristics-syntax"><strong>Key Characteristics &amp; Syntax</strong></h4>
+<ul>
+<li><strong>Class-Level Association:</strong> Because it is marked <code>static</code>, it belongs to the outer class itself rather than any specific outer class instance[.</li>
+<li><strong>Instantiation:</strong> It can be instantiated directly without creating an instance of the outer class</li>
+</ul>
+<p><pre><code>// Instantiation syntax
+Outer.Inner inner = new Outer.Inner();
+</code></pre></p>
+<p><em>(The type and constructor call use</em> <em>Outer.Inner</em> _because the JVM locates it through the outer class namespace<em>.)</em></p>
+<h4 id="access-rules"><strong>Access Rules</strong></h4>
+<ul>
+<li><strong>Static outer members:</strong> Can directly access all <code>static</code> members of the outer class, including <code>private static</code> fields and methods[</li>
+<li><strong>Non-static outer members:</strong> <strong>Cannot directly access</strong> non-static (instance) variables or methods of the outer class because no outer instance is bound to it</li>
+<li><strong>Indirect access to non-static members:</strong> If it needs non-static data, an instance of the outer class must be explicitly passed into its constructor or method</li>
+</ul>
+<h4 id="features-modifiers"><strong>Features &amp; Modifiers</strong></h4>
+<ul>
+<li>Can have its own fields, methods, constructors, <code>static</code> members, extend other classes, and implement interfaces like any standard class</li>
+<li>Can take any access modifier (<code>public</code>, <code>protected</code>, default, or <code>private</code>)</li>
+<li>When marked <strong>private</strong>, it is completely hidden from the outside world and acts as an internal helper class accessible only by methods within the outer class (e.g., an internal <code>InterestCalculator</code> inside a <code>BankAccount</code> class)</li>
+</ul>
+<h4 id="common-use-cases"><strong>Common Use Cases</strong></h4>
+<ul>
+<li>Internal helper classes tightly bound to the outer class</li>
+<li><strong>Builder Design Pattern</strong> implementation</li>
+<li>Request/Response DTOs (Data Transfer Objects) in frameworks like Spring Boot</li>
+<li>The <strong>most frequently used</strong> nested class type in modern Java codebases</li>
+</ul>
+<h3 id="type-2-inner-class-non-static-member-class"><strong>Type 2: Inner Class (Non-Static Member Class)</strong></h3>
+<p>An inner class is a class defined inside the outer class without the <code>static</code> keyword</p>
+<h4 id="key-characteristics-association"><strong>Key Characteristics &amp; Association</strong></h4>
+<ul>
+<li><strong>Instance-Level Association:</strong> It is tied directly to a specific instance of the outer class[.</li>
+<li><strong>Memory Representation:</strong> An inner object and an outer object are allocated as separate blocks in heap memory. However, the compiler automatically equips the inner class with an <strong>implicit reference</strong> to its enclosing outer instance (<code>Outer.this</code>).</li>
+</ul>
+<h4 id="instantiation-syntax"><strong>Instantiation Syntax</strong></h4>
+<p>An inner class cannot be instantiated without an existing instance of the outer class:<br />
+<pre><code>// Step-by-step instantiation:
+Outer outer = new Outer();
+Outer.Inner inner = outer.new Inner(); // uses dot operator on the outer reference [33-35]
+
+// Single-line shortcut (when an outer reference variable is not needed):
+Outer.Inner inner = new Outer().new Inner(); // [36, 37]
+</code></pre></p>
+<h4 id="access-rules-variable-shadowing"><strong>Access Rules &amp; Variable Shadowing</strong></h4>
+<ul>
+<li><strong>Full Access:</strong> Can access <strong>all</strong> outer class members—both <code>static</code> and <code>non-static</code>, including <code>private</code> members</li>
+<li><strong>Variable Shadowing:</strong> If an inner class declares a variable with the same name as an outer class variable (e.g., <code>int x</code>), the inner class variable shadows the outer variable</li>
+<li><strong>Outer.this</strong> <strong>Keyword:</strong> To explicitly access the outer class's shadowed member from within the inner class, use:</li>
+</ul>
+<p><pre><code>Outer.this.x; // [32, 40]
+</code></pre></p>
+<h4 id="static-members-in-inner-classes"><strong>Static Members in Inner Classes</strong></h4>
+<ul>
+<li><strong>Historical Restriction (pre-Java 16):</strong> Prior to Java 16, non-static inner classes were not allowed to declare <code>static</code> methods or variables.<ul>
+<li><em>Reason for restriction:</em> A static variable belongs to a class and should be shared across all instances, but a non-static inner class is uniquely tied to an instance of the outer class. This created conceptual ambiguity over whether the static variable should be shared across all outer objects or exist once per outer instance[.</li>
+</ul>
+</li>
+<li><strong>Modern Java:</strong> Starting in Java 16 and later versions, static members inside non-static inner classes are permitted</li>
+</ul>
+<h3 id="type-3-local-class-local-inner-class"><strong>Type 3: Local Class (Local Inner Class)</strong></h3>
+<p>A local class is a class defined directly inside a <strong>block of code</strong>, such as inside a method, constructor, loop, <code>if</code> statement, or static block.</p>
+<h4 id="key-characteristics-syntax_1"><strong>Key Characteristics &amp; Syntax</strong></h4>
+<ul>
+<li><strong>Scope:</strong> Its scope is strictly confined to the block where it is declared.</li>
+<li><strong>Instantiation:</strong> It can only be instantiated inside that method/block after its declaration</li>
+</ul>
+<p><pre><code>class Outer {
+    void greet() {
+        class Local { // Local class inside a method [51]
+            void sayHello() {
+                System.out.println(&quot;Hello&quot;);
+            }
+        }
+        Local l = new Local(); // Instantiated inside the method [51]
+        l.sayHello(); // [51]
+    }
+}
+</code></pre></p>
+<h4 id="access-rules-the-effectively-final-rule"><strong>Access Rules &amp; The "Effectively Final" Rule</strong></h4>
+<ul>
+<li>Like member inner classes, local classes can access all static and non-static members of the outer class.</li>
+<li><strong>Accessing Local Method Variables:</strong> When a local class accesses a local variable from its enclosing method, that variable <strong>must be declared</strong> <strong>final</strong> <strong>or be effectively final</strong> (meaning its value is never reassigned/modified after initialization)</li>
+<li><strong>Why does the "effectively final" rule exist?</strong><ol>
+<li><strong>Lifecycle mismatch:</strong> The local class object created in the heap can <strong>outlive</strong> the method stack frame (for example, if the object is returned from the method as a generic <code>Object</code> reference).</li>
+<li><strong>Compiler copying:</strong> Because stack variables are destroyed when a method finishes, the compiler makes an internal copy of the local variable inside the local class object[</li>
+<li><strong>Ambiguity prevention:</strong> If Java allowed modifying the variable (e.g., <code>y++</code>), it would create ambiguity over which value the compiler should capture and keep synchronized between the stack and the heap copy. To prevent inconsistency, Java strictly enforces that captured variables cannot be mutated.</li>
+</ol>
+</li>
+</ul>
+<h4 id="production-usage"><strong>Production Usage</strong></h4>
+<ul>
+<li>Very rarely used in real-world production code because its logic can almost always be replaced by simple conditional methods or refactored into cleaner designs.</li>
+</ul>
+<h3 id="type-4-anonymous-class"><strong>Type 4: Anonymous Class</strong></h3>
+<p>An anonymous class is an <strong>expression-level class without a name</strong> that is declared and instantiated at the same time.</p>
+<h4 id="key-characteristics-syntax_2"><strong>Key Characteristics &amp; Syntax</strong></h4>
+<ul>
+<li>Used when an implementation or method override is needed <strong>only once</strong> for a localized, specialized task, avoiding the overhead of creating a dedicated named class or file</li>
+<li>Defined by opening a code block <code>{ ... }</code> immediately following a constructor invocation</li>
+</ul>
+<p><pre><code>Person p2 = new Person() { // Anonymous class extending Person [67]
+    @Override
+    void introduce() {
+        System.out.println(&quot;Hi, I am a guest&quot;); // [67]
+    }
+}; // Semicolon closes the instantiation statement [67]
+</code></pre></p>
+<h4 id="restrictions-rules"><strong>Restrictions &amp; Rules</strong></h4>
+<ul>
+<li><strong>No Constructors:</strong> Since Java constructors must match the class name, and anonymous classes have no name, **anonymous classes cannot have constructors</li>
+<li><strong>Extra Members Are Inaccessible from the Outside:</strong> You can declare new helper fields or methods inside an anonymous class, but they <strong>cannot be called directly</strong> through the reference variable because the reference type (e.g., <code>Person</code>) does not declare those new members. They can only be invoked internally by the overridden methods</li>
+<li><strong>Variable Capture:</strong> If defined inside a method, local variables accessed by an anonymous class must also be <strong>final or effectively final</strong>.</li>
+<li><strong>Modern Replacement:</strong> In modern Java, anonymous classes are largely replaced by <strong>Lambda expressions</strong> when working with functional interfaces</li>
+</ul>
+<h2 id="3-comparison-frequency-summary"><strong>3. Comparison &amp; Frequency Summary</strong></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class Type</th>
+<th>Defined Where</th>
+<th>Bound To</th>
+<th>Can Access Outer Instance Members?</th>
+<th>Frequency in Real Projects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Static Nested Class</strong></td>
+<td>Inside outer class with <code>static</code></td>
+<td>Outer class itself</td>
+<td>No (requires explicit reference)</td>
+<td><strong>Most frequent</strong> (Builders, DTOs, Helpers)</td>
+</tr>
+<tr>
+<td><strong>Inner Class</strong></td>
+<td>Inside outer class without <code>static</code>[</td>
+<td>Specific outer instance</td>
+<td>Yes (all, via implicit <code>Outer.this</code>)</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td><strong>Local Class</strong></td>
+<td>Inside a method / block / loop</td>
+<td>Block scope</td>
+<td>Yes (local vars must be effectively final)</td>
+<td><strong>Rarest</strong></td>
+</tr>
+<tr>
+<td><strong>Anonymous Class</strong></td>
+<td>Inline expression without name</td>
+<td>Instantiation site</td>
+<td>Yes (local vars must be effectively final)</td>
+<td>Less common now (mostly replaced by Lambdas)</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="note-nav"><a class="prev" href="/n/oops/java-interfaces/"><span>Previous</span>Java Interfaces</a><a class="next" href="/n/oops/enum/"><span>Next</span>Enum</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#type-1-static-nested-class">Type 1: Static Nested Class</a><a class="note-link toc-h3" href="#type-2-inner-class-non-static-member-class">Type 2: Inner Class (Non-Static Member Class)</a><a class="note-link toc-h3" href="#type-3-local-class-local-inner-class">Type 3: Local Class (Local Inner Class)</a><a class="note-link toc-h3" href="#type-4-anonymous-class">Type 4: Anonymous Class</a><a class="note-link toc-h2" href="#3-comparison-frequency-summary">3. Comparison &amp; Frequency Summary</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

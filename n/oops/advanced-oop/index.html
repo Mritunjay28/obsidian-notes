@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced-OOP | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Advanced-OOP">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link active" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Advanced-OOP</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<h2 id="advanced-oop-additional-java-notes">Advanced OOP — Additional Java Notes</h2>
+<blockquote>
+<p>Java 17/21 baseline. Newer rules explicitly marked. Code snippets are independent examples; statements belong inside a suitable method and imports such as <code>java.util.*</code>, <code>java.io.*</code> are assumed where needed. Lines marked ERROR are intentionally invalid. Design-pattern theory is deferred to LLD.</p>
+</blockquote>
+<h2 id="21-abstraction-and-polymorphism">2.1 Abstraction and Polymorphism</h2>
+<h3 id="covariant-return-types">Covariant return types</h3>
+<p>An overriding instance method may return a subtype of the parent method's reference return type. This allows a more specific result without changing the method's parameter list.</p>
+<p><pre><code>class Animal {}
+class Dog extends Animal {}
+class Parent {
+    Animal getAnimal() { return new Animal(); }
+}
+class Child extends Parent {
+    @Override Dog getAnimal() { return new Dog(); }
+}</code></pre></p>
+<p><code>Parent p = new Child(); Animal a = p.getAnimal();</code> invokes Child's method, but the expression's compile-time type is <code>Animal</code>. Primitive return types must match exactly; <code>int</code> cannot be overridden with <code>long</code> or <code>Integer</code>. <code>void</code> must remain <code>void</code>.</p>
+<h3 id="overloading-return-type-alone-is-not-sufficient">Overloading: return type alone is not sufficient</h3>
+<p><pre><code>int add(int a, int b) { return a+b; }
+// double add(int a, int b) { return a+b; } // ERROR</code></pre></p>
+<p>The Java method signature includes the method name and parameter types (with generic signature rules), not its return type, access modifier or throws clause. The compiler cannot distinguish these declarations as overloads.</p>
+<h3 id="overload-resolution">Overload resolution</h3>
+<p>The compiler first tries applicable fixed-arity methods without boxing/unboxing, then applicable fixed-arity methods with boxing/unboxing, then variable-arity invocation. Within the first successful phase it chooses the most specific applicable method; if no unique most specific method exists, compilation fails.</p>
+<p><pre><code>void show(long x) { System.out.println(&quot;long&quot;); }
+void show(Integer x) { System.out.println(&quot;Integer&quot;); }
+void show(int... x) { System.out.println(&quot;varargs&quot;); }
+// show(10); // long</code></pre></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show(10)</code></td>
+<td>int widens to long before boxing is considered</td>
+</tr>
+<tr>
+<td><code>show(Integer.valueOf(10))</code></td>
+<td>Integer exact match</td>
+</tr>
+<tr>
+<td><code>show(1, 2)</code></td>
+<td>varargs only applicable method</td>
+</tr>
+<tr>
+<td><code>show()</code></td>
+<td>empty varargs array</td>
+</tr>
+</tbody>
+</table></div>
+<p>Primitive widening: <code>byte → short → int → long → float → double</code>, and <code>char → int → long → float → double</code>. No implicit narrowing of an int argument to byte. Boxing followed by reference widening is possible (<code>int → Integer → Number</code>); primitive widening followed by boxing (<code>int → long → Long</code>) is not an implicit method invocation conversion. Unboxing followed by primitive widening is possible.</p>
+<p><strong>Null ambiguity:</strong></p>
+<p><pre><code>void print(Object x) { System.out.println(&quot;Object&quot;); }
+void print(String x) { System.out.println(&quot;String&quot;); }
+// print(null); // String: more specific</code></pre></p>
+<p>If the overloads instead accept <code>String</code> and <code>Integer</code>, <code>print(null)</code> is ambiguous because neither type is a subtype of the other. <code>print((String) null)</code> resolves it. A primitive parameter cannot directly accept the null literal, but unboxing a null wrapper throws NPE.</p>
+<h3 id="overloading-overriding-together">Overloading + overriding together</h3>
+<p><pre><code>class A {
+    void f(Object x) { System.out.println(&quot;A Object&quot;); }
+    void f(String x) { System.out.println(&quot;A String&quot;); }
+}
+class B extends A {
+    @Override void f(Object x) { System.out.println(&quot;B Object&quot;); }
+    @Override void f(String x) { System.out.println(&quot;B String&quot;); }
+    void f(Integer x) { System.out.println(&quot;B Integer&quot;); }
+}
+A a = new B();
+a.f(&quot;hi&quot;);            // B String
+a.f((Object) &quot;hi&quot;);   // B Object
+a.f(10);              // B Object (boxing + reference widening)</code></pre></p>
+<p>First, the compiler selects an overload using declared receiver and argument types. Next, the JVM selects the overriding instance implementation using the actual receiver object. The <code>B.f(Integer)</code> overload is not in A's visible overload set.</p>
+<h3 id="overriding-restrictions">Overriding restrictions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Allowed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Widen access (protected → public)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Narrow access (public → protected)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Same or covariant reference return</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>New/broader checked exception</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Same/narrower checked exception or none</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>New unchecked exception</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Override final method</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Override private method</td>
+<td>No; a same-name child declaration is unrelated</td>
+</tr>
+<tr>
+<td>Override static method</td>
+<td>No; compatible static declarations hide</td>
+</tr>
+<tr>
+<td>Change static to instance or vice versa in overriding/hiding relationship</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p><pre><code>class A {
+    protected void read() throws java.io.IOException {}
+}
+class B extends A {
+    @Override public void read() throws java.io.FileNotFoundException {}
+}</code></pre></p>
+<p>A child cannot declare <code>throws Exception</code> here. It may omit <code>throws</code> entirely or throw <code>IllegalArgumentException</code>. Use <code>@Override</code> to catch signature mistakes. Package-private methods are only inherited where access rules permit.</p>
+<h3 id="upcasting-downcasting-and-instanceof">Upcasting, downcasting and instanceof</h3>
+<p><pre><code>class Animal { void sound() { System.out.println(&quot;Animal&quot;); } }
+class Dog extends Animal {
+    @Override void sound() { System.out.println(&quot;Bark&quot;); }
+    void fetch() { System.out.println(&quot;Fetch&quot;); }
+}
+class Cat extends Animal {}
+Animal a = new Dog();     // implicit upcast
+a.sound();                // Bark
+// a.fetch();             // ERROR: declared type Animal
+Dog d = (Dog) a;          // explicit downcast
+d.fetch();
+Animal c = new Cat();
+// Dog wrong = (Dog) c;   // ClassCastException at runtime
+if (c instanceof Dog dog) { dog.fetch(); } // not executed (Java 16+)</code></pre></p>
+<p>Casting changes the type through which the reference is viewed, not the object. Upcasting is safe; downcasting requires the actual object to be compatible. <code>null instanceof Dog</code> is false; <code>(Dog) null</code> is null. Casting between statically incompatible types can fail to compile rather than fail at runtime.</p>
+<h3 id="calling-the-parent-implementation">Calling the parent implementation</h3>
+<p><pre><code>class A { void show() { System.out.print(&quot;A &quot;); } }
+class B extends A {
+    @Override void show() {
+        super.show();
+        System.out.print(&quot;B&quot;);
+    }
+}
+new B().show(); // A B</code></pre></p>
+<p><code>super.show()</code> deliberately calls the inherited superclass implementation instead of dispatching back to the current override.</p>
+<h3 id="abstract-class-faqs">Abstract class FAQs</h3>
+<ul>
+<li>An abstract class may have zero abstract methods; it still cannot be directly instantiated. It can contain constructors, concrete methods, static methods and fields.</li>
+<li>Constructors are not inherited, therefore cannot be overridden. They can be overloaded and invoked through <code>this()</code> or <code>super()</code>.</li>
+<li>An abstract method must be implementable by a subtype: <code>private</code> prevents overriding, <code>final</code> forbids overriding, and <code>static</code> has no instance overriding. Those combinations are illegal on abstract methods.</li>
+<li>An abstract subclass may leave inherited abstract methods unimplemented. A concrete subclass must supply or inherit their implementations.</li>
+</ul>
+<h2 id="22-constructors">2.2 Constructors</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Constructor</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default</td>
+<td>Compiler-generated only when no constructor is declared (ordinary classes)</td>
+</tr>
+<tr>
+<td>Explicit no-arg</td>
+<td>Programmer writes <code>Student() { ... }</code></td>
+</tr>
+<tr>
+<td>Parameterized</td>
+<td>Takes values needed to initialize an object</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>Programmer-defined constructor accepting another object of same type</td>
+</tr>
+<tr>
+<td>Private</td>
+<td>Restricts direct construction; useful for factories or utility classes</td>
+</tr>
+</tbody>
+</table></div>
+<p><pre><code>class Student {
+    String name;
+    int roll;
+    Student() { this(&quot;Unknown&quot;, 0); }
+    Student(String name, int roll) {
+        this.name = name;
+        this.roll = roll;
+    }
+    Student(Student other) { this(other.name, other.roll); }
+}</code></pre></p>
+<p>Copy constructors are not built into Java. This one is sufficient for immutable String and primitive fields; mutable fields require explicit copying if independent state is wanted.</p>
+<p><pre><code>class Utility {
+    private Utility() {}
+    static int square(int x) { return x*x; }
+}</code></pre></p>
+<p>A constructor has no return type, not even <code>void</code>. A method declared <code>void Student()</code> is an ordinary method. If you define only a parameterized constructor, <code>new Student()</code> is not automatically available.</p>
+<h3 id="implicit-super-and-constructor-chaining">Implicit super() and constructor chaining</h3>
+<p><pre><code>class A { A(int x) {} }
+class B extends A {
+    B() { super(10); }
+}</code></pre></p>
+<p>Without the explicit <code>super(10)</code>, B's constructor would attempt an implicit <code>super()</code> and fail because A has no accessible no-argument constructor. <code>this(...)</code> delegates within the same class; the chain must eventually reach a superclass constructor. Direct or indirect cycles are compilation errors.</p>
+<p><pre><code>class Bad {
+    // Bad() { this(1); }
+    // Bad(int x) { this(); } // ERROR: recursive constructor invocation
+}</code></pre></p>
+<p><strong>Version note:</strong> In Java 17/21, explicit <code>this(...)</code> or <code>super(...)</code> must be the first statement. Java 25 permits a restricted prologue before it, including parameter validation; access to the object under construction is restricted. See <a href="https://docs.oracle.com/en/java/javase/25/language/flexible-constructor-bodies.html">Flexible Constructor Bodies</a>.</p>
+<h3 id="initialization-order-most-important-oa">Initialization order — most important OA</h3>
+<p><pre><code>class A {
+    static { System.out.print(&quot;AS &quot;); }
+    { System.out.print(&quot;AI &quot;); }
+    A() { System.out.print(&quot;AC &quot;); }
+}
+class B extends A {
+    static { System.out.print(&quot;BS &quot;); }
+    { System.out.print(&quot;BI &quot;); }
+    B() { System.out.print(&quot;BC &quot;); }
+}
+new B();
+new B();</code></pre></p>
+<p>Output: <code>AS BS AI AC BI BC AI AC BI BC </code> (assuming first active use).</p>
+<ol>
+<li>Superclass static initialization before subclass static initialization, once per class initialization.</li>
+<li>Allocate object and give instance fields default values.</li>
+<li>Execute superclass constructor chain; each class's instance field initializers and blocks run in textual order before its ordinary constructor body (traditional constructor model).</li>
+<li>Execute subclass instance initializers and constructor body. <code>this()</code> chaining does not repeat instance initialization.</li>
+</ol>
+<h3 id="dangerous-calling-overridable-methods-from-constructors">Dangerous: calling overridable methods from constructors</h3>
+<p><pre><code>class A {
+    A() { print(); }
+    void print() {}
+}
+class B extends A {
+    int x = 10;
+    @Override void print() { System.out.println(x); }
+}
+new B(); // 0</code></pre></p>
+<p>Dynamic dispatch calls B's <code>print()</code> before B's field initializer executes. Avoid overridable calls and leaking <code>this</code> from constructors; use private/final helpers or explicit post-construction initialization.</p>
+<h2 id="23-encapsulation-and-inheritance">2.3 Encapsulation and Inheritance</h2>
+<h3 id="association-dependency-composition-and-delegation">Association, dependency, composition and delegation</h3>
+<p>Association is a persistent structural relationship; dependency is a use of another type, often through a parameter or local variable. Aggregation represents a shared/independent part; composition represents strong conceptual ownership. Java GC uses reachability, not UML diamonds.</p>
+<p><pre><code>class Teacher {
+    private final List&lt;Student&gt; students = new ArrayList&lt;&gt;();
+    void addStudent(Student s) { students.add(s); } // association
+}
+class Student {}
+class Printer { void print(String s) { System.out.println(s); } }
+class Report {
+    void export(Printer p) { p.print(&quot;Report&quot;); } // dependency
+}
+class Engine { void start() { System.out.println(&quot;Start&quot;); } }
+class Car {
+    private final Engine engine = new Engine(); // composition intent
+    void start() { engine.start(); }             // delegation
+}</code></pre></p>
+<p>UML notation: <code>A --&gt; B</code> association; <code>A ..&gt; B</code> dependency; <code>Whole o-- Part</code> aggregation; <code>Whole *-- Part</code> composition; <code>Child --|&gt; Parent</code> inheritance.</p>
+<h3 id="inheritance-vs-composition">Inheritance vs composition</h3>
+<p>Use inheritance for a genuine IS-A relationship where the subtype can honor the parent's contract; composition for HAS-A and independently replaceable collaborators. Delegation forwards work to the collaborator. Tight coupling means changes in one component easily force changes elsewhere; loose coupling minimizes such assumptions. High cohesion means a class's responsibilities are closely related; low cohesion mixes unrelated responsibilities. Detailed Liskov, DI and composition-over-inheritance design examples belong in your LLD section.</p>
+<h3 id="cross-package-protected-access">Cross-package protected access</h3>
+<p><pre><code>// p1/A.java
+package p1;
+public class A { protected int x = 10; }</code></pre><br />
+<pre><code>// p2/B.java
+package p2;
+import p1.A;
+public class B extends A {
+    void test(B b, A a) {
+        System.out.println(this.x); // valid
+        System.out.println(b.x);    // valid
+        // System.out.println(a.x); // ERROR
+    }
+}</code></pre></p>
+<p>Inside a subclass in another package, protected instance members are accessible through <code>this</code>, <code>super</code>, or a receiver whose compile-time type is that subclass or its subtype, not through an arbitrary superclass reference. Within the declaring package, protected is also package-accessible.</p>
+<h2 id="24-objects-and-classes">2.4 Objects and Classes</h2>
+<h3 id="identity-vs-equality">Identity vs equality</h3>
+<p><code>==</code> on references tests whether they refer to the same object (or both null). <code>equals()</code> tests the class-defined logical equality; Object's default implementation tests identity. <code>hashCode()</code> is not an address and different objects may have the same hash.</p>
+<h3 id="equals-contract">equals contract</h3>
+<p>For non-null references x, y, z: reflexive (<code>x.equals(x)</code>), symmetric (<code>x.equals(y) == y.equals(x)</code>), transitive (x=y and y=z imply x=z), consistent while equality-relevant state is unchanged, and <code>x.equals(null)</code> false. Equal objects must have equal hash codes; unequal objects may collide. A hash code should be consistent while equality-relevant data stays unchanged.</p>
+<p><pre><code>final class Student {
+    private final int roll;
+    private final String name;
+    Student(int roll, String name) { this.roll=roll; this.name=name; }
+    @Override public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Student s)) return false;
+        return roll == s.roll;
+    }
+    @Override public int hashCode() { return Integer.hashCode(roll); }
+    @Override public String toString() { return roll + &quot; &quot; + name; }
+}</code></pre></p>
+<p><code>Objects.equals(a,b)</code> is null-safe; <code>Objects.hash(a,b)</code> combines fields (varargs boxing/array overhead possible); use the same equality-relevant fields in both methods. <code>System.identityHashCode(obj)</code> returns the identity-based hash regardless of overridden <code>hashCode</code>, not a unique address.</p>
+<h3 id="getclass-vs-instanceof">getClass() vs instanceof</h3>
+<p><code>getClass() == obj.getClass()</code> requires exact runtime class equality; <code>instanceof</code> permits subtypes. If a parent accepts child objects but the child compares additional state, symmetry/transitivity can break. Final value classes and composition avoid the problem. There is no universal choice: decide what equality means and enforce the contract across the hierarchy.</p>
+<h3 id="cloning-and-copies">Cloning and copies</h3>
+<p><pre><code>class Box implements Cloneable {
+    int[] data = {1,2};
+    @Override public Box clone() {
+        try { return (Box) super.clone(); }
+        catch (CloneNotSupportedException e) { throw new AssertionError(e); }
+    }
+    Box() {}
+    Box(Box other) { data = other.data.clone(); }
+}
+Box a = new Box();
+Box b = a.clone();
+b.data[0] = 9;
+System.out.println(a.data[0]); // 9: shallow copy
+Box c = new Box(a);
+c.data[0] = 20;
+System.out.println(a.data[0]); // 9: independent array</code></pre></p>
+<p><code>Object.clone()</code> does a field-by-field copy; constructors are not called by that operation. <code>Cloneable</code> is a marker interface; it does not declare <code>clone()</code>. Ordinary non-Cloneable objects calling <code>Object.clone()</code> throw <code>CloneNotSupportedException</code>. A deep copy recursively copies owned mutable data; shared immutable values can be reused. Copy constructors/factories usually give clearer control, especially with nested mutable objects or cycles.</p>
+<h2 id="25-java-interfaces">2.5 Java Interfaces</h2>
+<h3 id="most-specific-default-method">Most-specific default method</h3>
+<p><pre><code>interface A { default void show() { System.out.println(&quot;A&quot;); } }
+interface B extends A { @Override default void show() { System.out.println(&quot;B&quot;); } }
+class C implements A, B {}
+new C().show(); // B</code></pre></p>
+<p>A more-specific inherited default wins. Unrelated conflicting defaults require a class override; a suitable concrete superclass instance method wins over interface defaults. An abstract superclass declaration may require the concrete subclass to supply an implementation.</p>
+<p><pre><code>interface Readable { void read(); }
+interface Writable { void write(); }
+interface ReadWrite extends Readable, Writable {}</code></pre></p>
+<p>Interfaces may extend multiple interfaces; classes extend at most one class but may implement multiple interfaces. Interface fields are implicitly <code>public static final</code>; interface methods can be abstract, default, static or private (Java 9+ for private). Static interface methods are called using the declaring interface name and are not inherited by implementing classes.</p>
+<h3 id="marker-interfaces-and-functional-interfaces">Marker interfaces and functional interfaces</h3>
+<p>A marker interface communicates a type-level capability, e.g. <code>Serializable</code>, <code>Cloneable</code>, <code>RandomAccess</code>. It need not declare methods. A functional interface has a single logical abstract method (compatible inherited declarations can count as one); public Object-method signatures do not count.</p>
+<p><pre><code>@FunctionalInterface
+interface Task {
+    void run();
+    boolean equals(Object o); // does not add a SAM
+    default void log() {}
+}
+Task t = () -&gt; System.out.println(&quot;Run&quot;);</code></pre></p>
+<h3 id="sealed-interfaces-java-17">Sealed interfaces (Java 17+)</h3>
+<p><pre><code>sealed interface Shape permits Circle, OpenShape {}
+final class Circle implements Shape {}
+non-sealed interface OpenShape extends Shape {}</code></pre></p>
+<p>Permitted direct subtypes must be final, sealed or non-sealed (records are implicitly final; interfaces cannot be final). A sealed hierarchy controls extension and is useful for exhaustive pattern matching. A sealed interface cannot be a functional interface. Detailed interface segregation and DI examples are deferred to LLD; in Java they rely on declaring dependencies using interface types rather than concrete implementation types.</p>
+<h2 id="26-keywords-advanced-rules">2.6 Keywords — advanced rules</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Meaning / trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>final</code></td>
+<td>Assign variable once; no overriding of final method, no extending final class</td>
+</tr>
+<tr>
+<td><code>super</code></td>
+<td>Access parent constructor, hidden field or overridden method</td>
+</tr>
+<tr>
+<td><code>this</code></td>
+<td>Current instance; not available in static context</td>
+</tr>
+<tr>
+<td><code>instanceof</code></td>
+<td>Runtime type check; false for null; pattern matching since Java 16</td>
+</tr>
+<tr>
+<td><code>transient</code></td>
+<td>Excludes instance field from default Java serialization</td>
+</tr>
+<tr>
+<td><code>volatile</code></td>
+<td>Visibility and ordering, not atomic compound updates</td>
+</tr>
+<tr>
+<td><code>synchronized</code></td>
+<td>Monitor acquisition and release; mutual exclusion and visibility</td>
+</tr>
+<tr>
+<td><code>native</code></td>
+<td>Method implemented outside Java, e.g. via JNI; no Java method body</td>
+</tr>
+<tr>
+<td><code>sealed</code> / <code>permits</code></td>
+<td>Restrict direct subtype set (Java 17+)</td>
+</tr>
+<tr>
+<td><code>non-sealed</code></td>
+<td>Allows unrestricted further extension of a permitted subtype</td>
+</tr>
+</tbody>
+</table></div>
+<p><pre><code>class User {
+    final int id; // blank final
+    User(int id) { this.id = id; }
+    User self() { return this; }
+    void register(List&lt;User&gt; users) { users.add(this); }
+}
+final List&lt;Integer&gt; xs = new ArrayList&lt;&gt;();
+xs.add(1); // valid: object mutable
+// xs = new ArrayList&lt;&gt;(); // ERROR</code></pre></p>
+<p>Blank final instance fields must be definitely assigned by each constructor path (or initializer); blank static finals by static initialization. <code>synchronized void f()</code> locks <code>this</code>; <code>static synchronized void f()</code> locks the class object. Those are different monitors. <code>volatile int count; count++;</code> is read-modify-write and not atomic. A transient field may still be written by custom serialization logic. Static fields are not part of default object serialization.</p>
+<h2 id="27-immutable-classes">2.7 Immutable Classes</h2>
+<h3 id="read-only-views-vs-independent-unmodifiable-copies">Read-only views vs independent unmodifiable copies</h3>
+<p><pre><code>List&lt;String&gt; original = new ArrayList&lt;&gt;(List.of(&quot;A&quot;));
+List&lt;String&gt; view = Collections.unmodifiableList(original);
+List&lt;String&gt; copy = List.copyOf(original); // Java 10+
+original.add(&quot;B&quot;);
+System.out.println(view); // [A, B]
+System.out.println(copy); // [A]
+// view.add(&quot;C&quot;); // UnsupportedOperationException
+// copy.add(&quot;C&quot;); // UnsupportedOperationException</code></pre></p>
+<p><code>unmodifiableList</code> is a wrapper backed by the original and may contain nulls if original supports them. <code>List.copyOf</code> creates an unmodifiable snapshot of references, rejects null elements, and may reuse a suitable already-unmodifiable list. Neither deep-copies elements.</p>
+<p><pre><code>List&lt;StringBuilder&gt; builders = List.of(new StringBuilder(&quot;A&quot;));
+builders.get(0).append(&quot;B&quot;);
+System.out.println(builders); // [AB]</code></pre></p>
+<h3 id="defensive-copy-and-deep-immutability">Defensive copy and deep immutability</h3>
+<p><pre><code>final class Marks {
+    private final int[] scores;
+    Marks(int[] scores) { this.scores = scores.clone(); }
+    int[] getScores() { return scores.clone(); }
+}</code></pre></p>
+<p>Copy mutable input and mutable output. For collections of mutable objects, clone/copy each element or convert it to an immutable value, not just the collection container. A final reference cannot be reassigned; a read-only view restricts operations through one reference; an immutable object has no externally observable mutable state.</p>
+<h3 id="records-java-16">Records (Java 16+)</h3>
+<p><pre><code>record Student(int roll, List&lt;String&gt; subjects) {
+    Student { subjects = List.copyOf(subjects); }
+}</code></pre></p>
+<p>Records provide component accessors (<code>roll()</code>), canonical constructor, equals/hashCode/toString and final component fields. Records are implicitly final but only shallowly immutable by default. The compact constructor makes the list independently unmodifiable; String elements are immutable. If a record holds an array, copy both on construction and accessor; generated equality for array components uses reference equality, not element equality.</p>
+<h2 id="28-nested-classes">2.8 Nested Classes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Anonymous class</th>
+<th>Lambda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target</td>
+<td>Interface or class</td>
+<td>Functional interface</td>
+</tr>
+<tr>
+<td><code>this</code></td>
+<td>Anonymous object</td>
+<td>Enclosing instance</td>
+</tr>
+<tr>
+<td>Own fields/methods</td>
+<td>Can declare</td>
+<td>No class body</td>
+</tr>
+<tr>
+<td>Local capture</td>
+<td>Final/effectively final</td>
+<td>Final/effectively final</td>
+</tr>
+</tbody>
+</table></div>
+<p><pre><code>class Outer {
+    void test() {
+        Runnable a = new Runnable() {
+            public void run() { System.out.println(this.getClass()); }
+        };
+        Runnable b = () -&gt; System.out.println(this.getClass());
+        a.run(); // anonymous class runtime type
+        b.run(); // Outer runtime type (for a plain Outer instance)
+    }
+}</code></pre></p>
+<p>A non-static inner class has an associated enclosing instance; retaining it may retain its outer object. A static nested class has no implicit outer instance. A nested class declared in an interface is implicitly public and static. Avoid capturing large objects in long-lived callbacks unnecessarily.</p>
+<p><pre><code>int x = 10;
+Runnable r = () -&gt; System.out.println(x);
+// x++; // ERROR if capture is present: x not effectively final
+List&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+Runnable add = () -&gt; list.add(1); // reference unchanged; object may mutate</code></pre></p>
+<h2 id="29-enums">2.9 Enums</h2>
+<p>An enum represents a fixed set of named instances. Enum constructors cannot be public/protected; enum constants are created by the runtime's class initialization. Enums cannot extend another class (already extend Enum), but can implement interfaces.</p>
+<p><pre><code>interface Billable { int cost(); }
+enum Plan implements Billable {
+    BASIC(100), PRO(200), PREMIUM(500) {
+        @Override public int cost() { return super.cost() - 50; }
+    };
+    private final int price;
+    Plan(int price) { this.price = price; }
+    public int cost() { return price; }
+}
+System.out.println(Plan.PREMIUM.cost()); // 450</code></pre></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Example/result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>values()</code></td>
+<td>array of constants in declaration order</td>
+</tr>
+<tr>
+<td><code>valueOf(&quot;PRO&quot;)</code></td>
+<td>PRO; case-sensitive, invalid name throws IllegalArgumentException</td>
+</tr>
+<tr>
+<td><code>name()</code></td>
+<td>declared name, <code>PRO</code></td>
+</tr>
+<tr>
+<td><code>ordinal()</code></td>
+<td>zero-based position (do not persist as stable ID)</td>
+</tr>
+<tr>
+<td><code>toString()</code></td>
+<td>name by default; can override</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>safe identity comparison for enum constants, even with null</td>
+</tr>
+</tbody>
+</table></div>
+<p><pre><code>EnumSet&lt;Plan&gt; allowed = EnumSet.of(Plan.BASIC, Plan.PRO);
+EnumMap&lt;Plan,Integer&gt; prices = new EnumMap&lt;&gt;(Plan.class);
+prices.put(Plan.BASIC, 100);</code></pre></p>
+<p>EnumSet uses compact bit-vector representation; EnumMap is backed by an enum-indexed array. Both iterate in enum declaration order. EnumSet rejects null; EnumMap rejects null keys but permits null values.</p>
+<p><pre><code>Plan p = Plan.PRO;
+int limit = switch (p) {
+    case BASIC -&gt; 1;
+    case PRO -&gt; 5;
+    case PREMIUM -&gt; 10;
+}; // switch expression Java 14+</code></pre></p>
+<p>Traditional switch uses <code>case BASIC:</code> and often needs <code>break</code>; switch expressions return values and must be exhaustive. A null enum selector ordinarily throws NPE unless an appropriate <code>case null</code> is provided in modern pattern switch (Java 21+).</p>
+<p>Enum Singleton syntax (design trade-offs in LLD): <code>enum Singleton { INSTANCE; }</code>. Enum constants have JVM-managed construction and Java serialization preserves their identity within the relevant classloader.</p>
+<h3 id="rapid-interview-revision">Rapid interview revision</h3>
+<ul>
+<li>Which type selects overloads? Compile-time declared types. Which selects overrides? Actual receiver type.</li>
+<li>Can a class override with a broader checked exception? No.</li>
+<li>Can an abstract class have a constructor? Yes.</li>
+<li>Why is <code>equals()</code> alone insufficient for HashMap? Equal keys must have equal hashes.</li>
+<li>Are records automatically deeply immutable? No.</li>
+<li>Can a private method be overridden? No.</li>
+<li>Are static methods polymorphic by receiver runtime type? No.</li>
+<li>Is <code>final List</code> immutable? No.</li>
+</ul>
+<h3 id="reference-reading">Reference reading</h3>
+<ul>
+<li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html">Java Language Specification: classes</a></li>
+<li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html">JLS: interfaces</a></li>
+<li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html">JLS: expressions and overload resolution</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html">Object API</a></li>
+</ul>
+<nav class="note-nav"><a class="prev" href="/n/oops/java-concurrency-and-ownership-lab/"><span>Previous</span>Java concurrency and ownership lab</a><a class="next" href="/n/oops/core-java/"><span>Next</span>Core-Java</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#advanced-oop-additional-java-notes">Advanced OOP — Additional Java Notes</a><a class="note-link toc-h2" href="#21-abstraction-and-polymorphism">2.1 Abstraction and Polymorphism</a><a class="note-link toc-h3" href="#covariant-return-types">Covariant return types</a><a class="note-link toc-h3" href="#overloading-return-type-alone-is-not-sufficient">Overloading: return type alone is not sufficient</a><a class="note-link toc-h3" href="#overload-resolution">Overload resolution</a><a class="note-link toc-h3" href="#overloading-overriding-together">Overloading + overriding together</a><a class="note-link toc-h3" href="#overriding-restrictions">Overriding restrictions</a><a class="note-link toc-h3" href="#upcasting-downcasting-and-instanceof">Upcasting, downcasting and instanceof</a><a class="note-link toc-h3" href="#calling-the-parent-implementation">Calling the parent implementation</a><a class="note-link toc-h3" href="#abstract-class-faqs">Abstract class FAQs</a><a class="note-link toc-h2" href="#22-constructors">2.2 Constructors</a><a class="note-link toc-h3" href="#implicit-super-and-constructor-chaining">Implicit super() and constructor chaining</a><a class="note-link toc-h3" href="#initialization-order-most-important-oa">Initialization order — most important OA</a><a class="note-link toc-h3" href="#dangerous-calling-overridable-methods-from-constructors">Dangerous: calling overridable methods from constructors</a><a class="note-link toc-h2" href="#23-encapsulation-and-inheritance">2.3 Encapsulation and Inheritance</a><a class="note-link toc-h3" href="#association-dependency-composition-and-delegation">Association, dependency, composition and delegation</a><a class="note-link toc-h3" href="#inheritance-vs-composition">Inheritance vs composition</a><a class="note-link toc-h3" href="#cross-package-protected-access">Cross-package protected access</a><a class="note-link toc-h2" href="#24-objects-and-classes">2.4 Objects and Classes</a><a class="note-link toc-h3" href="#identity-vs-equality">Identity vs equality</a><a class="note-link toc-h3" href="#equals-contract">equals contract</a><a class="note-link toc-h3" href="#getclass-vs-instanceof">getClass() vs instanceof</a><a class="note-link toc-h3" href="#cloning-and-copies">Cloning and copies</a><a class="note-link toc-h2" href="#25-java-interfaces">2.5 Java Interfaces</a><a class="note-link toc-h3" href="#most-specific-default-method">Most-specific default method</a><a class="note-link toc-h3" href="#marker-interfaces-and-functional-interfaces">Marker interfaces and functional interfaces</a><a class="note-link toc-h3" href="#sealed-interfaces-java-17">Sealed interfaces (Java 17+)</a><a class="note-link toc-h2" href="#26-keywords-advanced-rules">2.6 Keywords — advanced rules</a><a class="note-link toc-h2" href="#27-immutable-classes">2.7 Immutable Classes</a><a class="note-link toc-h3" href="#read-only-views-vs-independent-unmodifiable-copies">Read-only views vs independent unmodifiable copies</a><a class="note-link toc-h3" href="#defensive-copy-and-deep-immutability">Defensive copy and deep immutability</a><a class="note-link toc-h3" href="#records-java-16">Records (Java 16+)</a><a class="note-link toc-h2" href="#28-nested-classes">2.8 Nested Classes</a><a class="note-link toc-h2" href="#29-enums">2.9 Enums</a><a class="note-link toc-h3" href="#rapid-interview-revision">Rapid interview revision</a><a class="note-link toc-h3" href="#reference-reading">Reference reading</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

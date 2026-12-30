@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions | My Obsidian Notes</title>
+<meta name="description" content="SQL notes: Questions">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link active" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Questions</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/sql/">SQL</a></nav>
+<h2 id="1-sql-division-implementation-techniques">1. SQL DIVISION Implementation Techniques</h2>
+<p><strong><em>*Given two relations(tables): R(x,y), S(y).</em></strong>*</p>
+<ul>
+<li><strong><em>*R and S</em></strong>*: tables</li>
+<li><strong><em>*x and y</em></strong>*: column of R</li>
+<li><strong><em>*y</em></strong>*: column of S</li>
+</ul>
+<p><strong><em>*R(x,y) div S(y)</em></strong>* means gives all distinct values of x from R that are associated with all values of y in S.</p>
+<p>Assume non-null keys. Reject a candidate if any required value has no match. Duplicates and extra values do not change membership. Empty S admits every x in R. For candidates without rows in R, use a separate candidate table as c.</p>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Relational division</p><p>The nested absence test rejects a candidate missing any required value. Counting all values can accept an unrelated extra value and mishandle duplicates or an empty divisor.</p></div></p>
+<p>^review-fix</p>
+<p><pre><code>SELECT DISTINCT c.x
+FROM R AS c
+WHERE NOT EXISTS (
+    SELECT 1 FROM S AS required
+    WHERE NOT EXISTS (
+        SELECT 1 FROM R AS hit
+        WHERE hit.x = c.x AND hit.y = required.y
+    )
+);</code></pre></p>
+<p>Counting all distinct y against the size of S fails for S={1,2} and a candidate with {1,3}. See <a href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a>.</p>
+<h2 id="2-sql-minus-operator">2. SQL MINUS Operator</h2>
+<p>The MINUS operator is used with two <code>SELECT</code> statements to return only those rows from the first query that are not present in the second. It filters out all common rows and keeps only the unique rows from the first result set.<br />
+<pre><code>SELECT NAME, AGE, GRADE
+FROM Table1
+
+EXCEPT
+
+SELECT NAME, AGE, GRADE
+FROM Table2;</code></pre></p>
+<h2 id="3-sql-over">3. SQL  Over</h2>
+<p>suppose <br />
+<pre><code>|Student|Class|Marks|
+|---|---|---|
+|A|X|95|
+|B|X|90|
+|C|X|85|
+|D|Y|99|
+|E|Y|96|</code></pre></p>
+<p>u want rankings based on marks </p>
+<p><pre><code> syntax : 
+ FUNCTION() OVER (
+    PARTITION BY column1,column2
+    ORDER BY column3
+)
+FUNCTION() like what to do EG :- 
+ROW_NUMBER() - Gives unique numbering.
+RANK()
+DENSE_RANK() - no gap 
+SUM()
+AVG()
+COUNT()
+MIN() / MAX()
+
+
+
+SELECT *,
+       ROW_NUMBER() OVER (ORDER BY marks DESC) AS rn
+FROM Student;
+
+
+result : 
+
+|Student|Class|Marks|rn|
+|---|---|---|---|
+|D|Y|99|1|
+|E|Y|96|2|
+|A|X|95|3|
+|B|X|90|4|
+|C|X|85|5|
+
+
+Class X and Class Y are mixed together. SQL is treating all students as one giant group.</code></pre></p>
+<p>if we want ranking inside each class<br />
+<pre><code>SELECT *,
+       ROW_NUMBER() OVER (
+           PARTITION BY class
+           ORDER BY marks DESC
+       ) AS rn
+FROM Student;
+
+
+result : 
+
+|Student|Class|Marks|rn|
+|---|---|---|---|
+|A|X|95|1|
+|B|X|90|2|
+|C|X|85|3|
+|D|Y|99|1|
+|E|Y|96|2|</code></pre></p>
+<h2 id="4-sql-top-n-queries">4. SQL  Top-N Queries</h2>
+<p><pre><code>### 2nd highest salary
+
+SELECT DISTINCT salary
+FROM Employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+
+eg : 1st highest -&gt; OFFSET 0  
+2nd highest -&gt; OFFSET 1
+
+		OR 
+		
+WITH RankedSalaries AS (
+    SELECT salary, 
+           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
+    FROM Employee
+)
+SELECT DISTINCT salary 
+FROM RankedSalaries 
+WHERE rnk = 2; -- Change to N</code></pre></p>
+<h2 id="5-outer-join-for-never-happened-records">5. Outer Join for "Never Happened" Records</h2>
+<p><pre><code>Find customers who never placed an order:
+SELECT c.name
+FROM Customers c
+LEFT JOIN Orders o ON c.id = o.customer_id
+WHERE o.customer_id IS NULL;</code></pre></p>
+<h2 id="6-conditional-aggregation-b14-inside-b15b16">6. Conditional Aggregation (<code>CASE WHEN</code> inside <code>SUM</code>/<code>COUNT</code>)</h2>
+<p><pre><code>Very common when asked to pivot rows into columns or calculate percentages/rates in a single scan:
+
+SELECT 
+    user_id,
+    COUNT(*) AS total_requests,
+    SUM(CASE WHEN status = &#x27;confirmed&#x27; THEN 1 ELSE 0 END) AS confirmed_count,
+    ROUND(AVG(CASE WHEN status = &#x27;confirmed&#x27; THEN 1.0 ELSE 0.0 END), 2) AS confirmation_rate
+FROM Confirmations
+GROUP BY user_id;</code></pre></p>
+<h2 id="7-consecutive-rows-streaks-b17-and-b18">7. Consecutive Rows / Streaks (<code>LAG</code> and <code>LEAD</code>)</h2>
+<p><pre><code>Find numbers that appear at least 3 times consecutively:
+
+WITH PrevNext AS (
+    SELECT num,
+           LAG(num, 1) OVER (ORDER BY id) AS prev_num,
+           LEAD(num, 1) OVER (ORDER BY id) AS next_num
+    FROM Logs
+)
+SELECT DISTINCT num AS ConsecutiveNums
+FROM PrevNext
+WHERE num = prev_num AND num = next_num;</code></pre></p>
+<h2 id="8-b19-b20-vs-b21-trap">8. <code>LEFT JOIN</code>: <code>ON</code> vs. <code>WHERE</code> Trap:</h2>
+<p><pre><code>-- CORRECT: Filters Orders BEFORE joining; preserves Customers with 0 orders (o.amount is NULL)
+SELECT c.id, o.amount
+FROM Customers c
+LEFT JOIN Orders o ON c.id = o.customer_id AND o.amount &gt; 100;
+
+-- TRAP: Filters AFTER joining; since o.amount &gt; 100 is UNKNOWN for NULLs,
+-- this wipes out all unmatched rows and turns your LEFT JOIN into an INNER JOIN!
+SELECT c.id, o.amount
+FROM Customers c
+LEFT JOIN Orders o ON c.id = o.customer_id
+WHERE o.amount &gt; 100;</code></pre></p>
+<h2 id="9-b22-b23">9. <code>COALESCE()</code> &amp; <code>NULLIF()</code></h2>
+<ul>
+<li>
+<p><strong><code>COALESCE(val1, val2, ..., default_val)</code>:</strong> Returns the first non-<code>NULL</code> value in the list. Essential for replacing <code>NULL</code> output from <code>LEFT JOIN</code> or aggregates with <code>0</code>:<code>SELECT c.name, COALESCE(SUM(o.amount), 0) AS total_spent ...</code></p>
+</li>
+<li>
+<p><strong><code>NULLIF(expr1, expr2)</code>:</strong> Returns <code>NULL</code> if <code>expr1 = expr2</code>, otherwise returns <code>expr1</code>. Essential for <strong>preventing division-by-zero errors</strong>:<code>SELECT revenue / NULLIF(units_sold, 0) AS price_per_unit ...</code> (Since dividing by <code>NULL</code> safely returns <code>NULL</code> instead of crashing the query).</p>
+</li>
+</ul>
+<h2 id="10-running-totals-moving-averages-window-frames">10. Running Totals &amp; Moving Averages (Window Frames)</h2>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Window frames</p><p>Six preceding rows plus the current row means seven observations. Aggregate by calendar date and fill gaps for seven days. The cumulative sum uses an explicit row frame.</p></div></p>
+<p><pre><code>-- Seven rows represent seven days only with one row per calendar date.
+-- Aggregate daily and fill missing dates first. Early frames are partial.
+
+SELECT 
+    visited_on,
+    amount,
+				    -- Cumulative Running Total
+    SUM(amount) OVER (ORDER BY visited_on ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
+				    -- 7-Row Moving Average (Current row + 6 preceding rows)
+    ROUND(AVG(amount) OVER (
+        ORDER BY visited_on 
+        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+    ), 2) AS moving_avg_7d
+FROM CustomerSales;</code></pre></p>
+<p><a href="/review-register/">Review register</a></p>
+<nav class="note-nav"><a class="prev" href="/n/sql/sql-advanced-queries-and-clauses/"><span>Previous</span>SQL Advanced Queries and Clauses</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#1-sql-division-implementation-techniques">1. SQL DIVISION Implementation Techniques</a><a class="note-link toc-h1" href="#2-sql-minus-operator">2. SQL MINUS Operator</a><a class="note-link toc-h1" href="#3-sql-over">3. SQL Over</a><a class="note-link toc-h1" href="#4-sql-top-n-queries">4. SQL Top-N Queries</a><a class="note-link toc-h1" href="#5-outer-join-for-never-happened-records">5. Outer Join for &quot;Never Happened&quot; Records</a><a class="note-link toc-h1" href="#6-conditional-aggregation-b14-inside-b15b16">6. Conditional Aggregation ( B14  inside  B15 / B16 )</a><a class="note-link toc-h1" href="#7-consecutive-rows-streaks-b17-and-b18">7. Consecutive Rows / Streaks ( B17  and  B18 )</a><a class="note-link toc-h1" href="#8-b19-b20-vs-b21-trap">8.  B19 :  B20  vs.  B21  Trap:</a><a class="note-link toc-h1" href="#9-b22-b23">9.  B22  &amp;  B23 </a><a class="note-link toc-h1" href="#10-running-totals-moving-averages-window-frames">10. Running Totals &amp; Moving Averages (Window Frames)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT Implementation | My Obsidian Notes</title>
+<meta name="description" content="Spring Boot notes: JWT Implementation">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link active" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">JWT Implementation</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</nav>
+<p>1) Configure the selected library with expiration and externally supplied keys appropriate for the chosen algorithm. Use a supported key generator and secure key store. A character count alone is insufficient.<br />
+   <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251226181226.png" alt="Pasted image 20251226181226.png" loading="lazy"><br />
+2) Create User Entity : have @getter, @setter ,@entity ,@AllArgsConstructor , @NoArgsConstructor<br />
+   with id(@Id , @GeneratedValue(strategy = GenerationType.identity)),<br />
+   username(@Column(unique=true)),<br />
+   password<br />
+   <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251226181245.png" alt="Pasted image 20251226181245.png" loading="lazy"><br />
+3) make user repo with findbyusername , existsByUsername<br />
+   <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251226181300.png" alt="Pasted image 20251226181300.png" loading="lazy"><br />
+4) make security package<br />
+5) Create JwtUtil with @Component,@Slf4j in security folder<br />
+    1. inject jwt secret key and expiration using @Value (value must be import from spring Framework not Lombok)<br />
+    2. Have Post construct to initialize Key variable of Secret Key type using this.key = and use hmacShaKeyFor algo <br />
+    3. make a generate Token method  with subject,issueAt,expiration,signwith,compact<br />
+    4. make getusernamefromtoken in which we parse jwt and verifywithkey,parseSignedClaims,,getpayload,getsubject<br />
+    5. make validatejwttoken method in which we try to parse and verify else throw error <br />
+    6. <img src="/content/05%20SpringBoot/99%20images/code.png" alt="code.png" loading="lazy"><br />
+6. make an class named  CustomUserDetailsService which implements UserDetailsService in service folder<br />
+    1. override loadUserByUsername and have userrepository object using constructor injection<br />
+    2. in loaduserbyusername method have User of User entity we created if user not exist throw error<br />
+    3. Return UserDetails with username, encoded password and authorities. Email is not the password field.<br />
+    4. <img src="/content/05%20SpringBoot/99%20images/code11.png" alt="code11.png" loading="lazy"><br />
+7. make an class name AuthEntryPointJwt - to handle unauthorized request in security folder<br />
+    1. have @Component and override commence method<br />
+    2. we will send response with send Unauthorised error with 401 code <br />
+    3. <img src="/content/05%20SpringBoot/99%20images/code12.png" alt="code12.png" loading="lazy"><br />
+8. make AuthTokenFilter - our own filter in security folder <br />
+    1. this class extens OncePerRequestFilter and override do filter method<br />
+    2. have @Component ,@Slf4j <br />
+    3. have jwtutil and customeruserservice class object with autowire <br />
+    4. we try to parseJwt and make method to do it <br />
+    5. If the bearer header is absent, continue to authorization so public routes work. Reject invalid presented credentials with 401. Verify expected issuer, audience, signature and time bounds before trusting claims.<br />
+    6. if validate get username from token <br />
+    7. fins userdetail from username <br />
+    8. make a Username Password Authenticator new object and pass UserDetail,credential(null for know),and authorities<br />
+    9. in this authenticated token we setdetaila s new webAuthenticateDetails and build it using request <br />
+    10. set securityContextHolder getcontext and setauthentication of authentication token <br />
+    11. if successful then filterchain.dofilter to move to next filter in chain<br />
+    12. <img src="/content/05%20SpringBoot/99%20images/code13.png" alt="code13.png" loading="lazy"><br />
+9. make websecurityconfig class in security folder <br />
+    1. have @Configuration<br />
+    2. have CustomUserDetailService and AuthEntryPointjwt objects with autowire<br />
+    3. Register one filter instance at the intended position and avoid double servlet registration.<br />
+    4. have bean of AuthenticationManager <br />
+    5. have a bean of passwordEncoder <br />
+    6. have bean of securityFilterChain which take httpsecurity , in this add our filter before usernamepasswordAuthentication filter and http.build<br />
+    7. <img src="/content/05%20SpringBoot/99%20images/code14.png" alt="code14.png" loading="lazy"><br />
+10. make signup and signin controller <br />
+    1. Encode the password once at signup. At login the authentication provider checks matches(raw, encoded). Never compare freshly salted encodings. Assign allowed roles on the server.<br />
+    2. <img src="/content/05%20SpringBoot/99%20images/code15.png" alt="code15.png" loading="lazy"><br />
+11. <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251222183909.png" alt="Pasted image 20251222183909.png" loading="lazy"><br />
+12. <img src="/content/05%20SpringBoot/99%20images/JWT.png" alt="JWT.png" loading="lazy"></p>
+<h2 id="spring-security-jwt-flow-notes">Spring Security + JWT Flow Notes</h2>
+<h2 id="dependency-order">Dependency Order</h2>
+<p><pre><code>PasswordEncoder
+↓
+CustomUserDetails
+↓
+CustomUserDetailsService
+↓
+AuthenticationManager
+↓
+JWT Service
+↓
+JWT Filter
+↓
+SecurityConfig</code></pre></p>
+<hr />
+<h2 id="1-passwordencoder">1. PasswordEncoder</h2>
+<p>Problem:<br />
+When user registers, we should NOT store raw password in DB.</p>
+<p>Bad:</p>
+<p><pre><code>123456</code></pre></p>
+<p>Good:</p>
+<p><pre><code>$2a$10$asdkjhasdk...</code></pre></p>
+<p>Need hashing.</p>
+<p>Spring provides:</p>
+<p><pre><code>BCryptPasswordEncoder</code></pre></p>
+<p>Code:</p>
+<p><pre><code>@Configuration
+public class SecurityBeansConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}</code></pre></p>
+<p>Flow:</p>
+<p><pre><code>raw password
+↓
+PasswordEncoder.encode()
+↓
+hashed password stored in DB</code></pre></p>
+<hr />
+<h2 id="2-register-logic">2. Register Logic</h2>
+<p>Register flow:</p>
+<p><pre><code>request
+↓
+check existing email
+↓
+hash password
+↓
+create user
+↓
+save user</code></pre></p>
+<p>Need:</p>
+<ul>
+<li>UserRepository</li>
+<li>PasswordEncoder</li>
+</ul>
+<p>Register does NOT use:</p>
+<ul>
+<li>JWT</li>
+<li>AuthenticationManager</li>
+<li>JWT Filter</li>
+</ul>
+<p>Because user is only creating account.</p>
+<hr />
+<h2 id="3-login-problem">3. Login Problem</h2>
+<p>User sends:</p>
+<p><pre><code>{
+  &quot;email&quot;:&quot;master@gmail.com&quot;,
+  &quot;password&quot;:&quot;123456&quot;
+}</code></pre></p>
+<p>Goal:</p>
+<p><pre><code>{
+  &quot;token&quot;:&quot;eyJ...&quot;
+}</code></pre></p>
+<p>Need authentication system.</p>
+<hr />
+<h2 id="login-flow">Login Flow</h2>
+<p><pre><code>POST /auth/login
+      ↓
+AuthController
+      ↓
+AuthService.login()
+      ↓
+      AuthenticationManager.authenticate(UsernamePasswordAuthenticationToken(username,password))
+      ↓
+DaoAuthenticationProvider
+      ↓
+CustomUserDetailsService
+      ↓
+UserRepository.findByEmail()
+      ↓
+CustomUserDetails
+      ↓
+PasswordEncoder.matches()
+      ↓
+Authenticated
+      ↓
+JwtService.generateToken()
+      ↓
+Token returned</code></pre></p>
+<hr />
+<h2 id="4-customuserdetails">4. CustomUserDetails</h2>
+<p>Spring Security does NOT understand our User entity directly.</p>
+<p>Our User entity:</p>
+<p><pre><code>id
+name
+email
+password
+role</code></pre></p>
+<p>But Spring Security expects:</p>
+<p><pre><code>username
+password
+authorities</code></pre></p>
+<p>So we create adapter class:</p>
+<p><pre><code>CustomUserDetails implements UserDetails</code></pre></p>
+<p>Purpose:</p>
+<p><pre><code>Convert our User → Spring Security UserDetails</code></pre></p>
+<p>Important methods:</p>
+<p><pre><code>getUsername()</code></pre></p>
+<p>Returns:</p>
+<p><pre><code>email</code></pre></p>
+<p>because login uses email.</p>
+<p><pre><code>getPassword()</code></pre></p>
+<p>Returns:</p>
+<p><pre><code>hashed password from DB</code></pre></p>
+<p><pre><code>getAuthorities()</code></pre></p>
+<p>Returns:</p>
+<p><pre><code>ROLE_USER
+ROLE_ADMIN</code></pre></p>
+<p>using:</p>
+<p><pre><code>SimpleGrantedAuthority</code></pre></p>
+<p>Flow:</p>
+<p><pre><code>User entity
+↓
+CustomUserDetails
+↓
+Spring Security compatible user</code></pre></p>
+<hr />
+<h2 id="5-customuserdetailsservice">5. CustomUserDetailsService</h2>
+<p>Purpose:</p>
+<p><pre><code>Load user from database</code></pre></p>
+<p>Spring Security asks:</p>
+<p><pre><code>&quot;Given username/email, fetch user&quot;</code></pre></p>
+<p>We implement:</p>
+<p><pre><code>UserDetailsService</code></pre></p>
+<p>Method:</p>
+<p><pre><code>loadUserByUsername(String username)</code></pre></p>
+<p>In our project:</p>
+<p><pre><code>username = email</code></pre></p>
+<p>Flow:</p>
+<p><pre><code>email
+↓
+UserRepository.findByEmail()
+↓
+User entity
+↓
+CustomUserDetails
+↓
+return to Spring Security</code></pre></p>
+<p>Important:<br />
+This class does NOT:</p>
+<ul>
+<li>generate JWT</li>
+<li>compare passwords</li>
+<li>authenticate user</li>
+</ul>
+<p>It ONLY loads user from DB.</p>
+<hr />
+<h2 id="6-authenticationmanager">6. AuthenticationManager</h2>
+<p>Purpose:</p>
+<p><pre><code>Authenticate credentials</code></pre></p>
+<p>We pass:</p>
+<p><pre><code>new UsernamePasswordAuthenticationToken(
+    email,
+    password
+)</code></pre></p>
+<p>Important:<br />
+At this stage:</p>
+<p><pre><code>authenticated = false</code></pre></p>
+<p>This object is only:</p>
+<p><pre><code>credentials container</code></pre></p>
+<p>Then:</p>
+<p><pre><code>authenticationManager.authenticate(...)</code></pre></p>
+<p>Spring internally:</p>
+<p><pre><code>loads user
+↓
+compares passwords
+↓
+returns authenticated object</code></pre></p>
+<p>Password comparison:</p>
+<p><pre><code>PasswordEncoder.matches(raw, encoded)</code></pre></p>
+<p>If invalid:</p>
+<p><pre><code>BadCredentialsException</code></pre></p>
+<p>If valid:</p>
+<p><pre><code>authenticated Authentication object</code></pre></p>
+<hr />
+<h2 id="7-jwtservice">7. JwtService</h2>
+<p>Purpose:</p>
+<p><pre><code>Generate and validate JWT</code></pre></p>
+<p>JWT contains:</p>
+<ul>
+<li>username/email</li>
+<li>issue time</li>
+<li>expiration</li>
+<li>signature</li>
+</ul>
+<p>JWT structure:</p>
+<p><pre><code>header.payload.signature</code></pre></p>
+<p>Flow:</p>
+<p><pre><code>authenticated user
+↓
+JwtService.generateToken()
+↓
+JWT token</code></pre></p>
+<p>JwtService responsibilities:</p>
+<ul>
+<li>generateToken()</li>
+<li>extractUsername()</li>
+<li>validateToken()</li>
+<li>check expiration</li>
+</ul>
+<p>It should NOT:</p>
+<ul>
+<li>query database</li>
+<li>authenticate passwords</li>
+</ul>
+<hr />
+<h2 id="8-jwt-filter">8. JWT Filter</h2>
+<p>Purpose:</p>
+<p><pre><code>Authenticate future requests using token</code></pre></p>
+<p>Request:</p>
+<p><pre><code>GET /tasks
+Authorization: Bearer eyJ...</code></pre></p>
+<p>Flow:</p>
+<p><pre><code>JwtAuthFilter
+↓
+Read Authorization header
+↓
+Extract token
+↓
+JwtService.extractUsername()
+↓
+CustomUserDetailsService.loadUserByUsername()
+↓
+JwtService.validateToken()
+↓
+Create authenticated UsernamePasswordAuthenticationToken
+↓
+SecurityContextHolder.setAuthentication()
+↓
+Continue request</code></pre></p>
+<p>Important:<br />
+After:</p>
+<p><pre><code>SecurityContextHolder.getContext()
+    .setAuthentication(authToken)</code></pre></p>
+<p>Spring considers request authenticated.</p>
+<hr />
+<pre><code>    # 9. SecurityConfig
+</code></pre>
+<p>Purpose:</p>
+<p><pre><code>Define security rules</code></pre></p>
+<p>Rules:</p>
+<p><pre><code>/auth/** → public
+/tasks/** → authenticated
+/admin/** → ADMIN role</code></pre></p>
+<p>JWT apps use:</p>
+<p><pre><code>STATELESS session policy</code></pre></p>
+<p>Meaning:</p>
+<p><pre><code>every request must carry JWT</code></pre></p>
+<p>JWT filter added:</p>
+<p><pre><code>.addFilterBefore(jwtAuthFilter,
+    UsernamePasswordAuthenticationFilter.class)</code></pre></p>
+<p>Meaning:</p>
+<p><pre><code>JWT authentication runs before Spring auth filter</code></pre></p>
+<hr />
+<h2 id="10-authentication-vs-authorization">10. Authentication vs Authorization</h2>
+<p>Authentication:</p>
+<p><pre><code>Who are you?</code></pre></p>
+<p>Handled by:</p>
+<ul>
+<li>
+<p>AuthenticationManager</p>
+</li>
+<li>
+<p>JWT validation</p>
+</li>
+<li>
+<p>UserDetailsService</p>
+</li>
+</ul>
+<p>Authorization:</p>
+<p><pre><code>What are you allowed to do?</code></pre></p>
+<p>Handled by:</p>
+<ul>
+<li>
+<p>roles</p>
+</li>
+<li>
+<p>authorities</p>
+</li>
+<li>
+<p>SecurityConfig</p>
+</li>
+</ul>
+<p>Example:</p>
+<p><pre><code>ROLE_ADMIN → access admin routes
+ROLE_USER → denied admin routes</code></pre></p>
+<hr />
+<h2 id="full-protected-request-flow">Full Protected Request Flow</h2>
+<p><pre><code>Client Request
+↓
+SecurityFilterChain
+↓
+JwtAuthFilter
+↓
+Extract token
+↓
+Validate token
+↓
+Load user
+↓
+Set SecurityContextHolder
+↓
+Authorization check
+↓
+Controller
+↓
+Service
+↓
+Repository
+↓
+Database
+↓
+Response</code></pre></p>
+<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/theory-2/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/role-based-access-controller/"><span>Next</span>ROLE-Based Access Controller</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#spring-security-jwt-flow-notes">Spring Security + JWT Flow Notes</a><a class="note-link toc-h1" href="#dependency-order">Dependency Order</a><a class="note-link toc-h1" href="#1-passwordencoder">1. PasswordEncoder</a><a class="note-link toc-h1" href="#2-register-logic">2. Register Logic</a><a class="note-link toc-h1" href="#3-login-problem">3. Login Problem</a><a class="note-link toc-h1" href="#login-flow">Login Flow</a><a class="note-link toc-h1" href="#4-customuserdetails">4. CustomUserDetails</a><a class="note-link toc-h1" href="#5-customuserdetailsservice">5. CustomUserDetailsService</a><a class="note-link toc-h1" href="#6-authenticationmanager">6. AuthenticationManager</a><a class="note-link toc-h1" href="#7-jwtservice">7. JwtService</a><a class="note-link toc-h1" href="#8-jwt-filter">8. JWT Filter</a><a class="note-link toc-h1" href="#10-authentication-vs-authorization">10. Authentication vs Authorization</a><a class="note-link toc-h1" href="#full-protected-request-flow">Full Protected Request Flow</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

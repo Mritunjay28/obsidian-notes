@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Risk Engine | My Obsidian Notes</title>
+<meta name="description" content="Projects notes: Financial Risk Engine">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link active" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Financial Risk Engine</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/projects/">Projects</a></nav>
+<h2 id="financial-risk-engine">Financial Risk Engine</h2>
+<p><a href="/n/projects/projects/">All projects</a> · <a href="/n/projects/practical-interview-exercises/">Whiteboard exercises</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/tree/cc3d543eec7938baefebd661e67442f7af55a1f7">GitHub snapshot</a></p>
+<p><strong>Headline → sentiment and event type → impact score → scenario → portfolio change</strong></p>
+<p><a href="#basic-interview-questions">20 basic questions</a> · <a href="#detailed-follow-up-questions">Detailed follow-ups</a></p>
+<h2 id="basic-interview-questions">Basic interview questions</h2>
+<p>Start here. Answer each question in two or three sentences, then open the answer. For questions about your contribution, use a real example from your work. The follow-up links are optional.</p>
+<h3 id="project-overview">Project overview</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>01</strong> What problem does your project solve? <a id="basicr01"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It helps an analyst quickly see which financial headlines might deserve attention. The system reads a headline, gives it an impact score and can show what a related market change would do to a sample portfolio.</p>
+<p><a href="#r01">Follow-up · R01</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>02</strong> Can you explain it with a simple example? <a id="basicr02"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Suppose a headline says a company’s credit rating was downgraded. The system can classify it as a credit event. If the score is high enough, it applies a preset credit scenario and shows which holdings would gain or lose value.</p>
+<p><a href="#r02">Follow-up · R02</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>03</strong> What did you personally contribute during the hackathon? <a id="basicr03"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">How to frame your answer</summary><p>Name the component you actually owned and the part your teammates handled. Give one concrete example of data entering your component, a decision you made and what came out. Be specific about who built the model integration and who wrote the calculation logic.</p>
+<p><a href="#r05">Follow-up · R05</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>04</strong> What technologies did you use and why? <a id="basicr04"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>React displays the dashboard. Spring Boot runs the main workflow and portfolio calculations. Python with FastAPI handles text analysis. PostgreSQL stores the data, and Docker Compose starts the services together.</p>
+<p><a href="#r65">Follow-up · R65</a></p></details></p>
+<h3 id="ai-and-text-analysis">AI and text analysis</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>05</strong> What is NLP? Where did you use it? <a id="basicr05"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Natural language processing helps software work with human language. Here the system takes text from a financial headline or post and produces structured information such as sentiment and event type.</p>
+<p><a href="#r07">Follow-up · R07</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>06</strong> What is FinBERT? Did you train it yourself? <a id="basicr06"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>FinBERT is a pretrained language model for financial text. This project uses it to estimate positive, negative and neutral sentiment. The reviewed project uses an existing model and contains no training step.</p>
+<p><a href="#r09">Follow-up · R09</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>07</strong> What is the difference between sentiment and event type? <a id="basicr07"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Sentiment describes the tone of a headline. Event type describes what happened. A report of falling profits can sound negative and belong to the earnings category. Those are separate outputs.</p>
+<p><a href="#r08">Follow-up · R08</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>08</strong> How do you identify the type of financial event? <a id="basicr08"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The Python classifier checks for keywords and phrases in seven categories. A phrase such as “central bank” gives points to the macroeconomic category. The category with the most points wins. FinBERT handles sentiment separately.</p>
+<p><a href="#r12">Follow-up · R12</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>09</strong> How do you calculate the impact score? <a id="basicr09"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The score combines how strong the sentiment is, the severity assigned to the event type and the weight assigned to the source. Their weights are 35%, 35% and 30%. The code also adjusts for classification confidence and returns a number from 1 to 10.</p>
+<p><a href="#r18">Follow-up · R18</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>10</strong> Why did you choose 7 as the cutoff? <a id="basicr10"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Seven is a configurable starting point for the prototype. It keeps lower-scoring stories from triggering every time. To justify that number, I would compare several cutoffs on labeled headlines and count important stories missed and unnecessary alerts.</p>
+<p><a href="#r20">Follow-up · R20</a></p></details></p>
+<h3 id="portfolio-and-stress-testing">Portfolio and stress testing</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>11</strong> What is a portfolio? Did you use real money? <a id="basicr11"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A portfolio is a collection of holdings. This demo uses 15 synthetic holdings across bonds, loans, equities and derivatives. Their example values add up to $585 million. No real funds are managed by the project.</p>
+<p><a href="#r36">Follow-up · R36</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>12</strong> What is a stress test? Can you explain it without a formula? <a id="basicr12"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It asks a “what if” question. For example, what would happen to these holdings if share prices fell and interest rates rose? The engine applies the chosen scenario and compares the portfolio before and after.</p>
+<p><a href="#r37">Follow-up · R37</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>13</strong> What happens when a headline scores exactly 7? <a id="basicr13"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>At the default cutoff, an ordinary news signal qualifies because the check includes seven. Spring saves the signal and attempts the stress test. Signals labeled SYSTEM are excluded. A qualifying score alone does not prove that calculation finished.</p>
+<p><a href="#r21">Follow-up · R21</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>14</strong> What is P&amp;L? How do you calculate it? <a id="basicr14"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>P&amp;L means profit and loss. Subtract the starting value from the value after the shock. If a holding falls from 100 to 92, its P&amp;L is −8. Adding the changes across holdings gives the portfolio’s total change.</p>
+<p><a href="#r42">Follow-up · R42</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>15</strong> Does your project predict how much money someone will lose tomorrow? <a id="basicr15"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It shows what would happen under the assumptions in a selected scenario. The figures depend on preset shocks and simplified formulas. The risk estimates would need separate testing against real outcomes before anyone could rely on them as forecasts.</p>
+<p><a href="#r43">Follow-up · R43</a></p></details></p>
+<h3 id="spring-boot-apis-and-database">Spring Boot, APIs and database</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>16</strong> Why use both Java and Python? <a id="basicr16"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Python provides the libraries used to load the sentiment model. Java handles the API, database work and stress calculations. The two parts can be developed separately, although the extra network call can add delays or fail.</p>
+<p><a href="#r04">Follow-up · R04</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>17</strong> How does Spring Boot communicate with FastAPI? <a id="basicr17"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Spring uses WebClient to send an HTTP POST to <code>/analyze</code> with the text and source. FastAPI returns JSON containing the sentiment, event type and score. Java reads the response into a DTO and decides what to do next.</p>
+<p><a href="#r32">Follow-up · R32</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>18</strong> What data do you store in PostgreSQL? <a id="basicr18"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The database stores the holdings, the analyzed headlines, a summary of each stress test and results for individual holdings. This lets the dashboard open a previous run and show what changed.</p>
+<p><a href="#r47">Follow-up · R47</a></p></details></p>
+<h3 id="failures-and-testing">Failures and testing</h3>
+<ul>
+<li><input type="checkbox" disabled> <strong>19</strong> What happens if the AI service stops working? <a id="basicr19"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>If FinBERT cannot run, Python can use a list of financial words to estimate sentiment. If Python itself is unreachable, Java has a separate rule-based fallback. I would show which method produced each result because the scores can differ.</p>
+<p><a href="#r23">Follow-up · R23</a></p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>20</strong> How would you check whether your project works correctly? <a id="basicr20"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>First use fixed inputs with known scores of 6 and 7 to check the trigger. Then calculate one holding by hand and compare it with the saved result. To test the model’s quality, compare predictions with headlines labeled by people.</p>
+<p><a href="#r71">Follow-up · R71</a></p></details></p>
+<p><a href="#basic-interview-questions">Repeat the basics</a> · <a href="/n/projects/projects/">Choose another project</a></p>
+<h2 id="detailed-follow-up-questions">Detailed follow-up questions</h2>
+<p>Explain which decisions use a model, which use rules, and which results an analyst could reproduce from the saved records. All numerical examples describe this synthetic prototype.</p>
+<p>73 follow-ups · 25 marked ★ for deeper revision. Say your answer aloud, then open the fold. Tick only after you can explain the trade-off and a test. Changes suggested with <em>would</em>, <em>add</em> or <em>proposed</em> are design exercises.</p>
+<ul>
+<li><a href="#pitch-and-architecture">&gt; Pitch and architecture</a> · R01–R06</li>
+<li><a href="#python-finbert-and-classification">&gt; Python, FinBERT and classification</a> · R07–R17</li>
+<li><a href="#impact-score-triggers-and-fallbacks">&gt; Impact score, triggers and fallbacks</a> · R18–R27</li>
+<li><a href="#java-spring-boot-and-api-design">&gt; Java, Spring Boot and API design</a> · R28–R35</li>
+<li><a href="#portfolio-math-and-model-limits">&gt; Portfolio math and model limits</a> · R36–R46</li>
+<li><a href="#postgresql-jpa-and-transaction-boundaries">&gt; PostgreSQL, JPA and transaction boundaries</a> · R47–R57</li>
+<li><a href="#react-and-service-integration">&gt; React and service integration</a> · R58–R64</li>
+<li><a href="#docker-security-testing-and-operations">&gt; Docker, security, testing and operations</a> · R65–R73</li>
+</ul>
+<h2 id="pitch-and-architecture">Pitch and architecture</h2>
+<p>The hackathon slides explain the architecture and the example result. Use the actual call graph to explain the words on the résumé.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/controller/RiskSignalController.java">RiskSignalController.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/controller/StressTestController.java">StressTestController.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/NlpServiceClient.java">NlpServiceClient.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/RiskOrchestrationService.java">RiskOrchestrationService.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/StressTestEngineService.java">StressTestEngineService.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/docker-compose.yml">docker-compose.yml</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R01 ★</strong> Give a 45-second demo explanation without jargon. <a id="r01"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The prototype takes a financial headline and asks two separate questions. How positive or negative is it, and what kind of event does it describe? A scoring rule decides whether to run a preset shock against 15 synthetic holdings. The dashboard shows total change, which assets drove it and the saved analysis. The goal is faster triage for an analyst. It does not predict tomorrow's market.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R02 ★</strong> Trace one headline through all four services. <a id="r02"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>React submits POST <code>/api/signals/ingest</code>. RiskSignalController calls ingestAndEvaluate. NlpServiceClient calls FastAPI <code>/analyze</code>. Python returns sentiment, event type, entities and impact. Java saves a RiskSignal in PostgreSQL and conditionally runs executeStressTest. The response can include the signal and result. The UI also reads history through separate GETs.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R03 ★</strong> What is event-driven here? Where is the message broker? <a id="r03"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A high-scoring input conditionally triggers work. The implementation calls the scorer and stress service synchronously in the ingestion flow and blocks on HTTP. There is no broker in the four-service Compose deployment. I would call this event-triggered synchronous orchestration. A queue would change delivery and completion semantics.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R04</strong> Why split Python and Java? Why not one service? <a id="r04"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Python isolates model libraries and inference dependencies. Spring owns the public workflow, persistence and scenario calculations. This introduces HTTP latency, schema coordination and a second failure domain. For a smaller demo, a single Python service could simplify operations. Separate scaling matters only once measurement justifies it.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R05</strong> Which parts did you personally build during the hackathon? <a id="r05"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Choose one verified change from your own commits. Explain what the team agreed on, your inputs and outputs, a disagreement or failed edge case and how you verified the result. Separate pretrained models, synthetic data, team work and your changes. Do not infer authorship from the repository name.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R06</strong> What would you show a skeptical judge in two minutes? <a id="r06"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use one low-impact and one high-impact example with the scorer mode visible. Open the saved result, reconcile one holding, and show a manual override. Label live, sample and synthetic inputs. State the unmeasured areas such as calibration, tail latency and behavior on unseen headlines.</p></details></p>
+<h2 id="python-finbert-and-classification">Python, FinBERT and classification</h2>
+<p>Presentation pages 2–4 describe the components. The distinctions between the model, keyword rules and fallback paths are the core interview material.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/main.py">main.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/models/schemas.py">schemas.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/nlp/classifier.py">classifier.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/nlp/sentiment.py">sentiment.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/routers/analysis.py">analysis.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/test_nlp.py">test_nlp.py</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R07 ★</strong> Did you train a seven-class model? <a id="r07"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The model path loads pretrained ProsusAI/finbert for financial sentiment. A separate deterministic EventClassifier scores seven keyword categories. ImpactCalculator combines explicit features. I see no project training loop here. Measuring the value of a fine-tuned classifier would require labeled event data and held-out evaluation.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R08</strong> What does a sentiment of −0.6 mean? <a id="r08"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>For the model branch, probabilities 0.10 positive, 0.70 negative and 0.20 neutral give 0.10 − 0.70 = −0.60. The label comes from the largest probability. A near-zero net score could mean neutral or balanced opposing probabilities. Preserve the distribution to tell those cases apart.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R09</strong> Why a financial model instead of general sentiment or an LLM? <a id="r09"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Domain words can carry unusual meanings, and a fixed classifier produces a compact distribution. The cost is startup, inference and possible mismatch with short informal posts. Compare with the existing lexicon and a general baseline on identical labeled examples. A larger generator would need a reason to justify its cost and output variability.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R10</strong> What happens between a sentence and three model scores? <a id="r10"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A tokenizer converts text into token IDs with an attention mask. A transformer builds context-sensitive representations and a classification head produces label scores. The pipeline supplies a distribution. The application reads named labels, computes the difference and takes the dominant label. Validate label names when changing the checkpoint.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R11 ★</strong> Is the input truncated to 512 characters or 512 tokens? <a id="r11"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Both limits appear. The analyzer slices text to the first 512 characters before calling a pipeline configured for truncation with max_length 512 tokens. The classifier sees the request text, so the two stages can see different evidence. Put a reversal after character 512 to demonstrate the issue and compare chunk aggregation.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R12 ★</strong> Explain how a category wins using a worked example. <a id="r12"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The seven labels cover geopolitical, macroeconomic, credit, merger and acquisition, product launch, regulatory and earnings events. Whole-word single terms earn 1 per hit and multiword phrases earn 2.5. In “central bank signals default”, central bank contributes 2.5 to macro and default contributes 1 to credit. Macro wins.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R13</strong> Is confidence the probability that the category is correct? <a id="r13"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>For positive matches it computes 0.5 + 0.5 × best score / total score, bounded to 0.60–0.98. With 2.5 versus 1 it gives about 0.8571. A lone weak hit can reach 0.98. Compare empirical correctness in confidence bands before describing it as calibrated.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R14</strong> What about ties, no keywords, overlapping phrases and negation? <a id="r14"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>With no match it returns MACROECONOMIC at 0.5. A tie follows the first maximum encountered. Multiple overlapping patterns can add weight twice. “No default expected” can still match default. Add contrastive tests, an explicit unknown category and separate handling of multi-event inputs.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R15</strong> How are companies extracted? Which entity is kept? <a id="r15"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The Python rules combine a known ticker set, dollar-prefixed tickers and alias matching into a sorted deduplicated collection. An explicit entity can be supplied. Java preserves that override or uses the first extracted value. Alphabetical order is weak evidence of importance. Preserve all mentions with spans and confidence if entity-specific exposure matters.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R16</strong> How would you evaluate without leaking near-duplicates? <a id="r16"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Label sentiment, event type and escalation decisions separately. Group syndicated stories by event and split chronologically. Compare macro-F1 and per-class confusion, high-impact precision and recall, and mode-specific latency. On 8 true alerts, 2 false alerts and 4 missed events, precision is 80% and recall is 66.7%. These are illustrative counts.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R17</strong> Does <code>async def</code> make inference nonblocking? <a id="r17"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The async route calls synchronous analysis directly. CPU work or blocking fetches can occupy the event-loop thread. Use a bounded inference worker, measure batch size and queue delay, and account for a model copy per process. A Python batch helper exists, but the analyze/batch route loops over individual analyses.</p></details></p>
+<h2 id="impact-score-triggers-and-fallbacks">Impact score, triggers and fallbacks</h2>
+<p>The slides show 35%, 35%, 30% and a threshold. Be able to calculate the result and name the exceptions.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/config.py">config.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/nlp/gdelt.py">gdelt.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/nlp/impact.py">impact.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/nlp/sentiment.py">sentiment.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/app/nlp/tweet_loader.py">tweet_loader.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/NlpServiceClient.java">NlpServiceClient.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/RiskOrchestrationService.java">RiskOrchestrationService.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R18 ★</strong> Compute impact for sentiment −0.8, CREDIT_EVENT, NEWS and confidence 0.8. <a id="r18"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Python takes absolute sentiment, severity 0.85 and source weight 1.0. The base is 10 × (0.35 × 0.8 + 0.35 × 0.85 + 0.30 × 1) = 8.775. The confidence factor is 0.85 + 0.15 × 0.8 = 0.97. The product 8.51175 rounds to 9, bounded to 1–10. A normal NEWS signal qualifies at the default threshold.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R19 ★</strong> What if sentiment changes from −0.8 to +0.8? <a id="r19"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Magnitude is unchanged. With identical event, confidence and source the score stays 9. The event type selects the preset shock. Neither the sentiment sign nor a higher impact automatically scales that shock. A positive headline could therefore lead to an adverse scenario. Frame this as a sensitivity exercise and evaluate directional variants separately.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R20</strong> Why those weights and why seven? <a id="r20"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>These are prototype parameters. Choose a labeled escalation set, price the cost of missed events against analyst workload, sweep the threshold, compare source groups and validate on later events. Record the chosen configuration and changes. A high score is a prioritization signal, not a loss probability.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R21 ★</strong> What happens at 6, 7 and 8 for NEWS and SYSTEM? <a id="r21"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Spring applies impact at least the configured threshold and excludes SYSTEM case-insensitively. At seven, NEWS 6 skips while 7 and 8 qualify. SYSTEM skips all three. A blank source becomes CUSTOM. Java makes this decision independently of Python's stress_test_suggested field. Verify configuration drift explicitly.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R22</strong> Why can a source label change the result? <a id="r22"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Python weights NEWS and GDELT at 1.0, CUSTOM at 0.8, TWITTER at 0.7 and unrecognized labels at 0.75. The UI helper defaults to MANUAL. Java also uses source for the SYSTEM exception. Resolve trusted provenance from the ingestion channel and reserve internal labels for server-generated records.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R23 ★</strong> Name three ways a plausible result could appear without live FinBERT analysis. <a id="r23"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Python can fall back to a weighted financial lexicon on load or inference failure. Java can supply its own local rules if the NLP call fails or returns no result. The seeder creates historical signals with Java fallback directly. Separately, GDELT or tweet ingestion may use sample inputs. Record both data origin and scoring mode.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R24</strong> Will Python and Java fallback produce the same impact? <a id="r24"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>No equivalence is guaranteed. Python's lexical mode scores weighted tokens, then its classifier and confidence modifier apply. Java counts matching terms, uses ordered category checks, simpler source weights and no confidence multiplier in the impact calculation. Its fallback DTO sets confidence to 0.85. Compare exact cases around the threshold.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R25</strong> What if the Python response contains an unknown event or missing impact? <a id="r25"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The orchestrator catches event conversion failure and substitutes MACROECONOMIC. A missing boxed impact can fail on unboxing. Distinguish an upstream contract error from a real macro event. Validate required fields, score ranges and known labels before persistence and decide when to quarantine an input.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R26 ★</strong> Why could ten fetched headlines lead to eleven Java-to-Python calls? <a id="r26"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The fetch endpoint returns analyzed records. ingestGdeltNews then loops over them and calls ingestAndEvaluate, which calls analyzeText again for each. With ten successful records that is one fetch and ten further analyses. Tweet ingestion has a similar pattern. Split scoring from persistence and reuse validated analysis results.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R27</strong> What does “live data” mean here? <a id="r27"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>GDELT fetches articles and can fall back to sample news. TweetLoader reads a CSV and can synthesize examples. A CSV upload is different from a live social stream. Tag each record with origin, provider ID, capture time, scorer and whether any fallback ran. Exclude sample records from live KPIs.</p></details></p>
+<h2 id="java-spring-boot-and-api-design">Java, Spring Boot and API design</h2>
+<p>Connect <a href="/n/oops/streams/">Streams</a>, <a href="/n/spring-boot/exception-handling/">Spring MVC exception handling</a> and <span class="unpublished" title="This note is not published on the site yet">SOLID for bookings and payments</span> to implementation choices.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/controller/RiskSignalController.java">RiskSignalController.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/controller/StressTestController.java">StressTestController.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/dto/AnalysisResponseDto.java">AnalysisResponseDto.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/exception/GlobalExceptionHandler.java">GlobalExceptionHandler.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/PortfolioService.java">PortfolioService.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/RiskOrchestrationService.java">RiskOrchestrationService.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/StressTestEngineService.java">StressTestEngineService.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R28</strong> Why use EnumMap, LinkedHashMap and ConcurrentHashMap in one project? <a id="r28"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>PortfolioService keys its asset-class totals by a fixed enum and uses linked maps for ordered sector or currency accumulation. The scenario registry supports concurrent access. These maps serve different requirements. A linked map preserves encounter order, which depends on the input ordering. Sort explicitly for a stable UI.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R29</strong> Does a synchronized scenario loader make a whole reload atomic? <a id="r29"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>It serializes writers entering that method. Concurrent readers can still observe a partial sequence of puts in the shared map. Parse and validate all seven scenarios in a new map, make the snapshot immutable and publish one reference atomically. Store its version with each run.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R30</strong> What are the time and space costs of one stress test? <a id="r30"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>For n assets, the service loads the collection, visits each asset, updates grouped totals and appends a detail. Expected CPU time is O(n) with ordinary map access. Detail memory is O(n), and persistence also grows with n. Batch or stream a consistent snapshot if portfolios become large.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R31</strong> How would you add a fifth asset type? <a id="r31"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Today a switch selects each formula. For a growing model set introduce a ShockCalculator strategy per AssetType and validate a complete registry at startup. Share unit conversion and result validation. Keep the switch while four compact formulas are easier to inspect. Add one reference calculation per strategy.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R32 ★</strong> How does Python snake_case become Java camelCase? <a id="r32"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The response DTO uses JsonProperty names such as impact_score and event_type and ignores unknown fields. Extra fields may be harmless. Missing required fields can remain null. A contract test should deserialize actual representative payloads, verify types and ranges, and distinguish an added field from a renamed one.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R33</strong> What is the difference between manual and automatic stress tests? <a id="r33"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>POST <code>/api/stress-tests/run</code> accepts a scenario request with overrides. Automatic evaluation sets triggerSignalId, event type and a generated name on a request to the same engine. Check that supplied IDs refer to authorized signals if accepting manual associations. Separate provenance from a free-form scenario name.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R34</strong> How are errors exposed to the UI? <a id="r34"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The advice maps missing resources to 404, unsupported methods to 405, unsupported media to 415 and invalid scenarios or malformed requests to 400. A handler for NLP failures uses 502, but the client often converts failures into fallback data before that handler can run. Track degraded success independently of HTTP status.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R35</strong> How would you validate the batch endpoint? <a id="r35"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The controller delegates texts and source. The service skips blank items and returns an empty collection for null or empty input. Define a maximum count and text length, reject or report invalid rows with original positions and document all-or-nothing versus partial success. Test duplicates, blanks and an outage halfway through.</p></details></p>
+<h2 id="portfolio-math-and-model-limits">Portfolio math and model limits</h2>
+<p>Use presentation pp. 5–6 for the demo figures. Every number below describes code or a worked example on synthetic data.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/data/synthetic_portfolio.json">synthetic_portfolio.json</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/data/shock_scenarios.json">shock_scenarios.json</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/model/PortfolioAsset.java">PortfolioAsset.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/PortfolioService.java">PortfolioService.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/StressTestEngineService.java">StressTestEngineService.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/test/java/com/hackathon/riskengine/StressTestEngineServiceTest.java">StressTestEngineServiceTest.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R36 ★</strong> Prove the $585M claim without quoting a slide. <a id="r36"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The JSON contains 15 holdings. In millions the five bonds total 220, two loans 110, four equities 75 and four derivatives 180. Sum = 585. PortfolioServiceTest checks total and count. These values are synthetic notionals. The calculation sums them on a common scale and does not perform full multi-currency repricing.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R37</strong> What is a scenario and where do its shocks come from? <a id="r37"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The registry reads shock_scenarios.json and can populate hardcoded defaults. For GEOPOLITICAL the factors are equity −12%, rate +0.005, credit spread +150 basis points, FX −5% and commodity +15%. The manual request can override each independently. A null means use the base value, whereas zero means explicitly remove that shock.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R38 ★</strong> Work out the US Treasury 10Y loss by hand. <a id="r38"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>In millions, value = 100, duration D = 8.2, rate change r = 0.005 and spread s = 150/10000 = 0.015. Code uses −D(r+s) + 0.25D²r². That gives −0.164 + 0.00042025 = −0.16357975. P&amp;L ≈ −16.36 and value ≈ 83.64. The convexity term is a simplified proxy.</p>
+<p><strong>Follow-up</strong> · Applying the same spread shock to a government bond and corporate debt is a modeling assumption. Validate issuer-specific sensitivities before treating it as realistic.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R39</strong> What happens to the $50M loan? <a id="r39"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>At 150 bps the loan rule is −3.2 × 0.015 − 0.015 × 1.5 = −0.0705. A 50 million holding loses 3.525 million before rounding. The 3.2 tenor and migration buffer are constants. They do not encode individual borrower probabilities.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R40</strong> Calculate the equity loss for Tesla and explain the beta. <a id="r40"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Tesla is classified as Auto with a rule-based beta of 1.40. At −12% equity shock the return is −16.8%. On 20 million the loss is 3.36 million. The technology beta is 1.30 and the real estate beta varies with rate shock. These coefficients are assigned assumptions.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R41 ★</strong> Why might the Deutsche Bank CDS follow FX instead of the CDS rule? <a id="r41"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The derivative switch checks FX sector or EUR or GBP currency before checking banking or a CDS name. The sample CDS is denominated in EUR. It therefore receives −5% on 30 million, a loss of 1.5 million. The later spread branch would produce +6% at 150 bps. Define explicit instrument types, direction and exposures before changing the order.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R42</strong> Can you reconcile the waterfall with the total loss? <a id="r42"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Unrounded class changes in millions are about −28.55829 bonds, −7.755 loans, −11.874 equities and −7.25 derivatives. Total ≈ −55.43729 and ending value ≈ 529.56271. Divide by 585 for about −9.48%. Aggregate before rounding. The class and sector breakdowns describe the same loss and must not be added together.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R43 ★</strong> What exactly are VaR 95 and VaR 99 in your implementation? <a id="r43"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The code constructs a volatility proxy from rounded percentage change. At −9.48%, σ = 0.0948 × 0.40 + 0.015 = 0.05292. It multiplies 585 × σ by 1.645 and 2.326, giving about 50.93 and 72.01 million. These are illustrative estimates from one scenario. The slide's one-day label does not establish a calibrated daily return distribution.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R44</strong> What evidence would make the risk estimates more credible? <a id="r44"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Define the horizon and loss convention. Compare held-out realized losses with estimates made using information available at the time. Check exceedance frequency and clustering across regimes. Compare historical simulation and a transparent baseline. With no such study available, present the formula and limitations.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R45</strong> What happens with zero shocks, extreme losses or an all-positive portfolio? <a id="r45"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>With all factors zero, P&amp;L is zero, but the volatility floor still produces positive estimates. Bond, loan and equity shocks have a −95% lower bound. Final values are floored at zero. The worst-loss tracker starts at zero so a portfolio with no losses can have no worst asset. Handle that in the UI.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R46</strong> Why can totals differ by a cent? Would you replace every double? <a id="r46"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Detail rows are rounded separately from aggregate calculations. Binary floating point also introduces representation error. Keep full internal precision for the chosen model, define units and rounding explicitly, use tolerances on analytical tests and consider decimal arithmetic where exact monetary reconciliation is required.</p></details></p>
+<h2 id="postgresql-jpa-and-transaction-boundaries">PostgreSQL, JPA and transaction boundaries</h2>
+<p>Review <a href="/n/spring-boot/jpa-mapping/">JPA Mapping</a> and <a href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a>. Focus on what survives a failure or a later reload.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/model/RiskSignal.java">RiskSignal.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/model/StressTestAssetDetail.java">StressTestAssetDetail.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/model/StressTestResult.java">StressTestResult.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/repository/RiskSignalRepository.java">RiskSignalRepository.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/DataSeeder.java">DataSeeder.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/RiskOrchestrationService.java">RiskOrchestrationService.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/service/StressTestEngineService.java">StressTestEngineService.java</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R47 ★</strong> Draw the persistence model. Is every relationship a foreign key? <a id="r47"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>RiskSignal stores raw text and selected analysis fields. StressTestResult holds a scalar triggerSignalId and aggregate values. It exposes the inverse collection through mappedBy, while the detail contains the join column and references the parent. The holding ID is also scalar. Verify actual constraints before claiming referential integrity on scalar IDs.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R48</strong> What do cascade, orphan removal and JsonIgnore do here? <a id="r48"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Adding a detail sets its parent link and the result cascades persistence to children. Orphan removal means removing a managed detail from the relationship can delete it. JsonIgnore on the child back-reference prevents a serialization loop. An audit system should restrict mutation and deletion separately.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R49 ★</strong> The response says the signal was recorded after stress execution failed. Was it committed? <a id="r49"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Both public service methods are transactional. A runtime exception escaping the inner proxied call can mark the shared REQUIRED transaction rollback-only. The outer catch may build a reassuring message but commit can still fail with UnexpectedRollbackException. Force an empty portfolio and inspect both tables from a fresh transaction after completion.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R50</strong> How would you preserve the signal if stress execution must be retried? <a id="r50"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Commit the signal and a pending work record atomically. A worker claims it, runs an idempotent calculation for a unique signal and scenario version, and stores results plus final status in another transaction. Recover abandoned claims and expose attempt counts. This design permits delayed completion and needs monitoring.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R51 ★</strong> Does stressTestTriggered mean a successful result exists? <a id="r51"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>It stores the decision before calculation. The response also carries a result that can be absent. The seeder sets flags based on a score and seeds a baseline result separately. The stats query counts true flags. Count completed results separately and model skipped, pending, failed and completed states.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R52</strong> Why does the latest report lose sector attribution? <a id="r52"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The immediate DTO receives sector totals computed from PortfolioAsset. Saved details lack sector. The later controller passes null maps to mapToDto, which rebuilds asset-class totals but leaves the sector map empty. Persist sector snapshots or a versioned aggregate. Reopening the same run should preserve the original breakdown.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R53</strong> Can an auditor reproduce a historical result after a portfolio reset? <a id="r53"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Rows keep names, types, before/after values, changes and some IDs. They do not capture every sensitivity, raw shock override, classifier version or fallback mode. Snapshot input holdings, scenario factors and units, scorer configuration, source provenance and code revision. Recompute from that snapshot and compare within a defined tolerance.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R54 ★</strong> Why can a filter for source plus event plus minimum impact return the wrong page? <a id="r54"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>getSignals returns on the first applicable branch in event, source, minimum-impact order. Filtered branches wrap entire lists in PageImpl without slicing. The unfiltered path passes Pageable to the repository. Combine predicates in one database query, cap page size and order by timestamp plus ID. Test page two and duplicate timestamps.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R55</strong> What happens when history grows to a million runs? <a id="r55"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Historical results use a pageable query but eagerly load detail collections. This can add queries and payload even for a list view. Return summary projections, fetch details by ID on demand, inspect generated SQL and consider an executed_at plus ID index. Measure query count and payload, not just response time.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R56</strong> How do you avoid repeated stories and duplicate results? <a id="r56"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use provider plus stable article ID when available. For syndication consider normalized content and a time window, while retaining corrections as versions. Enforce uniqueness on the chosen identity. Separate automatic runs from intentional manual reruns. Retries of one operation should reuse its original result.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R57</strong> Why might the dashboard counters disagree during ingestion? <a id="r57"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The stats path issues separate count, average and group queries. Concurrent changes can become visible between statements. If one snapshot matters, use an appropriate read transaction or one aggregate query and record the observation time. Otherwise document a delay and avoid implying exact simultaneity.</p></details></p>
+<h2 id="react-and-service-integration">React and service integration</h2>
+<p>Use the UI as evidence of which API behavior a user actually sees.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/src/App.jsx">App.jsx</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/src/components/common/ErrorBoundary.jsx">ErrorBoundary.jsx</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/src/pages/Dashboard.jsx">Dashboard.jsx</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/src/pages/History.jsx">History.jsx</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/src/pages/RiskSignals.jsx">RiskSignals.jsx</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/src/pages/StressTest.jsx">StressTest.jsx</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/src/services/api.js">api.js</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/vite.config.js">vite.config.js</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/frontend/nginx.conf">nginx.conf</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R58 ★</strong> How does the browser reach Spring locally and in Docker? <a id="r58"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Axios uses a relative /api base. Vite proxies it to localhost port 8080 in development. In Compose, Nginx serves the React build and proxies /api/ to backend port 8080 using the service name. Its fallback to index.html supports client-side route refreshes. The browser need not resolve container hostnames.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R59</strong> Why use state and effects? Where could stale data appear? <a id="r59"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use state for records, loading, error and filter choices. An effect loads data after render. Derive filtered rows from state. If two requests overlap, an older result can overwrite a new selection. Use cancellation or a request sequence and ignore completions after unmount.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R60</strong> Why might a front-end filter miss a signal that exists? <a id="r60"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>RiskSignals calls getSignals with defaults of page zero and 20 rows, then filters its in-memory records. History similarly loads a default page. A filter over one loaded page cannot establish global absence. Send filters to a corrected backend, reset the page on change and return matching totals.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R61</strong> How does the dashboard behave if only one request fails? <a id="r61"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Dashboard loads multiple datasets with Promise.all. The latest-test request catches an error to null. Other unhandled rejections can reject the group. Render independent errors or use allSettled where partial data is useful. Distinguish no prior run from failure to fetch one.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R62 ★</strong> The user sees a timeout but a new signal later appears. Why? <a id="r62"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Axios has a 10-second timeout and the configured Java NLP wait is 30 seconds per call. The browser can give up while the server continues and commits. A retry can duplicate work. Use an operation ID, status lookup and aligned deadlines or return a job receipt for long operations.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R63</strong> How can a slider turn 50 basis points into an incorrect result? <a id="r63"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The rate input divides basis points by 10,000 while equity, FX and commodity percent inputs divide by 100. Credit spread is sent in basis points. The frontend favors the legacy spread name when both exist, while Java prefers the Bps field. Reject contradictory fields and contract-test each unit including zero.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R64</strong> Does a React error boundary replace API error handling? <a id="r64"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>App wraps routes in error boundaries that can show fallback UI for rendering failures. Asynchronous request errors and event-handler failures still need explicit handling. Keep previously loaded values clearly dated and provide a retry action instead of silently displaying zeros.</p></details></p>
+<h2 id="docker-security-testing-and-operations">Docker, security, testing and operations</h2>
+<p>The résumé and slides give a test count and deployment diagram. Trace failure paths through the actual configuration.</p>
+<p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/docker-compose.yml">docker-compose.yml</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/resources/application.properties">application.properties</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/Dockerfile">Dockerfile</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/config/CorsConfig.java">CorsConfig.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/main/java/com/hackathon/riskengine/controller/SystemController.java">SystemController.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/test/java/com/hackathon/riskengine/EndToEndPipelineSmokeTest.java">EndToEndPipelineSmokeTest.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/test/java/com/hackathon/riskengine/PortfolioServiceTest.java">PortfolioServiceTest.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/test/java/com/hackathon/riskengine/RiskEngineIntegrationTest.java">RiskEngineIntegrationTest.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/test/java/com/hackathon/riskengine/RiskOrchestrationServiceTest.java">RiskOrchestrationServiceTest.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/backend/src/test/java/com/hackathon/riskengine/StressTestEngineServiceTest.java">StressTestEngineServiceTest.java</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/src/nlp-service/test_nlp.py">test_nlp.py</a> · <a href="https://github.com/Mritunjay28/iiit-bhubaneswar-mritunjay-senapati-hackathon/blob/cc3d543eec7938baefebd661e67442f7af55a1f7/test_e2e_pipeline.py">test_e2e_pipeline.py</a></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R65 ★</strong> Describe Compose startup and persistence. <a id="r65"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>PostgreSQL 16 uses a named data volume. Python and the backend receive a read-only data mount. The backend waits for database and NLP health checks. The frontend waits for the backend. Containers use service DNS names. Restarting a process is different from restoring the database. A persistent volume still needs a tested backup.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R66 ★</strong> Can all health checks pass while the model is unavailable? <a id="r66"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The image tolerates model download failure. FastAPI health reports status ok and a separate model_loaded value. The Java availability check looks for ok in the body. A working lexicon path can therefore coexist with a green service check. Track readiness, model availability and per-request fallback separately.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R67</strong> What would you restrict before exposing this dashboard beyond a demo? <a id="r67"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The reviewed MVC config allows broadly matched origins with credentials. Portfolio creation, deletion and reset are powerful operations. Require authentication, enforce role and portfolio ownership on the server, narrow origins, apply quotas and audit changes. Restrict detailed health output and keep database and model ports private.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R68</strong> How should the tweet import boundary work? <a id="r68"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Prefer a dataset ID resolved by the service inside an approved directory or a bounded upload. Validate required columns, file size, row count and encoding. The current loader accepts a file path and can fall back to samples. A failed import should be distinguishable from successful live ingestion.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R69 ★</strong> Can you account for the 21 JUnit tests? <a id="r69"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The five backend classes contain 1 pipeline smoke test, 1 portfolio service test, 12 integration tests, 3 orchestration tests and 4 stress-engine tests. All five use SpringBootTest. Some check individual formulas, but these are not all isolated unit tests. The Python checks are separate. Test method counts establish neither passing status nor coverage percentage.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R70</strong> Why can a green integration test miss a broken NLP server? <a id="r70"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The test configuration uses H2 in PostgreSQL mode and points at localhost NLP with a shorter timeout. A fallback may still produce a high score. Stub a known contract for deterministic Java tests, run a separate real-model test that asserts the mode, and use PostgreSQL for dialect, constraints and rollback checks.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R71</strong> Which tests would you add before the next demo? <a id="r71"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Stub scores 6, 7 and 8 and repeat with SYSTEM. Compare immediate and reloaded sector totals. Run two identical ingests concurrently, simulate a timeout, then force a stress failure. Test empty portfolio and all-zero shocks. Assert stored rows and status in addition to the response.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R72</strong> How would you handle a burst of 1,000 stories? <a id="r72"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Measure inference throughput, queue age and memory before scaling. Deduplicate, use bounded batches, isolate the model behind a worker pool and apply backpressure. Store a stable event ID, retry transient failures with limits and quarantine malformed records. Model copies can exhaust memory before application CPU is saturated.</p></details></p>
+<ul>
+<li><input type="checkbox" disabled> <strong>R73</strong> What metrics would reveal a quiet quality failure? <a id="r73"></a></li>
+</ul>
+<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Break down latency, fallback frequency, unknown events, duplicate ratio, score distribution, threshold crossings and completed runs by version and source. Compare labeled precision and recall over time. A drop in runtime with a rise in fallback is a reason to investigate even if HTTP success stays high.</p></details></p>
+<h2 id="technical-references">Technical references</h2>
+<p><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html">Transaction propagation</a> · <a href="https://www.postgresql.org/docs/16/sql-insert.html">PostgreSQL conflict handling</a></p>
+<p><a href="/n/projects/project-coverage-and-sources/">PDF and code comparison</a> · <a href="/n/projects/projects/">Choose another project</a></p>
+<nav class="note-nav"><a class="prev" href="/n/projects/url-shortening-service/"><span>Previous</span>URL Shortening Service</a><a class="next" href="/n/projects/practical-interview-exercises/"><span>Next</span>Practical interview exercises</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#financial-risk-engine">Financial Risk Engine</a><a class="note-link toc-h2" href="#basic-interview-questions">Basic interview questions</a><a class="note-link toc-h3" href="#project-overview">Project overview</a><a class="note-link toc-h3" href="#ai-and-text-analysis">AI and text analysis</a><a class="note-link toc-h3" href="#portfolio-and-stress-testing">Portfolio and stress testing</a><a class="note-link toc-h3" href="#spring-boot-apis-and-database">Spring Boot, APIs and database</a><a class="note-link toc-h3" href="#failures-and-testing">Failures and testing</a><a class="note-link toc-h2" href="#detailed-follow-up-questions">Detailed follow-up questions</a><a class="note-link toc-h2" href="#pitch-and-architecture">Pitch and architecture</a><a class="note-link toc-h2" href="#python-finbert-and-classification">Python, FinBERT and classification</a><a class="note-link toc-h2" href="#impact-score-triggers-and-fallbacks">Impact score, triggers and fallbacks</a><a class="note-link toc-h2" href="#java-spring-boot-and-api-design">Java, Spring Boot and API design</a><a class="note-link toc-h2" href="#portfolio-math-and-model-limits">Portfolio math and model limits</a><a class="note-link toc-h2" href="#postgresql-jpa-and-transaction-boundaries">PostgreSQL, JPA and transaction boundaries</a><a class="note-link toc-h2" href="#react-and-service-integration">React and service integration</a><a class="note-link toc-h2" href="#docker-security-testing-and-operations">Docker, security, testing and operations</a><a class="note-link toc-h2" href="#technical-references">Technical references</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Management | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Memory Management">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link active" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Memory Management</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<ol>
+<li>Memory Management Motivation: Manual vs. Automatic</li>
+</ol>
+<ul>
+<li><strong>Why Memory is Needed</strong>: A running Java program allocates memory for variables, active objects, class blueprints, executable bytecode, and method execution frames.</li>
+<li><strong>Three Roles of the JVM in Memory Handling</strong>:<ol>
+<li><strong>Allocation</strong>: Reserving memory slots for primitives and objects (e.g., <code>int x = 4</code> or <code>new Student()</code>).</li>
+<li><strong>Utilization / Updating</strong>: Fetching and mutating values in existing memory locations (e.g., <code>x = x + 1</code>).</li>
+<li><strong>Deallocation</strong>: Freeing unused memory so it can be reclaimed for subsequent allocations.</li>
+</ol>
+</li>
+<li><strong>Manual vs. Automatic Memory Management</strong>:<ul>
+<li>In languages like C++, developers must explicitly free dynamic memory (using <code>delete</code> or <code>free</code>). This is highly error-prone: forgetting to deallocate creates <strong>memory leaks</strong>, while premature deallocation leads to dangling pointers.</li>
+<li>Java eliminates manual freeing by introducing <strong>Garbage Collection (GC)</strong> inside the JVM, enabling developers to focus strictly on business logic.</li>
+</ul>
+</li>
+<li><strong>Why Developers Must Still Understand Memory</strong>:<ul>
+<li>Java memory is finite. Holding unintended references (such as continuously adding elements to an unbound <code>ArrayList</code> that is never cleared) causes <strong>memory leaks</strong> and triggers <code>OutOfMemoryError</code>.</li>
+<li>Inefficient allocation forces frequent garbage collection runs, causing severe performance degradation and latency.</li>
+</ul>
+</li>
+</ul>
+<ol start="2">
+<li>The Four Primary JVM Memory Areas</li>
+</ol>
+<p>Rather than storing all data in a single monolithic memory space—which would cause chaos due to differing data lifespans and concurrency needs—the JVM divides memory into specialized regions:<br />
+<pre><code>+--------------------------------------------------------------------------+
+|                               JVM MEMORY                                 |
+|                                                                          |
+|   Thread-Shared (Shared across all threads)                              |
+|   +----------------------------------+-------------------------------+   |
+|   |           Heap Memory            |          Method Area          |   |
+|   | (Objects, Arrays, String Pool)   | (Class Metadata, Static Vars) |   |
+|   +----------------------------------+-------------------------------+   |
+|                                                                          |
+|   Thread-Specific (Per-Thread Memory)                                    |
+|   +----------------------------------+-------------------------------+   |
+|   |           Stack Memory           |     Program Counter (PC)      |   |
+|   |    (Stack Frames, Locals, LIFO)  |  (Current Instruction Address)|   |
+|   +----------------------------------+-------------------------------+   |
++--------------------------------------------------------------------------+</code></pre></p>
+<p>A. Thread-Shared Memory (Accessible by all threads)<br />
+- <strong>Heap Memory</strong>:<br />
+    - The primary, large storage space where all <strong>objects</strong> created via the <code>new</code> keyword reside.<br />
+    - Also stores <strong>instance variables</strong>, <strong>arrays</strong>, and the <strong>String Constant Pool</strong>.<br />
+    - Managed and cleared exclusively by the <strong>Garbage Collector</strong>.<br />
+    - Because it is shared across threads, critical shared resources require synchronization or locking mechanisms to avoid race conditions.<br />
+- <strong>Method Area</strong>:<br />
+    - Stores class-level <strong>metadata and blueprints</strong>: fully qualified class names, inheritance hierarchies (parent class <code>Object</code>), implemented interfaces, and method signatures.<br />
+    - Stores executable <strong>bytecode</strong> and JIT-compiled native code.<br />
+    - Stores all <strong>static variables</strong> (class-level variables shared across all instances).<br />
+    - Stores method definitions for <strong>both static and instance methods</strong> (objects in the heap only hold instance variables, never method code).<br />
+B. Thread-Specific Memory (Isolated per thread; intrinsically thread-safe)<br />
+- <strong>Stack Memory (Execution Memory)</strong>:<br />
+    - Manages method call execution using a <strong>Last-In, First-Out (LIFO)</strong> data structure.<br />
+    - As methods are invoked, <strong>stack frames</strong> are pushed; when a method finishes, its frame is popped.<br />
+    - Contains method parameters, local primitive variables, and object reference variables.<br />
+    - Reclaims memory automatically upon method return without any GC overhead.<br />
+- <strong>Program Counter (PC) Register</strong>:<br />
+    - Stores the memory address or line number of the <strong>current instruction</strong> being executed by that specific thread.<br />
+    - Ensures that when control returns from a method invocation, the thread knows precisely which instruction to resume.<br />
+- <em>(Note: JVM also provides a</em> <strong>Native Method Stack</strong> _when executing native C/C++ libraries)</p>
+<ol start="3">
+<li>Stack Memory Mechanics &amp; <code>StackOverflowError</code></li>
+</ol>
+<p>A. Anatomy of a Stack Frame<br />
+Each stack frame encapsulates:<br />
+1. <strong>Local Variables</strong>: Primitive values declared inside the method scope.<br />
+2. <strong>Method Parameters</strong>: Arguments passed during invocation (copied by value).<br />
+3. <strong>Reference Variables</strong>: Pointers referencing objects located on the heap.<br />
+4. <strong>Return Address</strong>: The instruction address in the calling method where execution must resume after the frame is popped.<br />
+B. Why Stack Allocation is Faster Than Heap Allocation<br />
+- Pushing and popping stack frames are constant-time ($O(1)$) operations.<br />
+- Memory is automatically cleaned as soon as a frame pops, avoiding garbage collection overhead.<br />
+C. <code>StackOverflowError</code><br />
+- Unlike the heap, the stack space cannot dynamically expand indefinitely; it has a rigid capacity limit.<br />
+- Occurs when stack space is exhausted—most commonly caused by <strong>infinite recursion lacking a base case</strong>.</p>
+<p>Part II: Heap Memory Deep Dive &amp; Garbage Collection </p>
+<ol>
+<li>Generational Heap Architecture<br />
+The heap is partitioned into  <strong>Young Generation</strong>  and <strong>Old (Tenured) Generation</strong> based on the <strong>Weak Generational Hypothesis</strong>: _the vast majority of objects die shortly after creation.</li>
+</ol>
+<p><pre><code>+--------------------------------------------------------------------------------+
+|                                  HEAP MEMORY                                   |
+|                                                                                |
+|   +------------------------------------+   +-------------------------------+   |
+|   |          YOUNG GENERATION          |   |        OLD GENERATION         |   |
+|   |  +----------+---------+---------+  |   |                               |   |
+|   |  |   Eden   |   S0    |   S1    |  |   | (Long-lived objects promoted  |   |
+|   |  |  Space   |Survivor0|Survivor1|  |   |  after surviving threshold)   |   |
+|   |  +----------+---------+---------+  |   |                               |   |
+|   |      [ Managed by Minor GC ]       |   |    [ Managed by Major GC ]    |   |
+|   +------------------------------------+   +-------------------------------+   |
++--------------------------------------------------------------------------------+</code></pre></p>
+<p>A. Young Generation (Managed by Minor GC)<br />
+- <strong>Eden Space</strong>:<br />
+    - Where all newly created objects are initially allocated.<br />
+    - Allocation is very fast49. Most temporary objects die here.<br />
+- <strong>Survivor Spaces (</strong><strong>S0</strong> <strong>and</strong> <strong>S1</strong><strong>)</strong>:<br />
+    - Two semi-spaces of identical size used to hold objects that survive Eden collection cycles.<br />
+- <strong>Minor GC</strong>:<br />
+    - Runs frequently and quickly over the Young Generation.<br />
+    - Uses the <strong>Copying Algorithm</strong> to clear dead objects and migrate survivors.<br />
+B. Object Aging &amp; Promotion Cycle<br />
+1. A new object begins in the <strong>Eden space</strong>.<br />
+2. When Eden fills, a <strong>Minor GC</strong> triggers54. Reachable objects survive and are copied to <strong>S0</strong>, and each is assigned an <strong>age counter = 1</strong>5859. Unreachable objects in Eden are wiped.<br />
+3. On the next GC cycle, surviving objects from Eden and <code>S0</code> are copied into <strong>S1</strong>, and their age counters increment to <strong>2</strong>59. <code>S0</code> is completely emptied.<br />
+4. Surviving objects alternate between <code>S0</code> and <code>S1</code> (<code>S0 -&gt; S1 -&gt; S0...</code>), with the age counter incrementing each round.<br />
+5. <strong>Promotion Threshold</strong>: Once an object survives a designated number of GC cycles (typically <strong>15</strong>), it is promoted to the <strong>Old Generation</strong>.<br />
+C. Premature / Dynamic Promotion Triggers<br />
+Objects can bypass or accelerate the 15-cycle threshold under specific conditions:<br />
+- <strong>Survivor Space Overflow</strong>: If the volume of surviving objects exceeds survivor space capacity, objects with lower ages are promoted directly to Old Generation.<br />
+- <strong>Dynamic Age Determination</strong>: If a large cohort of objects reaches the same age within survivor spaces, the JVM may promote them early.<br />
+- <strong>Very Large Objects</strong>: Extremely large allocations (e.g., a 10-million element array) bypass the Young Generation entirely and are allocated directly in the Old Generation to prevent thrashing the Eden space.<br />
+D. Old Generation (Managed by Major / Full GC)<br />
+- Houses long-lived objects (such as caches, configurations, or singletons).<br />
+- <strong>Major GC</strong>:<br />
+    - Runs <strong>less frequently</strong> because objects in this space have already demonstrated long lifespans.<br />
+    - Computationally <strong>expensive and slow</strong> because it requires a deep scan across a heavily connected object graph.</p>
+<ol start="2">
+<li>Four Types of References in Java</li>
+</ol>
+<p>Java provides four distinct reference strengths (in decreasing order of strictness) that dictate how the Garbage Collector treats objects:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reference Type</th>
+<th>Class / Creation Syntax</th>
+<th>GC Collection Rule</th>
+<th>Primary Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strong Reference</strong></td>
+<td>Standard syntax: <code>Student s = new Student();</code></td>
+<td><strong>Never collected</strong> as long as an active strong reference points to it, even during low-memory crises.</td>
+<td>General programming (represents 99% of all references).</td>
+</tr>
+<tr>
+<td><strong>Soft Reference</strong></td>
+<td><code>SoftReference&lt;T&gt; ref = new SoftReference&lt;&gt;(obj);</code></td>
+<td>Collected <strong>only when memory is critically low</strong> and the JVM faces an impending OOM.</td>
+<td><strong>In-memory caching</strong> (automatically clears entries under high memory pressure).</td>
+</tr>
+<tr>
+<td><strong>Weak Reference</strong></td>
+<td><code>WeakReference&lt;T&gt; ref = new WeakReference&lt;&gt;(obj);</code></td>
+<td>Collected <strong>in the very next GC cycle</strong>, regardless of whether memory is full or abundant.</td>
+<td>Canonical mappings (e.g., <code>WeakHashMap</code>) and short-lived associations.</td>
+</tr>
+<tr>
+<td><strong>Phantom Reference</strong></td>
+<td><code>PhantomReference&lt;T&gt; ref = new PhantomReference&lt;&gt;(obj, queue);</code></td>
+<td><code>.get()</code> <strong>always returns</strong> <strong>null</strong>. The object is already cleared; reference is enqueued for post-mortem cleanup.</td>
+<td>Low-level resource tracking and pre-garbage collection scheduling.</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li>Garbage Collection Algorithms</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Operating Mechanism</th>
+<th>Advantages</th>
+<th>Disadvantages</th>
+<th>Generation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mark and Sweep</strong></td>
+<td>1. <strong>Mark</strong>: Scans object graph and flags reachable objects.<br>2. <strong>Sweep</strong>: Deletes unflagged objects.</td>
+<td>Simple implementation.</td>
+<td>Leaves <strong>memory fragmentation</strong> (unusable gaps between survivors).</td>
+<td>Old Generation (Major GC).</td>
+</tr>
+<tr>
+<td><strong>Mark and Compact</strong></td>
+<td>1. <strong>Mark</strong>: Flags reachable objects.<br>2. <strong>Compact</strong>: Shifts all surviving objects to one end of memory, wiping out fragments.</td>
+<td><strong>Zero fragmentation</strong>; memory becomes contiguous.</td>
+<td>High overhead; <strong>moving live objects is computationally expensive</strong>.</td>
+<td>Old Generation (Major GC).</td>
+</tr>
+<tr>
+<td><strong>Copying</strong></td>
+<td>Traverses reachable objects in the active space and copies them contiguously to an alternate space, then clears the source space in bulk.</td>
+<td>Extremely fast; zero fragmentation; no multi-step overhead.</td>
+<td>Requires reserving half the space as an empty target.</td>
+<td>Young Generation (Minor GC: Eden $\leftrightarrow$ Survivor).</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>"Stop the World" (STW) Phenomenon &amp; GC Collectors<br />
+- <strong>What is STW?</strong>: When a Garbage Collection cycle runs, the JVM pauses all application threads.<br />
+- <strong>Why STW is Necessary</strong>: If application threads continued modifying references, allocating new objects, or mutating links while GC was evaluating reachability, GC could mistakenly deallocate live objects or corrupt the heap graph.<br />
+- <strong>Evolution of Garbage Collectors</strong>:<ul>
+<li><strong>Sequential GC</strong>: Relied on a single thread to execute GC, causing extended STW pause times.</li>
+<li><strong>Parallel GC</strong>: Uses multiple threads running concurrently to execute garbage collection, significantly reducing STW pause durations.</li>
+<li><em>Important Note</em>: Parallel GC reduces pause durations, but <strong>STW pauses cannot be eliminated entirely</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>Part III: End-to-End Execution Trace</p>
+<p>To see how all four memory regions interact dynamically, consider the lifecycle of an application executing <code>Student s1 = new Student(&quot;Aditya&quot;, 28);</code>:</p>
+<ol>
+<li><strong>JVM Initialization &amp; Class Loading</strong>:<ul>
+<li>The ClassLoader reads <code>Demo.class</code> bytecode and loads class metadata into the <strong>Method Area</strong>.</li>
+</ul>
+</li>
+<li><strong>Main Thread Initialization</strong>:<ul>
+<li>JVM spawns the <code>main</code> thread and allocates its private <strong>Stack Memory</strong> and <strong>PC Register</strong>.</li>
+<li>The <code>main()</code> method frame is pushed onto the stack with unassigned local variable slots (<code>x</code>, <code>s1</code>).</li>
+</ul>
+</li>
+<li><strong>Execution &amp; Object Allocation</strong>:<ul>
+<li>When <code>new Student(...)</code> is reached, <code>Student.class</code> is loaded into the <strong>Method Area</strong> (storing instance field definitions, method bytecode, and static variables like <code>college</code>).</li>
+<li>The string literal <code>&quot;Aditya&quot;</code> and the static string <code>&quot;IIT G&quot;</code> are placed into the <strong>String Constant Pool</strong> inside the Heap.</li>
+<li>A <code>Student</code> instance is allocated in the <strong>Eden space</strong> of the Heap with default values (<code>null</code>, <code>0</code>).</li>
+</ul>
+</li>
+<li><strong>Constructor Execution</strong>:<ul>
+<li>The <code>Student</code> constructor frame is pushed onto the stack, receiving an implicit <code>this</code> reference pointing to the new heap object.</li>
+<li>The constructor executes <code>this.name = name; this.age = age;</code>, setting the fields in the heap object, and then its stack frame is popped.</li>
+</ul>
+</li>
+<li><strong>Reference Binding</strong>:<ul>
+<li>The reference variable <code>s1</code> in <code>main</code>'s stack frame is updated to point to the newly constructed <code>Student</code> instance in the Heap.</li>
+</ul>
+</li>
+<li><strong>Method Execution</strong>:<ul>
+<li>Invoking <code>s1.markAttendance()</code> pushes an instance method frame carrying <code>this</code> to access instance fields.</li>
+<li>Invoking <code>Student.changeCollege(&quot;IIT Bombay&quot;)</code> pushes a static method frame without a <code>this</code> pointer; it updates the static reference stored in the <strong>Method Area</strong> to point to the new string in the String Pool.</li>
+</ul>
+</li>
+<li><strong>Scope Exit &amp; Garbage Collection</strong>:<ul>
+<li>When <code>main()</code> terminates, its stack frame pops.</li>
+<li>With no active stack references pointing to the heap object or string literals, they become unreachable and eligible for collection during the next Garbage Collection cycle.</li>
+</ul>
+</li>
+</ol>
+<nav class="note-nav"><a class="prev" href="/n/oops/enum/"><span>Previous</span>Enum</a><a class="next" href="/n/oops/immutable-vs-mutable-objects/"><span>Next</span>Immutable vs Mutable objects</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

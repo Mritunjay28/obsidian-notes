@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objects And Classes | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Objects And Classes">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link active" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Objects And Classes</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<ul>
+<li>A class is a blueprint used to create objects that share common properties and behavior.</li>
+<li>
+<p>An object is an instance of a class. It represents a specific entity created from the class template.</p>
+</li>
+<li>
+<p><strong>Object-Oriented Programming :</strong> It is a programming approach that organizes code into objects and classes and makes it more structured and easy to manage.</p>
+</li>
+<li>
+<p><strong>Class</strong> is a user-defined data type which defines its properties and its functions. Class is the only logical representation of the data. For example, Human being is a class. The body parts of a human being are its properties, and the actions performed by the body parts are known as functions. The class does not occupy any memory space till the time an object is instantiated.(groups of objects)</p>
+</li>
+<li>
+<p><strong>Object</strong> is a run-time entity. It is an instance of the class. An object can represent a person, place or any other item. An object can operate on both data members and member functions. ( an entity in real life). <em>Objects (non-primitive types) are always allocated on the heap, while their reference variables are stored on the stack.</em></p>
+</li>
+<li>
+<p><strong>Method</strong> is a collection of statements that perform specific tasks and return a result to the caller. It can be declared with or without arguments, depending on the requirements. A method can take input values, perform operations, and return a result. (like a function)</p>
+</li>
+</ul>
+<p><img src="/content/01%20OOPs/99%20images/Pasted%20image%2020260114192850.png" alt="Pasted image 20260114192850.png" loading="lazy"></p>
+<p>example -<br />
+<pre><code>public class java {
+  public static void main(String[] args) {  
+    // public is an access specifier
+      pen p1 = new pen(); // created a object p1 in class pen , Declaring Objects (Also called instantiating a Class)
+p1.set_color(&quot;yellow&quot;);// set color through function
+p1.color = &quot;red&quot;;// directly change in color string without calling function
+      // pen() is a Constructor
+  }
+}
+class pen{
+ // below given are properties of class pen 
+  int tip;
+  String color;
+ // below given are Method of class pen
+ void set_tip(int new_tip){
+  tip=new_tip;
+ }
+ void set_color(String new_color){
+  color=new_color;
+ }
+// Getter methods
+    public int getId() { return id; }
+    public String getName() { return name; }
+}</code></pre></p>
+<p>An object mainly consists of: </p>
+<ul>
+<li><strong>State</strong>: It is represented by the attributes of an object. It also reflects the properties of an object.</li>
+<li><strong>Behavior</strong>: It is represented by the methods of an object. It also reflects the response of an object to other objects.</li>
+<li><strong>Identity</strong>: It is a unique name given to an object that enables it to interact with other objects.<br />
+<img src="/content/01%20OOPs/99%20images/image.png" alt="image.png" loading="lazy"></li>
+</ul>
+<h2 id="fundamental-characteristics-of-the-b1-class">Fundamental Characteristics of the <code>Object</code> Class</h2>
+<p><strong>Why a Root Class Exists</strong>:<br />
+1. <strong>Common Behavior</strong>: Provides core methods required by all objects in Java.<br />
+2. <strong>Polymorphic Reference Holding</strong>: An <code>Object</code> reference variable can point to an instance of any class in Java (e.g., <code>Object obj = new Student()</code>).</p>
+<h3 id="a-b4-method"><strong>A. <code>toString()</code> Method</strong></h3>
+<ul>
+<li><strong>Signature</strong>: <code>public String toString()</code></li>
+<li><strong>Purpose</strong>: Returns a string representation of an object[.</li>
+<li><strong>Default Implementation</strong>: Returns the format <code>ClassName@HexadecimalCode</code> (e.g., <code>Student@15db9742</code>).</li>
+<li><strong>Overriding</strong>: Can be overridden to return meaningful object details (e.g., returning name and age).</li>
+<li><strong>Implicit Invocations</strong>: <code>System.out.println(obj)</code> automatically calls <code>obj.toString()</code> internally.</li>
+</ul>
+<h3 id="b-b10-method"><strong>B. <code>equals(Object obj)</code> Method</strong></h3>
+<ul>
+<li><strong>Signature</strong>: <code>public boolean equals(Object obj)</code>[</li>
+<li><strong>Purpose</strong>: Compares two objects for equality.</li>
+<li><strong>Default Implementation</strong>: Compares object reference addresses in memory using the <code>==</code> operator (<code>return (this == obj)</code>). Returns <code>false</code> for two distinct objects even if they contain identical values.</li>
+<li><strong>Overriding for Value Equality</strong>: To compare field values instead of memory references, <code>equals()</code> must be overridden[.</li>
+<li><strong>Robust Overriding Steps</strong>:<ol>
+<li><strong>Reference Check</strong>: If <code>this == obj</code>, return <code>true</code> immediately.</li>
+<li><strong>Null Check</strong>: If <code>obj == null</code>, return <code>false</code>[</li>
+<li><strong>Class Type Check</strong>: Check if runtime classes match using <code>getClass()</code> (or <code>instanceof</code>) to prevent a <code>ClassCastException</code>[</li>
+<li><strong>Typecasting &amp; Field Comparison</strong>: Typecast <code>obj</code> to the class type and compare fields</li>
+</ol>
+</li>
+</ul>
+<h3 id="c-b24-method"><strong>C. <code>hashCode()</code> Method</strong></h3>
+<ul>
+<li><strong>Signature</strong>: <code>public int hashCode()</code></li>
+<li><strong>Purpose</strong>: Generates an integer value (hash code) representing an object. It is used heavily in hash-based collections (<code>HashMap</code>, <code>HashSet</code>, <code>Hashtable</code>).</li>
+<li><strong>The</strong> <strong>equals</strong> <strong>and</strong> <strong>hashCode</strong> <strong>Contract</strong>:<ol>
+<li><strong>If two objects are equal according to</strong> <strong>equals()</strong> <strong>, their</strong> <strong>hashCode()</strong> <strong>values MUST be equal</strong>[</li>
+<li><strong>If two objects have the same</strong> <strong>hashCode()</strong> <strong>, they are NOT required to be equal</strong> (hash collisions can occur)[.</li>
+</ol>
+</li>
+<li><strong>Requirement to Override Both</strong>: Overriding <code>equals()</code> without overriding <code>hashCode()</code> breaks the contract and causes subtle bugs in hash-based collections.</li>
+<li><strong>Standard Overriding Options</strong>:<ul>
+<li>Using `java.util.Objects.hash(field1, field2).</li>
+<li>Manual calculation using non-zero initial prime multipliers (such as <code>17</code> and <code>31</code>) to ensure unique distribution[.</li>
+</ul>
+</li>
+</ul>
+<h3 id="d-b33-method"><strong>D. <code>getClass()</code> Method</strong></h3>
+<ul>
+<li><strong>Signature</strong>: <code>public final Class getClass()</code></li>
+<li><strong>Key Constraint</strong>: Declared as <code>final</code>, meaning it <strong>cannot</strong> be overridden by child classes</li>
+<li><strong>Purpose</strong>: Returns a <code>Class</code> object representing the exact runtime type of the instance Calling <code>.getName()</code> on it returns the class name string</li>
+<li><strong>getClass()</strong> <strong>vs</strong> <strong>instanceof</strong>:<ul>
+<li><code>getClass()</code>: Checks for exact runtime class matching.</li>
+<li><code>instanceof</code>: Checks if an object is an instance of a class or any of its parent classes / subclasses.</li>
+</ul>
+</li>
+</ul>
+<h2 id="e-object-cloning-b40-method"><strong>E. Object Cloning: <code>clone()</code> Method</strong></h2>
+<ul>
+<li><strong>Signature</strong>: <code>protected Object clone() throws CloneNotSupportedException</code></li>
+<li><strong>Purpose</strong>: Creates and returns a copy of an existing object in heap memory.</li>
+<li><strong>The</strong> <strong>Cloneable</strong> <strong>Interface Requirement</strong>:<ul>
+<li>A class <strong>must</strong> explicitly implement the <code>Cloneable</code> interface</li>
+<li>If <code>super.clone()</code> is called on a class that does not implement <code>Cloneable</code>, Java throws a <code>CloneNotSupportedException</code> at runtime</li>
+</ul>
+</li>
+<li><strong>Marker Interface Concept</strong>: <code>Cloneable</code> is an empty interface containing no methods. It acts as a <strong>marker interface</strong> to flag permission for Java's runtime to allow cloning</li>
+<li><strong>Copy Type</strong>: The default implementation in <code>Object</code> performs a <strong>shallow copy</strong>. For a deep copy, <code>clone()</code> must be custom-overridden</li>
+</ul>
+<nav class="note-nav"><a class="prev" href="/n/oops/primitive-types-vs-wrapper-classes/"><span>Previous</span>Primitive types vs Wrapper classes</a><a class="next" href="/n/oops/constructors/"><span>Next</span>Constructors</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#fundamental-characteristics-of-the-b1-class">Fundamental Characteristics of the  B1  Class</a><a class="note-link toc-h3" href="#a-b4-method">A.  B4  Method</a><a class="note-link toc-h3" href="#b-b10-method">B.  B10  Method</a><a class="note-link toc-h3" href="#c-b24-method">C.  B24  Method</a><a class="note-link toc-h3" href="#d-b33-method">D.  B33  Method</a><a class="note-link toc-h2" href="#e-object-cloning-b40-method">E. Object Cloning:  B40  Method</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

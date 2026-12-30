@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exception Handling | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Exception Handling">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link active" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Exception Handling</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<h3 id="exceptions-vs-errors"><strong>Exceptions vs. Errors</strong></h3>
+<p>In Java, every problem condition is represented as an <strong>object</strong> rather than just a conceptual state.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th><strong>Exceptions</strong></th>
+<th><strong>Errors</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Definition</strong></td>
+<td>An abnormal, unexpected condition occurring during execution that is <strong>recoverable and handleable</strong> by application code</td>
+<td>A <strong>severe system failure</strong> indicating conditions that application code and business logic are not designed to recover from</td>
+</tr>
+<tr>
+<td><strong>Recovery</strong></td>
+<td>Developers can catch the issue, retry, take corrective action, or continue normal program flow</td>
+<td>Cannot be recovered from within application code; execution terminates</td>
+</tr>
+<tr>
+<td><strong>Typical Examples</strong></td>
+<td><code>ArithmeticException</code> (e.g., dividing by zero), <code>FileNotFoundException</code> (missing external file)</td>
+<td><code>OutOfMemoryError</code> (Heap memory exhausted), <code>StackOverflowError</code> (Stack memory exhausted via infinite recursion)</td>
+</tr>
+<tr>
+<td><strong>Internal Mechanism</strong></td>
+<td>JVM creates and throws an Exception object containing diagnostic details</td>
+<td>JVM creates and throws an Error object representing underlying environment exhaustion</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-exception-handling-is-critical"><strong>Why Exception Handling is Critical</strong></h3>
+<ul>
+<li><strong>Default Behavior (No Handling)</strong>:<ul>
+<li>When an unhandled exception occurs, the JVM terminates the program immediately, abruptly breaking the normal flow of control</li>
+<li>Any lines of code situated after the failure point are **never executed</li>
+</ul>
+</li>
+<li><strong>Benefits of Explicit Handling</strong>:<ul>
+<li><strong>Maintains Control</strong>: Prevents the JVM from forcefully crashing the application and keeps the execution flow within the developer's control</li>
+<li><strong>Improves User Experience (UX)</strong>: Instead of exposing raw system crashes or technical stack traces to end users (such as an SQL error when a database connection drops), the program can display informative fallback messages or default empty states</li>
+<li><strong>Simplifies Debugging</strong>: Provides predictable failure reporting and logging mechanisms.</li>
+</ul>
+</li>
+</ul>
+<h2 id="exception-lifecycle-the-call-stack"><strong>Exception Lifecycle &amp; The Call Stack</strong></h2>
+<h4 id="a-internal-jvm-throwing-mechanism"><strong>A. Internal JVM Throwing Mechanism</strong></h4>
+<p>When the JVM encounters an illegal operation (e.g., <code>5 / 0</code>):<br />
+1. It detects an illegal operation and interrupts normal execution<br />
+2. It instantiates an exception object with a descriptive message (e.g., <code>new ArithmeticException(&quot;divide by zero&quot;)</code>)<br />
+3. It throws this object and searches for an appropriate handling block</p>
+<h4 id="b-call-stack-unwinding-default-exception-handling"><strong>B. Call Stack Unwinding &amp; Default Exception Handling</strong></h4>
+<ul>
+<li>Method invocations are pushed onto the <strong>Stack memory</strong>: <code>main()</code> pushes <code>methodA()</code>, which in turn pushes `methodB()</li>
+<li>If <code>methodB()</code> throws an exception:<ol>
+<li>The JVM first checks whether <code>methodB()</code> contains a handler</li>
+<li>If unhandled, <code>methodB()</code> is <strong>popped from the stack</strong>, and the search unwinds to its caller, <code>methodA()</code></li>
+<li>If unhandled by <code>methodA()</code>, it is popped, and the search moves to `main()</li>
+</ol>
+</li>
+</ul>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Uncaught exceptions</p><p>An uncaught exception ends the affected thread. Another non-daemon thread can keep the application alive after main fails.</p></div></p>
+<pre><code>4. If <code>main()</code> does not handle it, <code>main()</code> is popped, and the JVM activates **Default Exception Handling**: the uncaught exception terminates that thread. The default handler typically prints a trace. Other non-daemon threads can continue.
+</code></pre>
+<h4 id="c-anatomy-of-a-stack-trace"><strong>C. Anatomy of a Stack Trace</strong></h4>
+<p>A stack trace records the exact path of method calls leading to a failure:<br />
+- <strong>Thread Context</strong>: Indicates which thread failed (e.g., <code>Exception in thread &quot;main&quot;</code>)<br />
+- <strong>Exception Class</strong>: Fully qualified class name (e.g., <code>java.lang.ArithmeticException</code>, which resides in <code>java.lang</code> and requires no import)<br />
+- <strong>Detail Message</strong>: Explanation generated by the constructor (e.g., <code>/ by zero</code>)<br />
+- <strong>Origin &amp; Chain</strong>: Follows the pattern <code>at ClassName.methodName(FileName.java:LineNumber)</code>, tracing backwards from the root failure point to the initial caller.</p>
+<h2 id="handling-mechanisms-b22-b23-and-b24"><strong>Handling Mechanisms: <code>try</code>, <code>catch</code>, and <code>finally</code></strong></h2>
+<h4 id="a-the-b25-block"><strong>A. The <code>try</code> Block</strong></h4>
+<ul>
+<li>Contains <strong>risky code</strong> where exceptions may potentially be thrown at runtime.</li>
+<li>If no exception occurs, the block completes normally and skips attached <code>catch</code> blocks.</li>
+<li>If an exception occurs, execution inside the <code>try</code> block halts immediately at the failing line, jumping directly to a matching <code>catch</code> block.</li>
+</ul>
+<h4 id="b-the-b29-block"><strong>B. The <code>catch</code> Block</strong></h4>
+<ul>
+<li>Acts like a parameterized handler taking an exception reference variable (e.g., <code>catch (ArithmeticException e)</code>).</li>
+<li>Defines the corrective logic to prevent program termination.</li>
+<li><strong>Available Methods on the Exception Object</strong> <strong>e</strong>:<ul>
+<li><strong>e.getMessage()</strong>: Retrieves the exception message string created by the JVM.</li>
+<li><strong>e.printStackTrace()</strong>: Prints the complete trace to the console or logs for diagnostic purposes without terminating the application.</li>
+</ul>
+</li>
+<li><strong>Matching Rules &amp; Multiple Catches</strong>:<ul>
+<li>A <code>catch</code> block must match the exception type thrown; if an unmatching type is specified (e.g., catching <code>NullPointerException</code> when <code>ArithmeticException</code> is thrown), the exception remains uncaught and crashes the program.</li>
+<li>Multiple consecutive <code>catch</code> blocks can be attached to a single <code>try</code> to handle different failure modes independently.</li>
+</ul>
+</li>
+</ul>
+<h4 id="c-b36-vs-b37"><strong>C. <code>try-catch</code> vs. <code>if-else</code></strong></h4>
+<ul>
+<li><strong>if-else</strong> <strong>(Preventive)</strong>: Avoids the problem altogether before it happens (e.g., checking <code>if (b != 0)</code> before dividing); no exception object is created.</li>
+<li><strong>try-catch</strong> <strong>(Reactive / "Try First")</strong>: Attempts execution directly; if an abnormal condition occurs, the JVM instantiates and throws an exception object for structured recovery.</li>
+</ul>
+<h4 id="d-the-b39-block"><strong>D. The <code>finally</code> Block</strong></h4>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Finally</p><p>Normal returns and thrown exceptions usually run finally. Forced termination or a JVM halt can prevent it.</p></div></p>
+<ul>
+<li><strong>Execution Guarantee</strong>: Normally runs on leaving try/catch, including return or throw. JVM halt or forced termination can prevent execution.</li>
+<li><strong>Purpose (Clean-up Code)</strong>: Used to close shared or external resources (e.g., file streams, database connections) to avoid resource locking and memory leaks, especially when code inside <code>try</code> exits prematurely due to an error.</li>
+<li><strong>try-finally</strong> <strong>Structure</strong>: A <code>try</code> block can be combined directly with <code>finally</code> without an intermediate <code>catch</code> block; in this scenario, <code>finally</code> runs before the unhandled exception propagates out to the caller or JVM.</li>
+</ul>
+<p><a href="/review-register/">Review register</a></p>
+<nav class="note-nav"><a class="prev" href="/n/oops/immutable-classes-in-java/"><span>Previous</span>Immutable Classes in Java</a><a class="next" href="/n/oops/java-generics-wildcards/"><span>Next</span>JAVA Generics &amp; Wildcards</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#exceptions-vs-errors">Exceptions vs. Errors</a><a class="note-link toc-h3" href="#why-exception-handling-is-critical">Why Exception Handling is Critical</a><a class="note-link toc-h2" href="#exception-lifecycle-the-call-stack">Exception Lifecycle &amp; The Call Stack</a><a class="note-link toc-h2" href="#handling-mechanisms-b22-b23-and-b24">Handling Mechanisms:  B22 ,  B23 , and  B24 </a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

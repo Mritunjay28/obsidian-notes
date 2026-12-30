@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread LifeCycle | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Thread LifeCycle">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link active" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Thread LifeCycle</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<h3 id="approaches-to-creating-threads-in-java"><strong>Approaches to Creating Threads in Java</strong></h3>
+<ol>
+<li><strong>Extending the <code>Thread</code> Class</strong><br />
+- <strong>Mechanism:</strong> Create a custom class that inherits from <code>java.lang.Thread</code> and override its <code>public void run()</code> method.<br />
+- <strong>Execution Logic:</strong> The <code>run()</code> method contains the code and task that the thread should execute.<br />
+- <strong>Instantiation &amp; Starting:</strong> Instantiate the custom class and call its <code>.start()</code> method.</li>
+</ol>
+<p><pre><code>class MyThread extends Thread {
+    @Override
+    public void run() {
+        System.out.println(&quot;Thread is running&quot;);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MyThread t1 = new MyThread();
+        t1.start(); // Initiates new thread execution
+    }
+}</code></pre></p>
+<ol start="2">
+<li><strong>Implementing the <code>Runnable</code> Interface</strong><br />
+- <strong>Mechanism:</strong> Create a class that implements the <code>java.lang.Runnable</code> interface and provides an implementation for the abstract <code>public void run()</code> method.<br />
+- <strong>Underlying Architecture:</strong> The built-in <code>Thread</code> class in Java itself implements the <code>Runnable</code> interface internally.<br />
+- <strong>Instantiation &amp; Starting:</strong> Instantiate your <code>Runnable</code> implementation, pass that instance into the constructor of a <code>Thread</code> object (<code>new Thread(task)</code>), and call <code>.start()</code> on the thread object.</li>
+</ol>
+<p><pre><code>class MyRunnable implements Runnable {
+    @Override
+    public void run() {
+        System.out.println(&quot;Thread is running&quot;);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MyRunnable r1 = new MyRunnable();
+        Thread t1 = new Thread(r1);
+        t1.start();
+    }
+}</code></pre></p>
+<ol start="3">
+<li><strong>Using Lambda Expressions</strong><br />
+- <strong>Functional Interface:</strong> Because <code>Runnable</code> contains only one abstract method (<code>run()</code>), it qualifies as a <strong>functional interface</strong>.<br />
+- <strong>Concise Syntax:</strong> Rather than declaring a separate class or using anonymous inner classes, developers can pass an inline lambda expression directly to the <code>Thread</code> constructor.</li>
+</ol>
+<p><pre><code>Thread t1 = new Thread(() -&gt; {
+    System.out.println(&quot;Thread is running via Lambda&quot;);
+});
+t1.start();</code></pre></p>
+<h3 id="2-extending-b27-vs-implementing-b28"><strong>2. Extending <code>Thread</code> vs. Implementing <code>Runnable</code></strong></h3>
+<p>Industry best practice consistently favors implementing <code>Runnable</code> over extending <code>Thread</code> for several architectural reasons:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Architectural Criteria</th>
+<th>Extending <code>Thread</code></th>
+<th>Implementing <code>Runnable</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core Concept</strong></td>
+<td>Defines a new <strong>Thread</strong> (IS-A relationship)</td>
+<td>Defines a executable <strong>Task</strong> (WHAT to do)</td>
+</tr>
+<tr>
+<td><strong>Inheritance Flexibility</strong></td>
+<td>Consumes the single class inheritance allowed in Java; the class cannot extend any other class.</td>
+<td>Leaves the class free to extend any base class while implementing multiple interfaces</td>
+</tr>
+<tr>
+<td><strong>Separation of Concerns</strong></td>
+<td>Blends thread lifecycle management with business task logic</td>
+<td>Cleanly separates the task definition (<code>Runnable</code>) from the execution mechanism (<code>Thread</code>)</td>
+</tr>
+<tr>
+<td><strong>Code Reusability</strong></td>
+<td>Tight coupling makes sharing the logic across different execution units difficult</td>
+<td>High reusability; the same <code>Runnable</code> task instance can be assigned to multiple threads (e.g., <code>T1</code>, <code>T2</code>, <code>T3</code>)</td>
+</tr>
+<tr>
+<td><strong>Modern Java Support</strong></td>
+<td>Cannot use lambda expressions directly.</td>
+<td>Enables concise inline expressions via functional interfaces and lambdas.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-internal-mechanics-b39-vs-b40"><strong>3. Internal Mechanics: <code>start()</code> vs. <code>run()</code></strong></h3>
+<p>Understanding the boundary between JVM instructions and Operating System scheduling is critical for multithreaded programming.</p>
+<p><pre><code>t1.start()  ──► JVM asks OS to spawn Thread ──► OS assigns Stack &amp;amp; PC ──► Thread executes run() asynchronously
+t1.run()    ──► Normal synchronous method call executed directly on current thread (e.g., main)</code></pre></p>
+<h4 id="what-happens-internally-when-b41-is-called"><strong>What Happens Internally When <code>.start()</code> is Called?</strong></h4>
+<ol>
+<li><strong>OS Request:</strong> The JVM requests the Operating System kernel to create a brand-new native execution thread.</li>
+<li><strong>Memory Allocation:</strong> The OS provisions dedicated resources for the new thread, including its own <strong>private Stack</strong> and a <strong>Program Counter (PC) register</strong>.</li>
+<li><strong>Queue Placement:</strong> The thread is placed into the CPU scheduler queue.</li>
+<li><strong>Asynchronous Execution:</strong> When assigned CPU time, the thread invokes the target <code>run()</code> method concurrently with the caller thread.</li>
+</ol>
+<h4 id="what-happens-if-you-call-b43-directly"><strong>What Happens If You Call <code>.run()</code> Directly?</strong></h4>
+<ul>
+<li>Calling <code>t1.run()</code> executes <code>run()</code> as a <strong>standard synchronous method call</strong> on the calling thread (such as the <code>main</code> thread).</li>
+<li>The OS creates no new thread, allocates no independent stack or program counter, and code executes sequentially within the existing thread context.</li>
+</ul>
+<h4 id="can-a-thread-be-started-twice"><strong>Can a Thread Be Started Twice?</strong></h4>
+<ul>
+<li><strong>No.</strong> Calling <code>.start()</code> more than once on the same <code>Thread</code> instance throws an <code>IllegalThreadStateException</code>.</li>
+<li>Once a thread initiates and completes its lifecycle, it cannot be restarted or reused.</li>
+</ul>
+<h3 id="4-thread-identity-and-non-deterministic-execution"><strong>4. Thread Identity and Non-Deterministic Execution</strong></h3>
+<h4 id="thread-names-and-ids"><strong>Thread Names and IDs</strong></h4>
+<ul>
+<li><strong>Obtaining Thread Name:</strong> <code>Thread.currentThread().getName()</code> retrieves the name of the thread currently executing the instruction.</li>
+<li><strong>Default Naming:</strong> The default main thread is named <code>&quot;main&quot;</code>, while secondary threads receive auto-generated names like <code>&quot;Thread-0&quot;</code>, <code>&quot;Thread-1&quot;</code>, etc. Custom names can be assigned using <code>.setName(String)</code> or constructor arguments to simplify logging and production debugging.</li>
+<li><strong>Deprecation of</strong> <strong>getId()</strong> <strong>:</strong> The <code>getId()</code> method is deprecated in modern Java releases because thread IDs provide a false sense of sequencing or hierarchy, bearing no deterministic relationship to thread scheduling order.</li>
+</ul>
+<h4 id="why-thread-execution-is-non-deterministic"><strong>Why Thread Execution is Non-Deterministic</strong></h4>
+<p>When multiple threads (e.g., one printing even numbers and another printing odd numbers) are started concurrently, their console output interleaves unpredictably across executions.</p>
+<p><pre><code>Run 1: T1(2) -&gt; T1(4) -&gt; T2(1) -&gt; T2(3) -&gt; T1(6) -&gt; T2(5)
+Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)</code></pre></p>
+<p>This non-determinism stems from several factors outside developer control:<br />
+- <strong>OS CPU Scheduling:</strong> Schedulers employ complex algorithms (e.g., Round Robin, Time-Slicing, Priority Preemption) to assign CPU execution quanta.<br />
+- <strong>Core Availability &amp; Hardware:</strong> The distribution of threads depends on physical CPU cores and active background processes (browser, OS tasks, recording software).<br />
+- <strong>Context Switching:</strong> Threads are repeatedly paused and resumed to share processing resources.<br />
+- <strong>OS Thread Creation Latency:</strong> Minute timing variations occur when the OS allocates thread memory and registers.</p>
+<h3 id="5-java-thread-lifecycle-b56"><strong>5. Java Thread Lifecycle (<code>java.lang.Thread.State</code>)</strong></h3>
+<p>The JVM formalizes a thread's state through the <code>Thread.State</code> enum, encompassing six official lifecycle states.</p>
+<p><pre><code>                     ┌───────────────┐
+                     │      NEW      │
+                     └───────┬───────┘
+                             │  t.start()
+                             ▼
+         ┌───────────────────────────────────────┐
+         │               RUNNABLE                │
+         │  (Ready in Queue / Running on CPU)    │
+         └───▲───────────────▲───────────────▲───┘
+             │               │               │
+  Lock Free/ │   Lock Wait/  │ Notify/       │ Time
+  I/O Done   │   I/O Block   │ Interrupted   │ Expires
+             │               │               │
+      ┌──────┴──────┐ ┌──────┴──────┐ ┌──────┴────────┐
+      │   BLOCKED   │ │   WAITING   │ │ TIMED_WAITING │
+      └─────────────┘ └─────────────┘ └───────────────┘
+                             │
+                             │ run() finishes
+                             ▼
+                     ┌───────────────┐
+                     │  TERMINATED   │
+                     └───────────────┘
+</code></pre></p>
+<h4 id="detailed-breakdown-of-thread-states"><strong>Detailed Breakdown of Thread States</strong></h4>
+<ol>
+<li><strong>NEW</strong><br />
+- The <code>Thread</code> object has been instantiated in the Java heap (<code>new Thread(...)</code>), but <code>.start()</code> has not yet been invoked.<br />
+- The OS has not allocated thread resources or native handles.</li>
+<li><strong>RUNNABLE</strong><br />
+- Initiated once <code>.start()</code> is called.<br />
+- In the JVM model, <strong>ready</strong> (waiting in the scheduler queue for CPU time) and <strong>running</strong> (actively executing bytecode on a CPU core) are consolidated under the single <code>RUNNABLE</code> state.</li>
+<li><strong>BLOCKED</strong><br />
+- A thread enters this state when attempting to enter a critical section guarded by a monitor lock (such as synchronized blocks or shared objects) that is currently held by another thread.</li>
+</ol>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Java BLOCKED</p><p>This state refers to acquiring or reacquiring a monitor. A thread waiting in a native I/O call can still appear RUNNABLE.</p></div></p>
+<ul>
+<li>OS I/O waits may appear as Java RUNNABLE. BLOCKED specifically concerns monitor acquisition.</li>
+<li>Execution can resume after the monitor is acquired.<br />
+4. <strong>WAITING</strong></li>
+<li>A thread enters indefinite waiting when explicitly directed to wait for another thread's signal (e.g., calling <code>wait()</code> or parameterless <code>join()</code>).</li>
+</ul>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Waiting and resumption</p><p>A join can finish on target termination. A waiter releases only its target monitor and must reacquire it even after interruption or a spurious wakeup. Recheck the condition.</p></div></p>
+<ul>
+<li>A join can finish when its target terminates. A wait can end on notification, interruption or a spurious wakeup, with monitor reacquisition required.</li>
+<li><strong>Lock Behavior:</strong> Calling <code>wait()</code> releases only the target monitor and reacquires it before returning or throwing InterruptedException. Recheck the condition in a loop.<br />
+5. <strong>TIMED_WAITING</strong></li>
+<li>A thread enters timed waiting when paused for a bounded duration using methods like <code>Thread.sleep(millis)</code>, <code>join(millis)</code>, or <code>wait(timeout)</code></li>
+</ul>
+<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Timeout versus execution</p><p>A timeout makes progress possible. The scheduler and any required monitor reacquisition determine when code actually resumes.</p></div></p>
+<ul>
+<li>Sleep ends on timeout or interruption. A timed join can also end on target completion. A timed wait may return after notification or a spurious wakeup and must reacquire its monitor.</li>
+<li><strong>Lock Behavior:</strong> Calling <code>Thread.sleep()</code> pauses execution <strong>without</strong> releasing any acquired monitor locks<br />
+6. <strong>TERMINATED</strong></li>
+<li>The thread has finished executing its <code>run()</code> method, either through normal return or an unhandled exception</li>
+<li>The legacy <code>stop()</code> method also forced an immediate jump to <code>TERMINATED</code> from any state, but it is deprecated and dangerous because it leaves shared resources corrupted.</li>
+</ul>
+<h3 id="6-programmatic-inspection-of-thread-states"><strong>6. Programmatic Inspection of Thread States</strong></h3>
+<p>Thread states can be monitored at runtime using <code>thread.getState()</code>:</p>
+<p><pre><code>public class LifecycleDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(() -&gt; {
+            try {
+                // Thread performs work
+                System.out.println(&quot;Thread running: &quot; +                                                                           Thread.currentThread().getName());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+
+        // 1. NEW State
+        System.out.println(&quot;State before start(): &quot; + t1.getState()); 
+        // Output: NEW
+
+        // 2. RUNNABLE State
+        t1.start();
+        System.out.println(&quot;State after start(): &quot; + t1.getState());  
+        // Output: RUNNABLE
+
+        // Pausing the main thread lets t1 complete execution
+        Thread.sleep(2000); // Throws InterruptedException
+
+        // 3. TERMINATED State
+        System.out.println(&quot;State after completion: &quot; + t1.getState()); 
+        // Output: TERMINATED
+    }
+}</code></pre></p>
+<p><a href="/review-register/">Review register</a></p>
+<nav class="note-nav"><a class="prev" href="/n/oops/intro/"><span>Previous</span>Intro</a><a class="next" href="/n/oops/threads-methods/"><span>Next</span>Threads methods</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#approaches-to-creating-threads-in-java">Approaches to Creating Threads in Java</a><a class="note-link toc-h3" href="#2-extending-b27-vs-implementing-b28">2. Extending  B27  vs. Implementing  B28 </a><a class="note-link toc-h3" href="#3-internal-mechanics-b39-vs-b40">3. Internal Mechanics:  B39  vs.  B40 </a><a class="note-link toc-h3" href="#4-thread-identity-and-non-deterministic-execution">4. Thread Identity and Non-Deterministic Execution</a><a class="note-link toc-h3" href="#5-java-thread-lifecycle-b56">5. Java Thread Lifecycle ( B56 )</a><a class="note-link toc-h3" href="#6-programmatic-inspection-of-thread-states">6. Programmatic Inspection of Thread States</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

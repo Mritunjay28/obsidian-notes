@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abstraction &amp;&amp; Polymorphism | My Obsidian Notes</title>
+<meta name="description" content="OOPs notes: Abstraction &amp;&amp; Polymorphism">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-home" href="/">Home</a>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DSA <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dsa/dp/">DP</a><a class="note-link" href="/n/dsa/graph/">Graph</a><a class="note-link" href="/n/dsa/mixed/">Mixed</a><a class="note-link" href="/n/dsa/tree/">Tree</a><a class="note-link menu-all" href="/s/dsa/">All DSA notes →</a></div></div>
+<div class="menu has-active"><button type="button" class="menu-btn" aria-expanded="false">OOPs <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/oops/java-and-oop/">Java and OOP</a><a class="note-link" href="/n/oops/study-order/">Study order</a><a class="note-link" href="/n/oops/java-architecture/">JAVA Architecture</a><a class="note-link" href="/n/oops/problem-before-java/">Problem Before JAVA</a><a class="note-link" href="/n/oops/primitive-types-vs-wrapper-classes/">Primitive types vs Wrapper classes</a><a class="note-link" href="/n/oops/objects-and-classes/">Objects And Classes</a><a class="note-link" href="/n/oops/constructors/">Constructors</a><a class="note-link" href="/n/oops/keywords/">KeyWords</a><a class="note-link" href="/n/oops/encapsulation-inheritance/">Encapsulation &amp;&amp; Inheritance</a><a class="note-link active" href="/n/oops/abstraction-polymorphism/">Abstraction &amp;&amp; Polymorphism</a><a class="note-link" href="/n/oops/java-interfaces/">Java Interfaces</a><a class="note-link" href="/n/oops/nested-classes/">Nested Classes</a><a class="note-link" href="/n/oops/enum/">Enum</a><a class="note-link" href="/n/oops/memory-management/">Memory Management</a><a class="note-link" href="/n/oops/immutable-vs-mutable-objects/">Immutable vs Mutable objects</a><a class="note-link" href="/n/oops/strings/">Strings</a><a class="note-link" href="/n/oops/immutable-classes-in-java/">Immutable Classes in Java</a><a class="note-link" href="/n/oops/exception-handling/">Exception Handling</a><a class="note-link" href="/n/oops/java-generics-wildcards/">JAVA Generics &amp; Wildcards</a><a class="note-link" href="/n/oops/collections-internals/">Collections Internals</a><a class="note-link" href="/n/oops/lambdas/">Lambdas</a><a class="note-link" href="/n/oops/streams/">Streams</a><a class="note-link" href="/n/oops/input-output-in-java/">Input-Output in Java</a><a class="note-link" href="/n/oops/intro/">Intro</a><a class="note-link" href="/n/oops/thread-lifecycle/">Thread LifeCycle</a><a class="note-link" href="/n/oops/threads-methods/">Threads methods</a><a class="note-link" href="/n/oops/problem-with-multithreading/">Problem with Multithreading</a><a class="note-link" href="/n/oops/object-level-locks-monitor-locks/">Object Level Locks (Monitor Locks)</a><a class="note-link" href="/n/oops/inter-thread-communication/">Inter Thread Communication</a><a class="note-link" href="/n/oops/java-locks/">JAVA Locks</a><a class="note-link" href="/n/oops/lock-free-concurrency/">Lock Free Concurrency</a><a class="note-link" href="/n/oops/executor-framework/">Executor Framework</a><a class="note-link" href="/n/oops/completablefuture-and-fork-join/">CompletableFuture and Fork-Join</a><a class="note-link" href="/n/oops/java-concurrency-and-ownership-lab/">Java concurrency and ownership lab</a><a class="note-link" href="/n/oops/advanced-oop/">Advanced-OOP</a><a class="note-link" href="/n/oops/core-java/">Core-Java</a><a class="note-link" href="/n/oops/multithreading/">Multithreading</a><a class="note-link" href="/n/oops/notes/">Notes</a><a class="note-link menu-all" href="/s/oops/">All OOPs notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">DBMS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/dbms/database/">Database</a><a class="note-link" href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a><span class="menu-sub">DBMS foundations</span><a class="note-link" href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a><a class="note-link" href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a><a class="note-link" href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a><a class="note-link" href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a><a class="note-link" href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a><a class="note-link" href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a><a class="note-link" href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a><span class="menu-sub">Normalisation transactions and scaling</span><a class="note-link" href="/n/dbms/lec-11-normalisation/">LEC-11 Normalisation</a><a class="note-link" href="/n/dbms/lec-12-transaction/">LEC-12 Transaction</a><a class="note-link" href="/n/dbms/lec-13-how-to-implement-atomicity-and-durability-in-transactions/">LEC-13 How to implement Atomicity and Durability in Transactions</a><a class="note-link" href="/n/dbms/lec-14-indexing-in-dbms/">LEC-14 Indexing in DBMS</a><a class="note-link" href="/n/dbms/lec-15-nosql/">LEC-15 NoSQL</a><a class="note-link" href="/n/dbms/lec-16-types-of-databases/">LEC-16 Types of Databases</a><a class="note-link" href="/n/dbms/lec-17-clustering-in-dbms/">LEC-17 Clustering in DBMS</a><a class="note-link" href="/n/dbms/lec-18-partitioning-sharding-in-dbms-db-optimisation/">LEC-18 Partitioning &amp; Sharding in DBMS (DB Optimisation)</a><a class="note-link" href="/n/dbms/lec-19-database-scaling-patterns/">Lec-19 Database Scaling Patterns</a><a class="note-link" href="/n/dbms/lec-20-cap-theorem/">LEC-20 CAP Theorem</a><a class="note-link" href="/n/dbms/lec-21-the-master-slave-database-concept/">LEC-21 The Master-Slave Database Concept</a><a class="note-link menu-all" href="/s/dbms/">All DBMS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">SQL <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/sql/sql-basics/">SQL Basics</a><a class="note-link" href="/n/sql/sql-operators/">SQL Operators</a><a class="note-link" href="/n/sql/sql-advanced-queries-and-clauses/">SQL Advanced Queries and Clauses</a><a class="note-link" href="/n/sql/questions/">Questions</a><a class="note-link menu-all" href="/s/sql/">All SQL notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">OS <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/os/os-references/">OS references</a><a class="note-link" href="/n/os/os-learning-order/">OS learning order</a><a class="note-link" href="/n/os/notes/">Notes</a><a class="note-link" href="/n/os/os-worked-scenarios/">OS worked scenarios</a><a class="note-link menu-all" href="/s/os/">All OS notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">CN <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/cn/cn-references/">CN references</a><a class="note-link" href="/n/cn/cn-learning-order/">CN learning order</a><a class="note-link" href="/n/cn/notes/">Notes</a><a class="note-link" href="/n/cn/request-trace-and-subnet-lab/">Request trace and subnet lab</a><a class="note-link menu-all" href="/s/cn/">All CN notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Spring Boot <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/spring-boot/spring-boot-learning-order/">Spring Boot learning order</a><a class="note-link" href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a><a class="note-link" href="/n/spring-boot/testing-git-and-delivery-lab/">Testing Git and delivery lab</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC</span><a class="note-link" href="/n/spring-boot/getting-started/">Getting Started</a><a class="note-link" href="/n/spring-boot/annotations/">Annotations</a><a class="note-link" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/">DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="note-link" href="/n/spring-boot/custom-response-wrapper/">Custom Response Wrapper</a><a class="note-link" href="/n/spring-boot/custom-validation-annotation/">Custom Validation Annotation</a><a class="note-link" href="/n/spring-boot/service-layer/">Service Layer</a><a class="note-link" href="/n/spring-boot/exception-handling/">Exception Handling</a><span class="menu-sub">My Learning SpringBoot › Phase 1 Introduction And Spring MVC › Some More Theory</span><a class="note-link" href="/n/spring-boot/tight-loose-coupling/">Tight-Loose Coupling</a><a class="note-link" href="/n/spring-boot/theory/">Theory</a><span class="menu-sub">My Learning SpringBoot › Phase 2 Spring JPA</span><a class="note-link" href="/n/spring-boot/theory-3/">Theory</a><a class="note-link" href="/n/spring-boot/jpa-mapping/">JPA Mapping</a><a class="note-link" href="/n/spring-boot/jpql-and-query-method/">JPQL And Query Method</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</span><a class="note-link" href="/n/spring-boot/spring-security-basics/">Spring Security Basics</a><a class="note-link" href="/n/spring-boot/basic-authentication/">Basic Authentication</a><a class="note-link" href="/n/spring-boot/db-backed-and-role-based-basic-auth/">DB Backed and Role Based Basic Auth</a><a class="note-link" href="/n/spring-boot/role-based-access-control-authorization/">Role-Based Access Control (Authorization)</a><span class="menu-sub">My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</span><a class="note-link" href="/n/spring-boot/theory-2/">Theory</a><a class="note-link" href="/n/spring-boot/jwt-implementation/">JWT Implementation</a><a class="note-link" href="/n/spring-boot/role-based-access-controller/">ROLE-Based Access Controller</a><a class="note-link menu-all" href="/s/spring-boot/">All Spring Boot notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">System Design <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/system-design/system-design/">System design</a><a class="note-link" href="/n/system-design/system-design-learning-order/">System Design learning order</a><a class="note-link" href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a><span class="menu-sub">LLD</span><a class="note-link" href="/n/system-design/notes/">Notes</a><span class="menu-sub">System Design Basics</span><a class="note-link" href="/n/system-design/single-server-setup/">Single Server Setup</a><a class="note-link" href="/n/system-design/database-multiple-servers/">Database &amp; Multiple Servers</a><a class="note-link" href="/n/system-design/which-database-to-use/">Which Database to use</a><a class="note-link" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/">Vertical Scaling vs Horizontal Scaling</a><a class="note-link" href="/n/system-design/load-balancer/">Load Balancer</a><a class="note-link" href="/n/system-design/database-replication/">Database Replication</a><a class="note-link" href="/n/system-design/caching/">Caching</a><a class="note-link" href="/n/system-design/cdn-content-delivery-network/">CDN (Content Delivery Network)</a><a class="note-link" href="/n/system-design/stateful-stateless-architecture/">Stateful &amp; Stateless Architecture</a><a class="note-link" href="/n/system-design/data-centre/">Data Centre</a><a class="note-link" href="/n/system-design/message-queue/">Message Queue</a><a class="note-link" href="/n/system-design/logging-metric-automation/">Logging, Metric, Automation</a><a class="note-link" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/">Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="note-link" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a><span class="menu-sub">System Design Intermediate</span><a class="note-link" href="/n/system-design/back-of-the-envelope-estimation/">Back-Of-The-Envelope-Estimation</a><a class="note-link" href="/n/system-design/twitter-qps-querys-per-sec-storage-estimation/">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</a><span class="menu-sub">System Design Intermediate › Design News Feed System</span><a class="note-link" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/">Step 1 - Understand The Problem &amp; Establish Design Scope</a><a class="note-link" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/">Step 2 - Propose High Level Design and Get Agreement</a><a class="note-link" href="/n/system-design/step-3-design-deep-dive/">Step 3 - Design Deep Dive</a><a class="note-link" href="/n/system-design/step-4-follow-up-questions/">Step 4 - Follow up Questions</a><span class="menu-sub">System Design Intermediate › Design Rate Limiter</span><a class="note-link" href="/n/system-design/step-1/">Step 1</a><a class="note-link" href="/n/system-design/step-2/">Step 2</a><a class="note-link menu-all" href="/s/system-design/">All System Design notes →</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" aria-expanded="false">Projects <span class="caret">▾</span></button><div class="menu-list"><a class="note-link" href="/n/projects/project-evidence-and-interview-loop/">Project evidence and interview loop</a><a class="note-link" href="/n/projects/projects/">Projects</a><a class="note-link" href="/n/projects/project-coverage-and-sources/">Project coverage and sources</a><a class="note-link" href="/n/projects/ai-content-repurposer/">AI Content Repurposer</a><a class="note-link" href="/n/projects/url-shortening-service/">URL Shortening Service</a><a class="note-link" href="/n/projects/financial-risk-engine/">Financial Risk Engine</a><a class="note-link" href="/n/projects/practical-interview-exercises/">Practical interview exercises</a><a class="note-link menu-all" href="/s/projects/">All Projects notes →</a></div></div>
+  </nav>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search notes" autocomplete="off"
+           aria-label="Search notes" spellcheck="false">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</header>
+<div class="workspace"><main class="document"><h1 class="note-title">Abstraction &amp;&amp; Polymorphism</h1>
+<nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
+<h4 id="a-what-is-abstraction"><strong>A. What is Abstraction?</strong></h4>
+<p><span class="embed-missing">Missing file: Pasted image 20261210203610.png</span></p>
+<ul>
+<li><strong>Definition</strong>: Abstraction is the process of focusing on <strong>what</strong> an entity/object does while ignoring <strong>how</strong> it achieves that behavior internally.</li>
+<li><strong>Human Cognition Analogy</strong>: Human society operates entirely on mental abstractions to process a complex world:<ul>
+<li><strong>Car</strong>: A driver knows how to drive, steer, accelerate, and apply brakes without needing to understand internal combustion engines, fuel gauge sensors, or the physics of brake pad friction.</li>
+<li><strong>ATM Machine</strong>: A user relies on functions like <code>deposit()</code>, <code>withdraw()</code>, and <code>checkBalance()</code> without needing to know the underlying electronic circuitry or server network protocols.</li>
+</ul>
+</li>
+<li><strong>OOP Paradigm Alignment</strong>: Object-Oriented Programming does not simulate raw physical reality down to its atomic details; rather, it simulates <strong>human perception and mental models of reality</strong>.</li>
+</ul>
+<h4 id="b-the-two-core-rules-of-abstraction"><strong>B. The Two Core Rules of Abstraction</strong></h4>
+<ol>
+<li><strong>Essential Details Only:</strong> Ignore irrelevant details and only represent the features that application actually uses.</li>
+<li><strong>Hide Implementation Details</strong>: Expose simple control interfaces to user while keeping the complex internal logic hidden and protected.</li>
+</ol>
+<hr />
+<h3 id="2-abstraction-classification-in-java-low-level-vs-high-level"><strong>2. Abstraction Classification in Java: Low-Level vs. High-Level</strong></h3>
+<p>Java implements abstraction across two primary levels:</p>
+<p><pre><code>                     Abstraction in Java
+           ┌──────────────────┴──────────────────┐
+           ▼                                     ▼
+  Low-Level Abstraction                High-Level Abstraction
+(Concrete Classes, Access Modifiers)    (Abstract Classes, Interfaces)
+  • Hides method internals             • Separates WHAT from HOW
+  • Keeps data encapsulated            • Decouples caller from runtime types
+</code></pre></p>
+<h4 id="a-low-level-abstraction"><strong>A. Low-Level Abstraction</strong></h4>
+<ul>
+<li><strong>Mechanism</strong>: Implemented via standard <strong>Concrete Classes</strong> and <strong>access modifiers</strong>[.</li>
+<li><strong>Behavior</strong>: Hides internal method logic inside class files. Calling <code>c.start()</code> or <code>c.accelerate()</code> executes functionality without requiring the caller to read or manage the internal lines of code[.</li>
+</ul>
+<h4 id="b-high-level-abstraction"><strong>B. High-Level Abstraction</strong></h4>
+<ul>
+<li><strong>Mechanism</strong>: Implemented via <strong>Abstract Classes</strong> and <strong>Interfaces</strong>.</li>
+<li><strong>Behavior</strong>: Strictly separates <strong>What</strong> a component does from <strong>How</strong> it executes it. It enables loose coupling by allowing parent reference variables to point to diverse subclass implementations dynamically at runtime.</li>
+</ul>
+<hr />
+<h3 id="3-abstract-classes-abstract-keyword"><strong>3. Abstract Classes (</strong> <strong>abstract</strong> <strong>Keyword)</strong></h3>
+<h4 id="a-definition-anatomy"><strong>A. Definition &amp; Anatomy</strong></h4>
+<p>An <strong>Abstract Class</strong> is a restricted class declared with the <code>abstract</code> keyword that serves as a generic parent template for a family of related subclasses.</p>
+<p><pre><code>// Abstract Parent Class
+abstract class Car {
+    // Concrete Method (Defined)
+    void start() {
+        System.out.println(&quot;Car started&quot;);
+    }
+
+    // Abstract Methods (Declared only, no body)
+    abstract void accelerate();
+    abstract void applyBreak();
+}
+</code></pre></p>
+<h4 id="b-rules-governing-abstract-classes"><strong>B. Rules Governing Abstract Classes</strong></h4>
+<ol>
+<li><strong>Abstract Methods</strong>: Declared with the <code>abstract</code> modifier and terminated with a semicolon <code>;</code> without a method body `{}.</li>
+<li><strong>Class-Level Modifier Rule</strong>: If a class contains at least <strong>one abstract method</strong>, the entire class <strong>must be declared</strong> **abstract</li>
+<li><strong>No Direct Instantiation</strong>: Abstract classes <strong>cannot be instantiated</strong> using the <code>new</code> keyword (<code>Car c = new Car();</code> triggers a compile-time error) because undefined abstract methods cannot be executed directly.</li>
+<li><strong>Mandatory Subclass Implementation</strong>: Any concrete subclass extending an abstract class <strong>must override and define all inherited abstract methods</strong>, or else the subclass itself must be marked `abstract.</li>
+</ol>
+<p><pre><code>class FuelCar extends Car {
+    @Override
+    void accelerate() {
+        System.out.println(&quot;Fuel Car is accelerating via combustion engine&quot;);
+    }
+
+    @Override
+    void applyBreak() {
+        System.out.println(&quot;Fuel Car stopped via hydraulic breaks&quot;);
+    }
+}
+</code></pre></p>
+<hr />
+<h3 id="4-interfaces-interface-keyword"><strong>4. Interfaces (</strong> <strong>interface</strong> <strong>Keyword)</strong></h3>
+<h4 id="a-definition-mechanics"><strong>A. Definition &amp; Mechanics</strong></h4>
+<p>An <strong>Interface</strong> in Java is a pure abstraction specification that defines a contract of behaviors without containing instance state or standard method implementations.</p>
+<p><pre><code>// Interface Definition
+interface Flyable {
+    void fly(); // Implicitly public and abstract
+}
+
+// Concrete Implementation
+class Aeroplane implements Flyable {
+    @Override
+    public void fly() {
+        System.out.println(&quot;Aeroplane flying using jet engines&quot;);
+    }
+}
+</code></pre></p>
+<h4 id="b-key-rules-properties"><strong>B. Key Rules &amp; Properties</strong></h4>
+<ul>
+<li><strong>Keywords</strong>: Defined using <code>interface</code> and inherited using the <strong>implements</strong> keyword.</li>
+<li><strong>Implicit Modifiers</strong>: Methods declared in an interface are implicitly <code>public</code> and <code>abstract</code> by default.</li>
+<li><strong>Public Visibility Requirement</strong>: When implementing interface methods inside a class, the overriding methods <strong>must be explicitly declared</strong> <strong>public</strong> to avoid reducing visibility.</li>
+<li><strong>No Direct Instantiation</strong>: Cannot be instantiated directly with <code>new</code>.</li>
+</ul>
+<hr />
+<h3 id="5-abstract-class-vs-interface-architectural-decision-criteria"><strong>5. Abstract Class vs. Interface: Architectural Decision Criteria</strong></h3>
+<p><pre><code>             Architectural Purpose &amp;amp; Design Intent
+ ┌──────────────────────────────────┬──────────────────────────────────┐
+ │         Abstract Class           │            Interface             │
+ ├──────────────────────────────────┼──────────────────────────────────┤
+ │ Represents a Family of Objects   │ Represents Roles / Capabilities  │
+ │ (IS-A Relationship)              │ / Contracts (CAN-DO / -able)     │
+ ├──────────────────────────────────┼──────────────────────────────────┤
+ │ E.g., `FuelCar` IS-A `Car`       │ E.g., `Bird` and `Aeroplane`     │
+ │ Shares parent state and code     │ both implement `Flyable`         │
+ └──────────────────────────────────┴──────────────────────────────────┘
+</code></pre></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Abstract Class</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Design Intent</strong></td>
+<td>Models a <strong>Family of similar objects</strong> sharing state/code.</td>
+<td>Defines <strong>Roles, Capabilities, or Contracts</strong> across potentially unrelated classes.</td>
+</tr>
+<tr>
+<td><strong>Naming Convention</strong></td>
+<td>Noun forms (e.g., <code>Car</code>, <code>Animal</code>, <code>Student</code>)</td>
+<td>Adjectives / Verbs with <code>-able</code> suffix or <code>I</code> prefix (e.g., <code>Flyable</code>, <code>Runnable</code>, <code>Comparable</code>)</td>
+</tr>
+<tr>
+<td><strong>Method Types</strong></td>
+<td>Can contain both <strong>concrete (defined)</strong> and <strong>abstract</strong> methods[</td>
+<td>Traditionally contains <strong>pure abstract methods</strong></td>
+</tr>
+<tr>
+<td><strong>Inheritance Model</strong></td>
+<td>Supports <strong>Single Class Inheritance</strong> (<code>extends</code>)</td>
+<td>Supports <strong>Multiple Interface Inheritance</strong> (<code>implements A, B</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="6-abstraction-vs-encapsulation-technical-interview-comparison"><strong>6. Abstraction vs. Encapsulation (Technical Interview Comparison)</strong></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Encapsulation</th>
+<th>Abstraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core Goal</strong></td>
+<td><strong>Data Security &amp; Protection</strong>.</td>
+<td><strong>Complexity Reduction &amp; Implementation Hiding</strong></td>
+</tr>
+<tr>
+<td><strong>Primary Rule</strong></td>
+<td>Bundles data + methods into a unit and restricts direct field access via access modifiers (<code>private</code>, <code>public</code>).</td>
+<td>Exposes <strong>What</strong> an object does while hiding <strong>How</strong> it is implemented.</td>
+</tr>
+<tr>
+<td><strong>Focus Area</strong></td>
+<td>How data is kept safe from unauthorized external mutation.</td>
+<td>How complex internal logic is hidden behind simpler interfaces.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="7-polymorphism-many-forms"><strong>7. Polymorphism ("Many Forms")</strong></h3>
+<p><span class="embed-missing">Missing file: Pasted image 20261210203626.png</span></p>
+<p>Polymorphism allows a single command, method, or object reference to exhibit different behaviors based on inputs or runtime context.</p>
+<p><pre><code>                         Polymorphism
+           ┌──────────────────┴──────────────────┐
+           ▼                                     ▼
+Compile-Time Polymorphism               Runtime Polymorphism
+  (Static / Method Overloading)         (Dynamic / Method Overriding)
+  • Resolved during compilation         • Resolved at runtime via Heap objects
+  • Based on argument signature         • Based on dynamic method dispatch
+</code></pre></p>
+<hr />
+<h4 id="a-compile-time-polymorphism-method-overloading"><strong>A. Compile-Time Polymorphism (Method Overloading)</strong></h4>
+<ul>
+<li><strong>Mechanism</strong>: Multiple methods in the same class share the <strong>same method name</strong> but have <strong>different parameter signatures</strong> (number, type, or order of arguments).</li>
+<li><strong>Resolution</strong>: The Java compiler determines which method to invoke at compile time based on the passed arguments[.</li>
+</ul>
+<p><pre><code>class Human {
+    void run() {
+        System.out.println(&quot;Running at 2 km/h&quot;); // Default pace
+    }
+
+    void run(boolean isDogBehind) {
+        if (isDogBehind) {
+            System.out.println(&quot;Running at 5 km/h&quot;); // Accelerated pace
+        }
+    }
+}
+</code></pre></p>
+<hr />
+<h4 id="b-runtime-polymorphism-method-overriding"><strong>B. Runtime Polymorphism (Method Overriding)</strong></h4>
+<ul>
+<li><strong>Mechanism</strong>: A subclass provides its own specific implementation of a method already defined in its parent class or interface</li>
+<li><strong>Resolution</strong>: Resolved dynamically at runtime using <strong>Dynamic Method Dispatch</strong> based on the actual object instantiated in Heap memory (<code>Parent p = new Child()</code>).</li>
+</ul>
+<p><pre><code>abstract class Animal {
+    abstract void run();
+}
+
+class Dog extends Animal {
+    @Override
+    void run() { System.out.println(&quot;Dog runs on 4 legs&quot;); }
+}
+
+class Human extends Animal {
+    @Override
+    void run() { System.out.println(&quot;Human runs on 2 legs&quot;); }
+}
+
+// Execution
+Animal a = new Dog(); // Parent reference, Child object
+a.run(); // Executes Dog&#x27;s run() at runtime 
+</code></pre></p>
+<hr />
+<h3 id="8-special-keywords-restrictions-in-method-overriding"><strong>8. Special Keywords &amp; Restrictions in Method Overriding</strong></h3>
+<ol>
+<li><strong>static</strong> <strong>Methods</strong>: **Cannot be overridden. Static methods belong to the class, not individual instance objects. When a static method is called on a reference variable (<code>Parent p = new Child()</code>), the reference type (<code>Parent</code>) determines execution at compile time (known as <em>Method Hiding</em>).</li>
+<li><strong>private</strong> <strong>Methods</strong>: <strong>Cannot be overridden</strong> because they are encapsulated within the declaring class and invisible to subclasses.</li>
+<li><strong>final</strong> <strong>Methods</strong>: **Cannot be overridden. Marking a method <code>final</code> locks its implementation permanently.</li>
+<li><strong>final</strong> <strong>Classes</strong>: <strong>Cannot be extended/subclassed</strong> at all.</li>
+<li><strong>Variables / Fields</strong>: **Variables are NOT Polymorphic in Java. Variable resolution is determined strictly by the reference variable's declared type at compile time, not by the Heap object.</li>
+</ol>
+<p><pre><code>class A { int x = 10; }
+class B extends A { int x = 20; }
+
+A obj = new B();
+System.out.println(obj.x); // Prints 10 (determined by reference type A, NOT object B) 
+</code></pre></p>
+<nav class="note-nav"><a class="prev" href="/n/oops/encapsulation-inheritance/"><span>Previous</span>Encapsulation &amp;&amp; Inheritance</a><a class="next" href="/n/oops/java-interfaces/"><span>Next</span>Java Interfaces</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#2-abstraction-classification-in-java-low-level-vs-high-level">2. Abstraction Classification in Java: Low-Level vs. High-Level</a><a class="note-link toc-h3" href="#3-abstract-classes-abstract-keyword">3. Abstract Classes ( abstract Keyword)</a><a class="note-link toc-h3" href="#4-interfaces-interface-keyword">4. Interfaces ( interface Keyword)</a><a class="note-link toc-h3" href="#5-abstract-class-vs-interface-architectural-decision-criteria">5. Abstract Class vs. Interface: Architectural Decision Criteria</a><a class="note-link toc-h3" href="#6-abstraction-vs-encapsulation-technical-interview-comparison">6. Abstraction vs. Encapsulation (Technical Interview Comparison)</a><a class="note-link toc-h3" href="#7-polymorphism-many-forms">7. Polymorphism (&quot;Many Forms&quot;)</a><a class="note-link toc-h3" href="#8-special-keywords-restrictions-in-method-overriding">8. Special Keywords &amp; Restrictions in Method Overriding</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window.notesMath && window.notesMath()"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
