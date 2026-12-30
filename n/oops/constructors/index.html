@@ -39,7 +39,7 @@
 <li><strong>Definition</strong>: The process of calling one constructor from another constructor within the same class using the <code>this(...)</code> syntax.</li>
 <li><strong>Benefits</strong>: Eliminates repetitive initialization code across multiple overloaded constructors.</li>
 </ul>
-<p><pre><code>class Student {
+<pre><code>class Student {
     String name;
     int age;
     int rollNumber;
@@ -63,9 +63,11 @@
         this(&quot;Unknown&quot;, 0); // Calls Constructor 2
     }
 }
-</code></pre></p>
+</code></pre>
+
 <h4 id="strict-syntax-rule-for-this"><strong>STRICT SYNTAX RULE for</strong> <strong>this()</strong></h4>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Constructor chaining</p><p>The first-statement rule depends on Java version. Java 17 and 21 require the explicit invocation first. Java 25 allows a restricted prologue before it.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Constructor chaining</p><p>The first-statement rule depends on Java version. Java 17 and 21 require the explicit invocation first. Java 25 allows a restricted prologue before it.</p></div>
+
 <p>^review-fix</p>
 <ul>
 <li>When invoking another constructor using <code>this(...)</code>, place it first for Java 17/21. Java 25 permits a restricted constructor prologue.</li>
@@ -74,7 +76,7 @@
 <h3 id="pojo-plain-old-java-object-domain-models"><strong>POJO (Plain Old Java Object) &amp; Domain Models</strong></h3>
 <p><strong>A. Definition</strong></p>
 <p>A <strong>POJO</strong> is a simple, lightweight Java class that does not extend specialized framework classes or implement framework-specific interface</p>
-<p><pre><code>public class Student {
+<pre><code>public class Student {
     private String name;
     private int age;
 
@@ -90,7 +92,8 @@
     public int getAge() { return age; }
     public void setAge(int age) { this.age = age; }
 }
-</code></pre></p>
+</code></pre>
+
 <p><strong>B. Purpose</strong></p>
 <p>POJOs are primarily used as <strong>Model Classes</strong> to encapsulate domain data when representing entities in database tables (e.g., ORM frameworks like Hibernate/Spring Data SQL) or transfer objects across application layers</p>
 <p><strong>C. Anemic vs. Rich Domain Models</strong></p>

@@ -48,7 +48,7 @@
 <p>Verifying a signed JWT protects integrity. Its signature alone provides no confidentiality.</p>
 </blockquote>
 <p>If sensitive data is inside JWT, you already messed up.</p>
-<p>We remove the <em>server dependency</em>.<br />
+<p>We remove the _server dependency.<br />
 Instead of storing authentication state on the server, we:<br />
 1. Authenticate the user once (POST /login).<br />
 2. Generate a <strong>token</strong> (JWT) — a digitally signed string that says:<br />
@@ -72,7 +72,7 @@ Instead of storing authentication state on the server, we:<br />
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251018140315.png" alt="Pasted image 20251018140315.png" loading="lazy"></p>
 <h2 id="flow-in-spring-boot-app">🔐 Flow in  Spring Boot App</h2>
 <p>Here’s what happens step by step:</p>
-<h3 id="1-client-calls-b6">🔸 1. Client calls <code>/login</code></h3>
+<h3 id="1-client-calls-login">🔸 1. Client calls <code>/login</code></h3>
 <ul>
 <li>Sends username &amp; password in request body.</li>
 <li>Controller/Service authenticates user via <code>AuthenticationManager</code>.</li>
@@ -83,7 +83,7 @@ Instead of storing authentication state on the server, we:<br />
 <li>The frontend/Postman keeps the token.</li>
 <li>No session stored on server.</li>
 </ul>
-<h3 id="3-client-calls-b8-or-b9">🔸 3. Client calls <code>/user/**</code> or <code>/admin/**</code></h3>
+<h3 id="3-client-calls-user-or-admin">🔸 3. Client calls <code>/user/<strong></code> or <code>/admin/</strong></code></h3>
 <ul>
 <li>Sends request with header:<br />
     <code>Authorization: Bearer &lt;jwt-token&gt;</code></li>
@@ -120,8 +120,8 @@ Standardized token format. Consumers must agree on validation rules.</p>
 <p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251222162035.png" alt="Pasted image 20251222162035.png" loading="lazy"></p>
 <p>Flow to create <br />
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251222183909.png" alt="Pasted image 20251222183909.png" loading="lazy"></p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/role-based-access-control-authorization/"><span>Previous</span>Role-Based Access Control (Authorization)</a><a class="next" href="/n/spring-boot/jwt-implementation/"><span>Next</span>JWT Implementation</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#signed-bearer-token-alternative">Signed bearer token alternative</a><a class="note-link toc-h2" href="#how-jwt-works-internally">⚙️ How JWT Works Internally</a><a class="note-link toc-h2" href="#flow-in-spring-boot-app">🔐 Flow in Spring Boot App</a><a class="note-link toc-h3" href="#1-client-calls-b6">🔸 1. Client calls  B6 </a><a class="note-link toc-h3" href="#2-client-stores-jwt">🔸 2. Client stores JWT</a><a class="note-link toc-h3" href="#3-client-calls-b8-or-b9">🔸 3. Client calls  B8  or  B9 </a><a class="note-link toc-h3" href="#4-if-token-invalidexpired-401-unauthorized">🔸 4. If token invalid/expired → 401 Unauthorized</a><a class="note-link toc-h2" href="#why-jwt-is-so-popular">🧠 Why JWT Is So Popular</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/role-based-access-control-authorization/"><span>Previous</span>Role-Based Access Control (Authorization)</a><a class="next" href="/n/spring-boot/jwt-implementation/"><span>Next</span>JWT Implementation</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#signed-bearer-token-alternative">Signed bearer token alternative</a><a class="note-link toc-h2" href="#how-jwt-works-internally">⚙️ How JWT Works Internally</a><a class="note-link toc-h2" href="#flow-in-spring-boot-app">🔐 Flow in Spring Boot App</a><a class="note-link toc-h3" href="#1-client-calls-login">🔸 1. Client calls /login</a><a class="note-link toc-h3" href="#2-client-stores-jwt">🔸 2. Client stores JWT</a><a class="note-link toc-h3" href="#3-client-calls-user-or-admin">🔸 3. Client calls /user/ or /admin/</a><a class="note-link toc-h3" href="#4-if-token-invalidexpired-401-unauthorized">🔸 4. If token invalid/expired → 401 Unauthorized</a><a class="note-link toc-h2" href="#why-jwt-is-so-popular">🧠 Why JWT Is So Popular</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

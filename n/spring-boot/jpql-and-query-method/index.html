@@ -30,10 +30,10 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">JPQL And Query Method</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">JPQL And Query Method</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 2 Spring JPA</nav>
 <p>Assume you have an entity <code>Patient</code> like this:</p>
-<p><pre><code>@Entity
+<pre><code>@Entity
 public class Patient {     
 @Id    
 @GeneratedValue(strategy = GenerationType.IDENTITY)     
@@ -43,15 +43,17 @@ private String bloodGroup;
 private int age;     
 private String status;
 // getters &amp; setters 
-}</code></pre><br />
-And you’re working inside a <code>PatientRepository extends JpaRepository&lt;Patient, Long&gt;</code>.</p>
-<p>**1. Query Methods in JPA </p>
+}</code></pre>
+<p>And you’re working inside a <code>PatientRepository extends JpaRepository&lt;Patient, Long&gt;</code>.</p>
+<ol>
+<li>Query Methods in JPA </li>
+</ol>
 <ul>
 <li>How method names (e.g., <code>findByName</code>, <code>countByStatus</code>) get translated into queries.</li>
 <li>Keywords: <code>And</code>, <code>Or</code>, <code>Between</code>, <code>Like</code>, <code>In</code>, <code>OrderBy</code>.</li>
 <li>When to rely on these instead of writing custom queries.</li>
 </ul>
-<p><pre><code>// find patients by name
+<pre><code>// find patients by name
 List&lt;Patient&gt; findByName(String name);
 
 // find patients older than given age
@@ -62,44 +64,56 @@ long countByBloodGroup(String bloodGroup);
 
 // find patients by blood group, ordered by age
 List&lt;Patient&gt; findByBloodGroupOrderByAgeDesc(String bloodGroup);
-</code></pre></p>
+</code></pre>
+
 <hr />
-<p>**2. @Query for Custom JPQL </p>
+<ol start="2">
+<li>@Query for Custom JPQL </li>
+</ol>
 <ul>
 <li>Writing custom JPQL queries directly inside repository methods.</li>
 <li>Difference between <strong>JPQL</strong> (works with entity objects/fields) vs SQL (works with DB tables/columns).</li>
 <li>Example:</li>
 </ul>
-<p><pre><code>@Query(&quot;SELECT p FROM Patient p WHERE p.bloodGroup = :bloodGroup&quot;)
+<pre><code>@Query(&quot;SELECT p FROM Patient p WHERE p.bloodGroup = :bloodGroup&quot;)
 List&lt;Patient&gt; findByBloodGroupJPQL(@Param(&quot;bloodGroup&quot;) String bloodGroup);
 
 @Query(&quot;SELECT p FROM Patient p WHERE p.age BETWEEN :min AND :max&quot;)
 List&lt;Patient&gt; findByAgeRange(@Param(&quot;min&quot;) int min, @Param(&quot;max&quot;) int max);
-</code></pre></p>
+</code></pre>
+
 <hr />
-<p>**3. Group By Queries in JPQL <br />
+<ol start="3">
+<li>Group By Queries in JPQL <br />
 - Using <code>GROUP BY</code> and <code>HAVING</code> with JPQL.<br />
 - Example: count patients by blood group:<br />
-- 👉 Returns a <code>List&lt;Object[]&gt;</code>, where <code>obj[0] = bloodGroup</code>, <code>obj[1] = count</code>.</p>
-<p><pre><code>@Query(&quot;SELECT p.bloodGroup, COUNT(p) FROM Patient p GROUP BY p.bloodGroup&quot;)
+- 👉 Returns a <code>List&lt;Object[]&gt;</code>, where <code>obj[0] = bloodGroup</code>, <code>obj[1] = count</code>.</li>
+</ol>
+<pre><code>@Query(&quot;SELECT p.bloodGroup, COUNT(p) FROM Patient p GROUP BY p.bloodGroup&quot;)
 List&lt;Object[]&gt; countPatientsByBloodGroup();
-</code></pre></p>
+</code></pre>
+
 <hr />
-<p>**4. Native SQL Queries in JPARepository</p>
+<ol start="4">
+<li>Native SQL Queries in JPARepository</li>
+</ol>
 <ul>
 <li>Running raw SQL queries directly on the DB.</li>
 <li>Useful when JPQL can’t express something.</li>
-<li>Example:<br />
+<li>Example:</li>
+</ul>
 <pre><code>@Query(value = &quot;SELECT * FROM patient WHERE age &gt; ?1&quot;, nativeQuery = true)
 List&lt;Patient&gt; findPatientsOlderThan(int age);
-</code></pre></li>
-</ul>
+</code></pre>
 <hr />
-<p>**5. Modifying Queries (@Modifying)</p>
+<ol start="5">
+<li>Modifying Queries (@Modifying)</li>
+</ol>
 <ul>
 <li>Writing update/delete queries.</li>
 <li>For a declared update query use @Modifying within a transaction, often supplied by the calling service. Bulk updates bypass managed entity state. Flush pending changes as needed and clear or refresh stale entities.</li>
-<li>Example:<br />
+<li>Example:</li>
+</ul>
 <pre><code>@Modifying
 @Transactional
 @Query(&quot;UPDATE Patient p SET p.status = :status WHERE p.id = :id&quot;)
@@ -109,27 +123,29 @@ int updatePatientStatus(@Param(&quot;id&quot;) Long id, @Param(&quot;status&quot
 @Transactional
 @Query(&quot;DELETE FROM Patient p WHERE p.age &lt; :age&quot;)
 int deletePatientsYoungerThan(@Param(&quot;age&quot;) int age);
-</code></pre></li>
-</ul>
+</code></pre>
 <hr />
-<p>**6. Projections </p>
+<ol start="6">
+<li>Projections </li>
+</ol>
 <ul>
 <li><strong>Interface-based projections</strong>: map query results to an interface.</li>
 <li>Example (interface-based):</li>
 </ul>
-<p><pre><code>public interface PatientSummary {
+<pre><code>public interface PatientSummary {
     String getName();
     String getBloodGroup();
 }
 
 @Query(&quot;SELECT p.name AS name, p.bloodGroup AS bloodGroup FROM Patient p&quot;)
 List&lt;PatientSummary&gt; findPatientSummaries();
-</code></pre></p>
+</code></pre>
+
 <ul>
 <li><strong>Class-based projections</strong>: use DTOs with constructors.</li>
 <li>Example (Class-based):</li>
 </ul>
-<p><pre><code>public class PatientDTO {
+<pre><code>public class PatientDTO {
     private String name;
     private String bloodGroup;
 
@@ -143,22 +159,27 @@ List&lt;PatientSummary&gt; findPatientSummaries();
 
 @Query(&quot;SELECT new com.example.demo.PatientDTO(p.name, p.bloodGroup) FROM Patient p&quot;)
 List&lt;PatientDTO&gt; findPatientDTOs();
-</code></pre></p>
+</code></pre>
+
 <hr />
-<p>**7. Pagination with Pageable</p>
+<ol start="7">
+<li>Pagination with Pageable</li>
+</ol>
 <ul>
 <li>Use <code>Pageable</code> and <code>Page&lt;T&gt;</code> to paginate results.</li>
-<li>Example:<br />
+<li>Example:</li>
+</ul>
 <pre><code>Page&lt;Patient&gt; findByBloodGroup(String bloodGroup, Pageable pageable);
 
 // usage in service
 Pageable pageable = PageRequest.of(0, 5, Sort.by(&quot;age&quot;).descending().and(Sort.by(&quot;id&quot;)));
 Page&lt;Patient&gt; page = patientRepository.findByBloodGroup(&quot;O+&quot;, pageable);
-</code></pre></li>
+</code></pre>
+<ul>
 <li>Combine with <code>Sort</code> for ordered results.</li>
 </ul>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/jpa-mapping/"><span>Previous</span>JPA Mapping</a><a class="next" href="/n/spring-boot/spring-security-basics/"><span>Next</span>Spring Security Basics</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/jpa-mapping/"><span>Previous</span>JPA Mapping</a><a class="next" href="/n/spring-boot/spring-security-basics/"><span>Next</span>Spring Security Basics</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

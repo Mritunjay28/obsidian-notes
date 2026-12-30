@@ -32,7 +32,7 @@
 </header>
 <div class="workspace"><main class="document"><h1 class="note-title">CompletableFuture and Fork-Join</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
-<h3 id="1-b1-overloaded-b2-methods-core-api"><strong>1. <code>Future</code> Overloaded <code>submit()</code> Methods &amp; Core API</strong></h3>
+<h3 id="1-future-overloaded-submit-methods-core-api"><strong>1. <code>Future</code> Overloaded <code>submit()</code> Methods &amp; Core API</strong></h3>
 <ul>
 <li><strong>Future</strong> <strong>Interface</strong>: Represents the result of an asynchronous computation.</li>
 <li><strong>submit()</strong> <strong>Overloads on</strong> <strong>Executor</strong>:<ul>
@@ -64,7 +64,7 @@
 </li>
 </ul>
 <hr />
-<h3 id="2-b27"><strong>2. <code>CompletableFuture</code></strong></h3>
+<h3 id="2-completablefuture"><strong>2. <code>CompletableFuture</code></strong></h3>
 <ul>
 <li><strong>Overview</strong>: Advanced non-blocking <code>Future</code> implementation widely used in production applications. Uses <code>ForkJoinPool.commonPool()</code> by default.</li>
 <li><strong>Static Constructors</strong>:<ul>
@@ -86,7 +86,7 @@
 </li>
 </ul>
 <hr />
-<h3 id="3-b40-work-stealing-architecture"><strong>3. <code>ForkJoinPool</code> &amp; Work-Stealing Architecture</strong></h3>
+<h3 id="3-forkjoinpool-work-stealing-architecture"><strong>3. <code>ForkJoinPool</code> &amp; Work-Stealing Architecture</strong></h3>
 <ul>
 <li><strong>Paradigm</strong>: Implements the <strong>Divide-and-Conquer</strong> approach by recursively splitting large tasks into independent subtasks up to a base condition, running them in parallel, and combining the results.</li>
 <li><strong>Queue Structure</strong>:<ul>
@@ -111,7 +111,7 @@
 </li>
 </ul>
 <hr />
-<h3 id="4-b47"><strong>4. <code>ThreadLocal</code></strong></h3>
+<h3 id="4-threadlocal"><strong>4. <code>ThreadLocal</code></strong></h3>
 <ul>
 <li><strong>Concept</strong>: Each thread gets its own binding. The values may reference a shared object. Remove request data in finally when reusing worker threads.</li>
 <li><strong>Benefits</strong>: Eliminates race conditions and synchronization lock overhead without limiting variable scope to short-lived function stack frames.</li>
@@ -138,8 +138,8 @@
 </li>
 <li><strong>Creation Methods</strong>: <code>Thread.startVirtualThread(Runnable)</code> or <code>Executors.newVirtualThreadPerTaskExecutor()</code>.</li>
 </ul>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/executor-framework/"><span>Previous</span>Executor Framework</a><a class="next" href="/n/oops/java-concurrency-and-ownership-lab/"><span>Next</span>Java concurrency and ownership lab</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-b1-overloaded-b2-methods-core-api">1.  B1  Overloaded  B2  Methods &amp; Core API</a><a class="note-link toc-h3" href="#2-b27">2.  B27 </a><a class="note-link toc-h3" href="#3-b40-work-stealing-architecture">3.  B40  &amp; Work-Stealing Architecture</a><a class="note-link toc-h3" href="#4-b47">4.  B47 </a><a class="note-link toc-h3" href="#5-virtual-threads-java-21-project-loom">5. Virtual Threads (Java 21+ / Project Loom)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/oops/executor-framework/"><span>Previous</span>Executor Framework</a><a class="next" href="/n/oops/java-concurrency-and-ownership-lab/"><span>Next</span>Java concurrency and ownership lab</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-future-overloaded-submit-methods-core-api">1. Future Overloaded submit() Methods &amp; Core API</a><a class="note-link toc-h3" href="#2-completablefuture">2. CompletableFuture</a><a class="note-link toc-h3" href="#3-forkjoinpool-work-stealing-architecture">3. ForkJoinPool &amp; Work-Stealing Architecture</a><a class="note-link toc-h3" href="#4-threadlocal">4. ThreadLocal</a><a class="note-link toc-h3" href="#5-virtual-threads-java-21-project-loom">5. Virtual Threads (Java 21+ / Project Loom)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

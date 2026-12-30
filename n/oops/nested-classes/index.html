@@ -39,9 +39,10 @@
 <li><strong>Class-Level Association:</strong> Because it is marked <code>static</code>, it belongs to the outer class itself rather than any specific outer class instance[.</li>
 <li><strong>Instantiation:</strong> It can be instantiated directly without creating an instance of the outer class</li>
 </ul>
-<p><pre><code>// Instantiation syntax
+<pre><code>// Instantiation syntax
 Outer.Inner inner = new Outer.Inner();
-</code></pre></p>
+</code></pre>
+
 <p><em>(The type and constructor call use</em> <em>Outer.Inner</em> _because the JVM locates it through the outer class namespace<em>.)</em></p>
 <h4 id="access-rules"><strong>Access Rules</strong></h4>
 <ul>
@@ -70,22 +71,24 @@ Outer.Inner inner = new Outer.Inner();
 <li><strong>Memory Representation:</strong> An inner object and an outer object are allocated as separate blocks in heap memory. However, the compiler automatically equips the inner class with an <strong>implicit reference</strong> to its enclosing outer instance (<code>Outer.this</code>).</li>
 </ul>
 <h4 id="instantiation-syntax"><strong>Instantiation Syntax</strong></h4>
-<p>An inner class cannot be instantiated without an existing instance of the outer class:<br />
+<p>An inner class cannot be instantiated without an existing instance of the outer class:</p>
 <pre><code>// Step-by-step instantiation:
 Outer outer = new Outer();
 Outer.Inner inner = outer.new Inner(); // uses dot operator on the outer reference [33-35]
 
 // Single-line shortcut (when an outer reference variable is not needed):
 Outer.Inner inner = new Outer().new Inner(); // [36, 37]
-</code></pre></p>
+</code></pre>
+
 <h4 id="access-rules-variable-shadowing"><strong>Access Rules &amp; Variable Shadowing</strong></h4>
 <ul>
 <li><strong>Full Access:</strong> Can access <strong>all</strong> outer class members—both <code>static</code> and <code>non-static</code>, including <code>private</code> members</li>
 <li><strong>Variable Shadowing:</strong> If an inner class declares a variable with the same name as an outer class variable (e.g., <code>int x</code>), the inner class variable shadows the outer variable</li>
 <li><strong>Outer.this</strong> <strong>Keyword:</strong> To explicitly access the outer class's shadowed member from within the inner class, use:</li>
 </ul>
-<p><pre><code>Outer.this.x; // [32, 40]
-</code></pre></p>
+<pre><code>Outer.this.x; // [32, 40]
+</code></pre>
+
 <h4 id="static-members-in-inner-classes"><strong>Static Members in Inner Classes</strong></h4>
 <ul>
 <li><strong>Historical Restriction (pre-Java 16):</strong> Prior to Java 16, non-static inner classes were not allowed to declare <code>static</code> methods or variables.<ul>
@@ -101,7 +104,7 @@ Outer.Inner inner = new Outer().new Inner(); // [36, 37]
 <li><strong>Scope:</strong> Its scope is strictly confined to the block where it is declared.</li>
 <li><strong>Instantiation:</strong> It can only be instantiated inside that method/block after its declaration</li>
 </ul>
-<p><pre><code>class Outer {
+<pre><code>class Outer {
     void greet() {
         class Local { // Local class inside a method [51]
             void sayHello() {
@@ -112,7 +115,8 @@ Outer.Inner inner = new Outer().new Inner(); // [36, 37]
         l.sayHello(); // [51]
     }
 }
-</code></pre></p>
+</code></pre>
+
 <h4 id="access-rules-the-effectively-final-rule"><strong>Access Rules &amp; The "Effectively Final" Rule</strong></h4>
 <ul>
 <li>Like member inner classes, local classes can access all static and non-static members of the outer class.</li>
@@ -135,16 +139,17 @@ Outer.Inner inner = new Outer().new Inner(); // [36, 37]
 <li>Used when an implementation or method override is needed <strong>only once</strong> for a localized, specialized task, avoiding the overhead of creating a dedicated named class or file</li>
 <li>Defined by opening a code block <code>{ ... }</code> immediately following a constructor invocation</li>
 </ul>
-<p><pre><code>Person p2 = new Person() { // Anonymous class extending Person [67]
+<pre><code>Person p2 = new Person() { // Anonymous class extending Person [67]
     @Override
     void introduce() {
         System.out.println(&quot;Hi, I am a guest&quot;); // [67]
     }
 }; // Semicolon closes the instantiation statement [67]
-</code></pre></p>
+</code></pre>
+
 <h4 id="restrictions-rules"><strong>Restrictions &amp; Rules</strong></h4>
 <ul>
-<li><strong>No Constructors:</strong> Since Java constructors must match the class name, and anonymous classes have no name, **anonymous classes cannot have constructors</li>
+<li><strong>No Constructors:</strong> Since Java constructors must match the class name, and anonymous classes have no name, anonymous classes cannot have constructors</li>
 <li><strong>Extra Members Are Inaccessible from the Outside:</strong> You can declare new helper fields or methods inside an anonymous class, but they <strong>cannot be called directly</strong> through the reference variable because the reference type (e.g., <code>Person</code>) does not declare those new members. They can only be invoked internally by the overridden methods</li>
 <li><strong>Variable Capture:</strong> If defined inside a method, local variables accessed by an anonymous class must also be <strong>final or effectively final</strong>.</li>
 <li><strong>Modern Replacement:</strong> In modern Java, anonymous classes are largely replaced by <strong>Lambda expressions</strong> when working with functional interfaces</li>

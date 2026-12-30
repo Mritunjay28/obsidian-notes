@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Encapsulation &amp;&amp; Inheritance</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Encapsulation &amp;&amp; Inheritance</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <pre><code>    **1. Introduction: The Four Pillars of OOP**
 </code></pre>
@@ -46,13 +46,14 @@
 <img src="/content/01%20OOPs/99%20images/Pasted%20image%2020261210200502.png" alt="Pasted image 20261210200502.png" loading="lazy"></p>
 <p><strong>A. Definition &amp; Dual Rules</strong></p>
 <p>Encapsulation comes from "en-capsule" — wrapping related components into a single protective container.</p>
-<p><pre><code>               ┌──────────────────────────────────────────────────┐
+<pre><code>               ┌──────────────────────────────────────────────────┐
                │                  CLASS / OBJECT                  │
                │  ┌────────────────────┐  ┌────────────────────┐  │
                │  │  Private Data /    │  │  Public Methods /  │  │
                │  │  Fields (State)    │  │  Behaviors         │  │
                │  └────────────────────┘  └────────────────────┘  │
-               └──────────────────────────────────────────────────┘</code></pre></p>
+               └──────────────────────────────────────────────────┘</code></pre>
+
 <p>Encapsulation mandates two fundamental rules:</p>
 <ol>
 <li><strong>Data &amp; Behavior Bundling</strong>: Data (variables/fields) and behaviors (methods) must be encapsulated together within an object/class.</li>
@@ -64,7 +65,7 @@
 <li><strong>Without Encapsulation</strong>: If <code>balance</code> is exposed publicly, external code can execute <code>ba.balance = 1000000;</code>, modifying account funds arbitrarily.</li>
 <li><strong>With Encapsulation</strong>: Direct modification of <code>balance</code> is forbidden. Modifications occur strictly through controlled behaviors (<code>deposit()</code> and <code>withdraw()</code>) containing business logic and validations.</li>
 </ul>
-<p><pre><code>// Encapsulated Class
+<pre><code>// Encapsulated Class
 class BankAccount {
     private double balance; // Data hidden from external modification
 
@@ -83,12 +84,13 @@ class BankAccount {
     public double getBalance() {
         return balance; // Read-only access
     }
-}</code></pre></p>
+}</code></pre>
+
 <hr />
 <p><strong>C. Getters, Setters &amp; Validations</strong></p>
 <ul>
-<li><strong>Getters (</strong><strong>getField()</strong><strong>)</strong>: Public methods that return field values for read access without allowing direct mutation.</li>
-<li><strong>Setters (</strong><strong>setField()</strong><strong>)</strong>: Public methods that update field values after running validations.</li>
+<li><strong>Getters (</strong>getField()<strong>)</strong>: Public methods that return field values for read access without allowing direct mutation.</li>
+<li><strong>Setters (</strong>setField()<strong>)</strong>: Public methods that update field values after running validations.</li>
 <li><strong>Validation Advantages</strong>:<ul>
 <li><strong>Age Validation</strong>: Restrict setting age to a realistic range (e.g., $0 &lt; \text{age} &lt; 120$).</li>
 <li><strong>Roll Number Bounds</strong>: Restrict values within valid institutional bounds.</li>
@@ -145,30 +147,34 @@ class BankAccount {
 <p>$$\text{Strictness: } \text{private} &gt; \text{default} &gt; \text{protected} &gt; \text{public}$$</p>
 <ul>
 <li><strong>Production Usage</strong>: <code>private</code> and <code>public</code> represent the vast majority of real-world use cases24. <code>default</code> and <code>protected</code> are used sparingly.</li>
-<li><strong>Top-Level Class Restrictions</strong>: Root classes can <strong>only</strong> be marked <code>public</code> or <code>default</code>. Marking a root class <code>private</code> or <code>protected</code> causes a compile-time error because a root class has no outer class or inheritance context relative to which it could be restricted. <em>(Nested/Inner classes are the sole exception and can be</em> <em>private__)</em>.</li>
+<li><strong>Top-Level Class Restrictions</strong>: Root classes can <strong>only</strong> be marked <code>public</code> or <code>default</code>. Marking a root class <code>private</code> or <code>protected</code> causes a compile-time error because a root class has no outer class or inheritance context relative to which it could be restricted. <em>(Nested/Inner classes are the sole exception and can be</em> <em>private)</em>.</li>
 </ul>
 <hr />
 <p><strong>4. Java Packages &amp; Imports</strong></p>
 <p><strong>A. What is a Package?</strong></p>
 <p>A <strong>Package</strong> is a directory/folder structure used to group related classes and interfaces together, avoiding naming conflicts.</p>
-<p><pre><code>package college; // Declares that this class belongs to the &#x27;college&#x27; package
+<pre><code>package college; // Declares that this class belongs to the &#x27;college&#x27; package
 
 public class Student {
     public void print() {
         System.out.println(&quot;College Student&quot;);
     }
-}</code></pre></p>
+}</code></pre>
+
 <hr />
 <p><strong>B. Package Imports &amp; Disambiguation</strong></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Using another package</p><p>An accessible class can be named in full. An import saves typing and resolves the short name at compile time.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Using another package</p><p>An accessible class can be named in full. An import saves typing and resolves the short name at compile time.</p></div>
+
 <p>^review-fix</p>
 <p>Use the fully qualified accessible type name or an import for its simple name. java.lang is implicitly imported.</p>
-<p><pre><code>import college.Student; // Imports specific class
-import school.*;         // Imports all public classes in package using wildcard (*)</code></pre></p>
+<pre><code>import college.Student; // Imports specific class
+import school.*;         // Imports all public classes in package using wildcard (*)</code></pre>
+
 <p><strong>Resolving Naming Collisions</strong></p>
 <p>When two packages (<code>college</code> and <code>school</code>) contain classes with the same name (<code>Student</code>), explicit package qualification resolves ambiguity:</p>
-<p><pre><code>college.Student s1 = new college.Student();
-school.Student s2 = new school.Student();</code></pre></p>
+<pre><code>college.Student s1 = new college.Student();
+school.Student s2 = new school.Student();</code></pre>
+
 <hr />
 <p><strong>C. Inbuilt Java Packages &amp; JVM Class Loading</strong></p>
 <p>Java provides extensive standard library packages:</p>
@@ -177,7 +183,8 @@ school.Student s2 = new school.Student();</code></pre></p>
 <li><strong>java.util</strong>: Data structures &amp; frameworks (e.g., <code>ArrayList</code>, <code>Scanner</code>).</li>
 <li><strong>java.io</strong>: File handling and stream I/O operations.</li>
 </ul>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Loading a class</p><p>An unused import cannot by itself trigger runtime loading. Separate name resolution from the JVM’s runtime behavior.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Loading a class</p><p>An unused import cannot by itself trigger runtime loading. Separate name resolution from the JVM’s runtime behavior.</p></div>
+
 <p><strong>JVM execution</strong> — Imports resolve names at compile time. An unused import alone does not load or initialize a class at runtime.</p>
 <hr />
 <p><strong>5. Pillar 2: Inheritance</strong><br />
@@ -192,7 +199,7 @@ school.Student s2 = new school.Student();</code></pre></p>
 </li>
 <li><strong>Syntax Keyword</strong>: <strong>extends</strong>.</li>
 </ul>
-<p><pre><code>class Student { // Superclass / Parent Class
+<pre><code>class Student { // Superclass / Parent Class
     public void markAttendance() {
         System.out.println(&quot;Attendance Marked&quot;);
     }
@@ -202,7 +209,8 @@ class EngineeringStudent extends Student { // Subclass / Child Class
     public void attendLab() {
         System.out.println(&quot;Lab Attended&quot;);
     }
-}</code></pre></p>
+}</code></pre>
+
 <hr />
 <p><strong>B. Core Benefits of Inheritance</strong></p>
 <ol>
@@ -217,7 +225,7 @@ class EngineeringStudent extends Student { // Subclass / Child Class
 </ul>
 <hr />
 <p><strong>6. Types of Inheritance</strong></p>
-<p><pre><code> 1. Single             2. Multilevel            3. Hierarchical          4.Multiple
+<pre><code> 1. Single             2. Multilevel            3. Hierarchical          4.Multiple
    ┌───┐                 ┌───┐                    ┌───┐               ┌───┐   ┌───┐
    │ A │                 │ A │                    │ A │               │ A │   │ B │
    └───┘                 └───┘                    └───┘               └───┘   └───┘
@@ -231,7 +239,8 @@ class EngineeringStudent extends Student { // Subclass / Child Class
                          ┌───┐
                          │ C │
                          └───┘
-                  (Supported in Java)</code></pre></p>
+                  (Supported in Java)</code></pre>
+
 <ol>
 <li><strong>Single Inheritance</strong>: One child class extends one parent class ($A \rightarrow B$).</li>
 <li><strong>Multilevel Inheritance</strong>: A child class acts as a parent for another class ($A \rightarrow B \rightarrow C$)7.</li>
@@ -240,7 +249,7 @@ class EngineeringStudent extends Student { // Subclass / Child Class
 </ol>
 <hr />
 <p><strong>Why Multiple Inheritance is Unsupported: The Diamond Problem</strong></p>
-<p><pre><code>         ┌───┐
+<pre><code>         ┌───┐
          │ A │ (defines show())
          └───┘
         ┌──┴──┐
@@ -251,7 +260,8 @@ class EngineeringStudent extends Student { // Subclass / Child Class
           ▼
         ┌───┐
         │ D │ (inherits from B and C)
-        └───┘</code></pre></p>
+        └───┘</code></pre>
+
 <ul>
 <li><strong>The Ambiguity Scenario</strong>: If Class <code>A</code> defines <code>show()</code>, and both Class <code>B</code> and Class <code>C</code> override <code>show()</code>, then Class <code>D</code> extending both <code>B</code> and <code>C</code> inherits two conflicting versions of <code>show()</code>.</li>
 <li>When <code>d.show()</code> is called, the JVM cannot resolve which parent method implementation to execute. This runtime ambiguity is known as the <strong>Diamond Problem</strong>.</li>
@@ -262,11 +272,12 @@ class EngineeringStudent extends Student { // Subclass / Child Class
 <hr />
 <p><strong>7. The</strong> <strong>super</strong> <strong>Keyword</strong></p>
 <p><strong>A. Definition</strong></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · One object</p><p>Super accesses the superclass part of the current object. A second parent object is not allocated when a child is created.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · One object</p><p>Super accesses the superclass part of the current object. A second parent object is not allocated when a child is created.</p></div>
+
 <p><code>this</code> refers to the current object. Use <code>super</code> for superclass member access on that object or to invoke a superclass constructor.</p>
 <hr />
 <p><strong>B. Three Core Uses of</strong> <strong>super</strong></p>
-<p><pre><code>class Student {
+<pre><code>class Student {
     String name = &quot;Default Student&quot;;
 
     Student(String name) {
@@ -294,32 +305,35 @@ class EngineeringStudent extends Student {
         // 3. Invoking Parent Class Method
         super.print(); 
     }
-}</code></pre></p>
+}</code></pre>
+
 <ol>
-<li><strong>Accessing Parent Variables (</strong><strong>super.variable</strong><strong>)</strong>: Accesses superclass fields when shadowed by child class fields with identical names.</li>
-<li><strong>Invoking Parent Methods (</strong><strong>super.method()</strong><strong>)</strong>: Calls superclass method implementations.</li>
-<li><strong>Invoking Parent Constructor (</strong><strong>super(args)</strong><strong>)</strong>:<ul>
+<li><strong>Accessing Parent Variables (</strong>super.variable<strong>)</strong>: Accesses superclass fields when shadowed by child class fields with identical names.</li>
+<li><strong>Invoking Parent Methods (</strong>super.method()<strong>)</strong>: Calls superclass method implementations.</li>
+<li><strong>Invoking Parent Constructor (</strong>super(args)<strong>)</strong>:<ul>
 <li>Invokes superclass constructors during object creation.</li>
 </ul>
 </li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Version-sensitive constructor rule</p><p>For Java 17 and 21 an explicit superclass call must come first. Java 25 permits restricted statements before it. State the Java version in an interview.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Version-sensitive constructor rule</p><p>For Java 17 and 21 an explicit superclass call must come first. Java 25 permits restricted statements before it. State the Java version in an interview.</p></div>
+
 <pre><code>- **Constructor version** — For Java 17 and 21 place an explicit super invocation first. Java 25 allows a restricted prologue.
 </code></pre>
 <ol start="4">
 <li>Exact Execution Order of Blocks (Parent vs. Child)<br />
     You have <code>static</code> blocks and <code>super()</code> in separate sections, but interviewers love asking for the exact printout order when <code>new Child()</code> is called for the first time:</li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Parent and child initialization</p><p>Static blocks execute during initialization, with the superclass initialized first. A loaded class can still await initialization.</p></div></p>
-<pre><code>1. **Parent <code>static</code> block** (Runs once when Parent initializes)
-2. **Child <code>static</code> block** (Runs once when Child initializes)
-3. **Parent Instance Initializer block <code>{ ... }</code>** (Runs _after_ <code>super()</code> is invoked, _before_ Parent constructor body!)
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Parent and child initialization</p><p>Static blocks execute during initialization, with the superclass initialized first. A loaded class can still await initialization.</p></div>
+
+<pre><code>1. **Parent &lt;code&gt;static&lt;/code&gt; block** (Runs once when Parent initializes)
+2. **Child &lt;code&gt;static&lt;/code&gt; block** (Runs once when Child initializes)
+3. **Parent Instance Initializer block &lt;code&gt;{ ... }&lt;/code&gt;** (Runs _after_ &lt;code&gt;super()&lt;/code&gt; is invoked, _before_ Parent constructor body!)
 4. **Parent Constructor body**
-5. **Child Instance Initializer block <code>{ ... }</code>**
+5. **Child Instance Initializer block &lt;code&gt;{ ... }&lt;/code&gt;**
 6. **Child Constructor body**
 </code></pre>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/keywords/"><span>Previous</span>KeyWords</a><a class="next" href="/n/oops/abstraction-polymorphism/"><span>Next</span>Abstraction &amp;&amp; Polymorphism</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/keywords/"><span>Previous</span>KeyWords</a><a class="next" href="/n/oops/abstraction-polymorphism/"><span>Next</span>Abstraction &amp;&amp; Polymorphism</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

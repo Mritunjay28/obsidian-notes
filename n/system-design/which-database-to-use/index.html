@@ -30,9 +30,10 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Which Database to use</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Which Database to use</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Basics</nav>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Join capabilities</p><p>Join support depends on the database and data model. Check the actual product before ruling out a relationship-heavy workload.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Join capabilities</p><p>Join support depends on the database and data model. Check the actual product before ruling out a relationship-heavy workload.</p></div>
+
 <p>^review-fix</p>
 <div class="table-wrap"><table>
 <thead>
@@ -66,35 +67,40 @@
 <ol>
 <li>Flexible schema  : it allow documents stores only what it needs </li>
 </ol>
-<p><pre><code>    Phone
-	{ name:&quot;iPhone&quot;, price:80000, ram:&quot;8GB&quot;, storage:&quot;256GB&quot;}
-	Shoes
-	{ name:&quot;Nike&quot;, size:9, color:&quot;Black&quot;}
-	Book
-	{ title:&quot;Clean Code&quot;, author:&quot;Robert Martin&quot;, pages:450}
-	
-	SQL alternatives include subtype tables or supported JSON columns. 
-</code></pre></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Schema alternatives</p><p>Subtype tables or JSON columns can represent different product fields without one wide table of nulls.</p>
+<pre><code>    Phone
+    { name:&quot;iPhone&quot;, price:80000, ram:&quot;8GB&quot;, storage:&quot;256GB&quot;}
+    Shoes
+    { name:&quot;Nike&quot;, size:9, color:&quot;Black&quot;}
+    Book
+    { title:&quot;Clean Code&quot;, author:&quot;Robert Martin&quot;, pages:450}
+
+    SQL alternatives include subtype tables or supported JSON columns. 
+</code></pre>
+
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Schema alternatives</p><p>Subtype tables or JSON columns can represent different product fields without one wide table of nulls.</p>
 <p>[!warning] <mark>Corrected</mark> · Write throughput<br />
-Relational and non-relational stores can both distribute work. Partition balance and index maintenance affect write cost.</p></div></p>
+Relational and non-relational stores can both distribute work. Partition balance and index maintenance affect write cost.</p></div>
+
 <ol start="2">
 <li>High write traffic requires measurement of partition balance, indexes and write amplification. Both relational and non-relational engines can scale out.</li>
 <li>The structure (schema) of the data changes frequently.</li>
 </ol>
-<p><pre><code>   Today: {  &quot;name&quot;: &quot;John&quot;}
+<pre><code>   Today: {  &quot;name&quot;: &quot;John&quot;}
    Next month: {  &quot;name&quot;: &quot;John&quot;,  &quot;skills&quot;: [&quot;Java&quot;, &quot;Spring&quot;]}
    Next year: {  &quot;name&quot;: &quot;John&quot;,  &quot;skills&quot;: [&quot;Java&quot;],  &quot;portfolio&quot;: &quot;...&quot;}
 
-   With many NoSQL databases, we don&#x27;t need schema migrations for every change.</code></pre><br />
-4. . Doesn't have many joins (Relationships are minimal)<br />
-5. Semi-structured or unstructured data</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Latency</p><p>Compare tail latency at a representative load. A database category cannot promise a faster response.</p></div></p>
+   With many NoSQL databases, we don&#x27;t need schema migrations for every change.</code></pre>
+<ol start="4">
+<li>. Doesn't have many joins (Relationships are minimal)</li>
+<li>Semi-structured or unstructured data</li>
+</ol>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Latency</p><p>Compare tail latency at a representative load. A database category cannot promise a faster response.</p></div>
+
 <ol start="6">
 <li>Compare tail latency under a representative workload before choosing.</li>
 </ol>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/database-multiple-servers/"><span>Previous</span>Database &amp; Multiple Servers</a><a class="next" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/"><span>Next</span>Vertical Scaling vs Horizontal Scaling</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/database-multiple-servers/"><span>Previous</span>Database &amp; Multiple Servers</a><a class="next" href="/n/system-design/vertical-scaling-vs-horizontal-scaling/"><span>Next</span>Vertical Scaling vs Horizontal Scaling</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

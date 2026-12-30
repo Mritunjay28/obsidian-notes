@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Exception Handling</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Exception Handling</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 1 Introduction And Spring MVC</nav>
 <p>-&gt; As we have add Validation we might get some error like if user is not found or wrong request body<br />
 -&gt; And when we do Api call in Postman we just get bad request error and an unhandled exception can fail this request while the server continues running<br />
@@ -56,7 +56,7 @@
 </li>
 </ul>
 <p>example :</p>
-<p><pre><code>public class UserAlreadyExistsException extends RuntimeException {
+<pre><code>public class UserAlreadyExistsException extends RuntimeException {
     public UserAlreadyExistsException(String message) {
         super(message);
     }
@@ -67,25 +67,27 @@ and in global excepetion class
 public ResponseEntity&lt;Map&lt;String, String&gt;&gt; handleSomeCustomException(SomeCustomException ex) {
 
     Map&lt;String, String&gt; error = new HashMap&lt;&gt;();
-    
+
     error.put(&quot;error&quot;, ex.getMessage()); // message you passed in &quot;throw new SomeCustomException(...)&quot;
-    
+
     return new ResponseEntity&lt;&gt;(error, HttpStatus.SOME_STATUS);
-}</code></pre></p>
+}</code></pre>
+
 <p>-&gt; if want to send multiple errors together then </p>
-<p><pre><code>@ExceptionHandler(MethodArgumentNotValidException.class)
+<pre><code>@ExceptionHandler(MethodArgumentNotValidException.class)
 public ResponseEntity&lt;Map&lt;String, String&gt;&gt; handleValidationErrors(MethodArgumentNotValidException ex) {
 
     Map&lt;String, String&gt; errors = new HashMap&lt;&gt;();
-    
+
     ex.getBindingResult().getFieldErrors().forEach(error -&gt; {
         errors.put(error.getField(), error.getDefaultMessage());
     });
-    
+
     return new ResponseEntity&lt;&gt;(errors, HttpStatus.BAD_REQUEST);
-}</code></pre></p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/service-layer/"><span>Previous</span>Service Layer</a><a class="next" href="/n/spring-boot/tight-loose-coupling/"><span>Next</span>Tight-Loose Coupling</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+}</code></pre>
+
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/service-layer/"><span>Previous</span>Service Layer</a><a class="next" href="/n/spring-boot/tight-loose-coupling/"><span>Next</span>Tight-Loose Coupling</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

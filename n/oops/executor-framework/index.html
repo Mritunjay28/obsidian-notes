@@ -32,7 +32,7 @@
 </header>
 <div class="workspace"><main class="document"><h1 class="note-title">Executor Framework</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
-<h3 id="1-problems-with-manual-thread-creation-b2"><strong>1. Problems with Manual Thread Creation (<code>new Thread()</code>)</strong></h3>
+<h3 id="1-problems-with-manual-thread-creation-new-thread"><strong>1. Problems with Manual Thread Creation (<code>new Thread()</code>)</strong></h3>
 <ul>
 <li><strong>High Memory Overhead</strong>: Each Java thread allocates a default stack space of <strong>512 KB to 1 MB</strong>. Creating thousands of threads manually leads to massive memory consumption (500 MB – 1 GB+).</li>
 <li><strong>OS Scheduling Overhead &amp; Thrashing</strong>: CPU cores are limited. Spawning excessive threads forces continuous context switching, causing the CPU to spend more time context switching than performing actual work (<strong>Thrashing</strong>).</li>
@@ -62,16 +62,16 @@
 </ul>
 <hr />
 <h3 id="4-task-execution-mechanics-key-methods"><strong>4. Task Execution Mechanics &amp; Key Methods</strong></h3>
-<p><pre><code>#### Runnable vs Callable&lt;V&gt;
+<pre><code>#### Runnable vs Callable&lt;V&gt;
 
 - Runnable: `run()` method accepts no arguments, returns `void`, and cannot throw checked exceptions.
 - Callable&lt;V&gt; : `call()` method returns a result of type `V` and can throw checked exceptions
-  
+
 #### execute() vs submit()
 
 - execute(Runnable task): Submits a `Runnable` for execution and returns `void`. Unhandled exceptions inside the `Runnable` are lost/uncaught in caller threads.
 - submit(Callable&lt;T&gt; task): Submits a `Callable` and returns a Future&lt;T&gt; representing the pending result. Exceptions thrown during execution are captured and re-thrown when retrieving the result
-  
+
 #### Future&lt;T&gt; &amp; Blocking Retrieval
 
 - Future&lt;T&gt; - : Represents an asynchronous, pending result.
@@ -80,8 +80,9 @@
 #### Lifecycle Termination
 
 - shutdown(): Stops accepting new tasks but allows already submitted and queued tasks to finish before terminating.
-- shutdownNow(): Stops accepting new tasks, clears the waiting queue, and attempts to interrupt active worker threads immediately</code></pre></p>
-<h3 id="5-b17-internals-5-core-parameters"><strong>5. <code>ThreadPoolExecutor</code> Internals (5 Core Parameters)</strong></h3>
+- shutdownNow(): Stops accepting new tasks, clears the waiting queue, and attempts to interrupt active worker threads immediately</code></pre>
+
+<h3 id="5-threadpoolexecutor-internals-5-core-parameters"><strong>5. <code>ThreadPoolExecutor</code> Internals (5 Core Parameters)</strong></h3>
 <p>When creating a custom <code>ThreadPoolExecutor</code>, five primary parameters are configured:</p>
 <ol>
 <li><strong>corePoolSize</strong>: Core worker threshold. Threads normally start on demand. Core timeout can be enabled.</li>
@@ -100,7 +101,7 @@
 <li><strong>Trigger Rejection Policy</strong>: If the <code>workQueue</code> is full and worker count &gt;= <code>maximumPoolSize</code>, execute the configured <strong>Rejected Execution Policy</strong>.</li>
 </ol>
 <hr />
-<h3 id="7-pre-configured-pools-via-b31-factory"><strong>7. Pre-Configured Pools via <code>Executors</code> Factory</strong></h3>
+<h3 id="7-pre-configured-pools-via-executors-factory"><strong>7. Pre-Configured Pools via <code>Executors</code> Factory</strong></h3>
 <ul>
 <li><strong>Executors.newFixedThreadPool(n)</strong>: Fixed number of worker threads (<code>corePoolSize</code> = <code>maximumPoolSize</code> = <code>n</code>) using an unbounded <code>LinkedBlockingQueue</code>. Risk of <code>OutOfMemoryError</code> if tasks accumulate indefinitely.</li>
 <li><strong>Executors.newCachedThreadPool()</strong>: <code>corePoolSize</code> = 0, <code>maximumPoolSize</code> = <code>Integer.MAX_VALUE</code>, 60-second keep-alive time. Spawns new threads on demand; can exhaust system resources under heavy traffic bursts.</li>
@@ -116,8 +117,8 @@
 <li><strong>DiscardOldestPolicy</strong>: Discards the unhandled oldest task at the head of the queue and retries submitting the new task.</li>
 <li><strong>CallerRunsPolicy</strong>: Runs the rejected task in the thread that called <code>execute()</code> / <code>submit()</code>, throttling task submission speed.</li>
 </ul>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/lock-free-concurrency/"><span>Previous</span>Lock Free Concurrency</a><a class="next" href="/n/oops/completablefuture-and-fork-join/"><span>Next</span>CompletableFuture and Fork-Join</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-problems-with-manual-thread-creation-b2">1. Problems with Manual Thread Creation ( B2 )</a><a class="note-link toc-h3" href="#2-executor-framework-thread-pool-core-concept">2. Executor Framework &amp; Thread Pool Core Concept</a><a class="note-link toc-h3" href="#3-framework-hierarchy">3. Framework Hierarchy</a><a class="note-link toc-h3" href="#4-task-execution-mechanics-key-methods">4. Task Execution Mechanics &amp; Key Methods</a><a class="note-link toc-h3" href="#5-b17-internals-5-core-parameters">5.  B17  Internals (5 Core Parameters)</a><a class="note-link toc-h3" href="#6-task-processing-workflow-allocation-rules">6. Task Processing Workflow &amp; Allocation Rules</a><a class="note-link toc-h3" href="#7-pre-configured-pools-via-b31-factory">7. Pre-Configured Pools via  B31  Factory</a><a class="note-link toc-h3" href="#8-rejected-execution-policies">8. Rejected Execution Policies</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/oops/lock-free-concurrency/"><span>Previous</span>Lock Free Concurrency</a><a class="next" href="/n/oops/completablefuture-and-fork-join/"><span>Next</span>CompletableFuture and Fork-Join</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-problems-with-manual-thread-creation-new-thread">1. Problems with Manual Thread Creation (new Thread())</a><a class="note-link toc-h3" href="#2-executor-framework-thread-pool-core-concept">2. Executor Framework &amp; Thread Pool Core Concept</a><a class="note-link toc-h3" href="#3-framework-hierarchy">3. Framework Hierarchy</a><a class="note-link toc-h3" href="#4-task-execution-mechanics-key-methods">4. Task Execution Mechanics &amp; Key Methods</a><a class="note-link toc-h3" href="#5-threadpoolexecutor-internals-5-core-parameters">5. ThreadPoolExecutor Internals (5 Core Parameters)</a><a class="note-link toc-h3" href="#6-task-processing-workflow-allocation-rules">6. Task Processing Workflow &amp; Allocation Rules</a><a class="note-link toc-h3" href="#7-pre-configured-pools-via-executors-factory">7. Pre-Configured Pools via Executors Factory</a><a class="note-link toc-h3" href="#8-rejected-execution-policies">8. Rejected Execution Policies</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

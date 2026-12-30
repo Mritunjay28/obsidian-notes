@@ -86,7 +86,7 @@
 12. <img src="/content/05%20SpringBoot/99%20images/JWT.png" alt="JWT.png" loading="lazy"></p>
 <h2 id="spring-security-jwt-flow-notes">Spring Security + JWT Flow Notes</h2>
 <h2 id="dependency-order">Dependency Order</h2>
-<p><pre><code>PasswordEncoder
+<pre><code>PasswordEncoder
 ↓
 CustomUserDetails
 ↓
@@ -98,37 +98,43 @@ JWT Service
 ↓
 JWT Filter
 ↓
-SecurityConfig</code></pre></p>
+SecurityConfig</code></pre>
+
 <hr />
 <h2 id="1-passwordencoder">1. PasswordEncoder</h2>
 <p>Problem:<br />
 When user registers, we should NOT store raw password in DB.</p>
 <p>Bad:</p>
-<p><pre><code>123456</code></pre></p>
+<pre><code>123456</code></pre>
+
 <p>Good:</p>
-<p><pre><code>$2a$10$asdkjhasdk...</code></pre></p>
+<pre><code>$2a$10$asdkjhasdk...</code></pre>
+
 <p>Need hashing.</p>
 <p>Spring provides:</p>
-<p><pre><code>BCryptPasswordEncoder</code></pre></p>
+<pre><code>BCryptPasswordEncoder</code></pre>
+
 <p>Code:</p>
-<p><pre><code>@Configuration
+<pre><code>@Configuration
 public class SecurityBeansConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>Flow:</p>
-<p><pre><code>raw password
+<pre><code>raw password
 ↓
 PasswordEncoder.encode()
 ↓
-hashed password stored in DB</code></pre></p>
+hashed password stored in DB</code></pre>
+
 <hr />
 <h2 id="2-register-logic">2. Register Logic</h2>
 <p>Register flow:</p>
-<p><pre><code>request
+<pre><code>request
 ↓
 check existing email
 ↓
@@ -136,7 +142,8 @@ hash password
 ↓
 create user
 ↓
-save user</code></pre></p>
+save user</code></pre>
+
 <p>Need:</p>
 <ul>
 <li>UserRepository</li>
@@ -152,18 +159,20 @@ save user</code></pre></p>
 <hr />
 <h2 id="3-login-problem">3. Login Problem</h2>
 <p>User sends:</p>
-<p><pre><code>{
+<pre><code>{
   &quot;email&quot;:&quot;master@gmail.com&quot;,
   &quot;password&quot;:&quot;123456&quot;
-}</code></pre></p>
+}</code></pre>
+
 <p>Goal:</p>
-<p><pre><code>{
+<pre><code>{
   &quot;token&quot;:&quot;eyJ...&quot;
-}</code></pre></p>
+}</code></pre>
+
 <p>Need authentication system.</p>
 <hr />
 <h2 id="login-flow">Login Flow</h2>
-<p><pre><code>POST /auth/login
+<pre><code>POST /auth/login
       ↓
 AuthController
       ↓
@@ -185,58 +194,76 @@ Authenticated
       ↓
 JwtService.generateToken()
       ↓
-Token returned</code></pre></p>
+Token returned</code></pre>
+
 <hr />
 <h2 id="4-customuserdetails">4. CustomUserDetails</h2>
 <p>Spring Security does NOT understand our User entity directly.</p>
 <p>Our User entity:</p>
-<p><pre><code>id
+<pre><code>id
 name
 email
 password
-role</code></pre></p>
+role</code></pre>
+
 <p>But Spring Security expects:</p>
-<p><pre><code>username
+<pre><code>username
 password
-authorities</code></pre></p>
+authorities</code></pre>
+
 <p>So we create adapter class:</p>
-<p><pre><code>CustomUserDetails implements UserDetails</code></pre></p>
+<pre><code>CustomUserDetails implements UserDetails</code></pre>
+
 <p>Purpose:</p>
-<p><pre><code>Convert our User → Spring Security UserDetails</code></pre></p>
+<pre><code>Convert our User → Spring Security UserDetails</code></pre>
+
 <p>Important methods:</p>
-<p><pre><code>getUsername()</code></pre></p>
+<pre><code>getUsername()</code></pre>
+
 <p>Returns:</p>
-<p><pre><code>email</code></pre></p>
+<pre><code>email</code></pre>
+
 <p>because login uses email.</p>
-<p><pre><code>getPassword()</code></pre></p>
+<pre><code>getPassword()</code></pre>
+
 <p>Returns:</p>
-<p><pre><code>hashed password from DB</code></pre></p>
-<p><pre><code>getAuthorities()</code></pre></p>
+<pre><code>hashed password from DB</code></pre>
+
+<pre><code>getAuthorities()</code></pre>
+
 <p>Returns:</p>
-<p><pre><code>ROLE_USER
-ROLE_ADMIN</code></pre></p>
+<pre><code>ROLE_USER
+ROLE_ADMIN</code></pre>
+
 <p>using:</p>
-<p><pre><code>SimpleGrantedAuthority</code></pre></p>
+<pre><code>SimpleGrantedAuthority</code></pre>
+
 <p>Flow:</p>
-<p><pre><code>User entity
+<pre><code>User entity
 ↓
 CustomUserDetails
 ↓
-Spring Security compatible user</code></pre></p>
+Spring Security compatible user</code></pre>
+
 <hr />
 <h2 id="5-customuserdetailsservice">5. CustomUserDetailsService</h2>
 <p>Purpose:</p>
-<p><pre><code>Load user from database</code></pre></p>
+<pre><code>Load user from database</code></pre>
+
 <p>Spring Security asks:</p>
-<p><pre><code>&quot;Given username/email, fetch user&quot;</code></pre></p>
+<pre><code>&quot;Given username/email, fetch user&quot;</code></pre>
+
 <p>We implement:</p>
-<p><pre><code>UserDetailsService</code></pre></p>
+<pre><code>UserDetailsService</code></pre>
+
 <p>Method:</p>
-<p><pre><code>loadUserByUsername(String username)</code></pre></p>
+<pre><code>loadUserByUsername(String username)</code></pre>
+
 <p>In our project:</p>
-<p><pre><code>username = email</code></pre></p>
+<pre><code>username = email</code></pre>
+
 <p>Flow:</p>
-<p><pre><code>email
+<pre><code>email
 ↓
 UserRepository.findByEmail()
 ↓
@@ -244,7 +271,8 @@ User entity
 ↓
 CustomUserDetails
 ↓
-return to Spring Security</code></pre></p>
+return to Spring Security</code></pre>
+
 <p>Important:<br />
 This class does NOT:</p>
 <ul>
@@ -256,35 +284,45 @@ This class does NOT:</p>
 <hr />
 <h2 id="6-authenticationmanager">6. AuthenticationManager</h2>
 <p>Purpose:</p>
-<p><pre><code>Authenticate credentials</code></pre></p>
+<pre><code>Authenticate credentials</code></pre>
+
 <p>We pass:</p>
-<p><pre><code>new UsernamePasswordAuthenticationToken(
+<pre><code>new UsernamePasswordAuthenticationToken(
     email,
     password
-)</code></pre></p>
+)</code></pre>
+
 <p>Important:<br />
 At this stage:</p>
-<p><pre><code>authenticated = false</code></pre></p>
+<pre><code>authenticated = false</code></pre>
+
 <p>This object is only:</p>
-<p><pre><code>credentials container</code></pre></p>
+<pre><code>credentials container</code></pre>
+
 <p>Then:</p>
-<p><pre><code>authenticationManager.authenticate(...)</code></pre></p>
+<pre><code>authenticationManager.authenticate(...)</code></pre>
+
 <p>Spring internally:</p>
-<p><pre><code>loads user
+<pre><code>loads user
 ↓
 compares passwords
 ↓
-returns authenticated object</code></pre></p>
+returns authenticated object</code></pre>
+
 <p>Password comparison:</p>
-<p><pre><code>PasswordEncoder.matches(raw, encoded)</code></pre></p>
+<pre><code>PasswordEncoder.matches(raw, encoded)</code></pre>
+
 <p>If invalid:</p>
-<p><pre><code>BadCredentialsException</code></pre></p>
+<pre><code>BadCredentialsException</code></pre>
+
 <p>If valid:</p>
-<p><pre><code>authenticated Authentication object</code></pre></p>
+<pre><code>authenticated Authentication object</code></pre>
+
 <hr />
 <h2 id="7-jwtservice">7. JwtService</h2>
 <p>Purpose:</p>
-<p><pre><code>Generate and validate JWT</code></pre></p>
+<pre><code>Generate and validate JWT</code></pre>
+
 <p>JWT contains:</p>
 <ul>
 <li>username/email</li>
@@ -293,13 +331,15 @@ returns authenticated object</code></pre></p>
 <li>signature</li>
 </ul>
 <p>JWT structure:</p>
-<p><pre><code>header.payload.signature</code></pre></p>
+<pre><code>header.payload.signature</code></pre>
+
 <p>Flow:</p>
-<p><pre><code>authenticated user
+<pre><code>authenticated user
 ↓
 JwtService.generateToken()
 ↓
-JWT token</code></pre></p>
+JWT token</code></pre>
+
 <p>JwtService responsibilities:</p>
 <ul>
 <li>generateToken()</li>
@@ -315,12 +355,14 @@ JWT token</code></pre></p>
 <hr />
 <h2 id="8-jwt-filter">8. JWT Filter</h2>
 <p>Purpose:</p>
-<p><pre><code>Authenticate future requests using token</code></pre></p>
+<pre><code>Authenticate future requests using token</code></pre>
+
 <p>Request:</p>
-<p><pre><code>GET /tasks
-Authorization: Bearer eyJ...</code></pre></p>
+<pre><code>GET /tasks
+Authorization: Bearer eyJ...</code></pre>
+
 <p>Flow:</p>
-<p><pre><code>JwtAuthFilter
+<pre><code>JwtAuthFilter
 ↓
 Read Authorization header
 ↓
@@ -336,34 +378,43 @@ Create authenticated UsernamePasswordAuthenticationToken
 ↓
 SecurityContextHolder.setAuthentication()
 ↓
-Continue request</code></pre></p>
+Continue request</code></pre>
+
 <p>Important:<br />
 After:</p>
-<p><pre><code>SecurityContextHolder.getContext()
-    .setAuthentication(authToken)</code></pre></p>
+<pre><code>SecurityContextHolder.getContext()
+    .setAuthentication(authToken)</code></pre>
+
 <p>Spring considers request authenticated.</p>
 <hr />
 <pre><code>    # 9. SecurityConfig
 </code></pre>
 <p>Purpose:</p>
-<p><pre><code>Define security rules</code></pre></p>
+<pre><code>Define security rules</code></pre>
+
 <p>Rules:</p>
-<p><pre><code>/auth/** → public
+<pre><code>/auth/** → public
 /tasks/** → authenticated
-/admin/** → ADMIN role</code></pre></p>
+/admin/** → ADMIN role</code></pre>
+
 <p>JWT apps use:</p>
-<p><pre><code>STATELESS session policy</code></pre></p>
+<pre><code>STATELESS session policy</code></pre>
+
 <p>Meaning:</p>
-<p><pre><code>every request must carry JWT</code></pre></p>
+<pre><code>every request must carry JWT</code></pre>
+
 <p>JWT filter added:</p>
-<p><pre><code>.addFilterBefore(jwtAuthFilter,
-    UsernamePasswordAuthenticationFilter.class)</code></pre></p>
+<pre><code>.addFilterBefore(jwtAuthFilter,
+    UsernamePasswordAuthenticationFilter.class)</code></pre>
+
 <p>Meaning:</p>
-<p><pre><code>JWT authentication runs before Spring auth filter</code></pre></p>
+<pre><code>JWT authentication runs before Spring auth filter</code></pre>
+
 <hr />
 <h2 id="10-authentication-vs-authorization">10. Authentication vs Authorization</h2>
 <p>Authentication:</p>
-<p><pre><code>Who are you?</code></pre></p>
+<pre><code>Who are you?</code></pre>
+
 <p>Handled by:</p>
 <ul>
 <li>
@@ -377,7 +428,8 @@ After:</p>
 </li>
 </ul>
 <p>Authorization:</p>
-<p><pre><code>What are you allowed to do?</code></pre></p>
+<pre><code>What are you allowed to do?</code></pre>
+
 <p>Handled by:</p>
 <ul>
 <li>
@@ -391,11 +443,12 @@ After:</p>
 </li>
 </ul>
 <p>Example:</p>
-<p><pre><code>ROLE_ADMIN → access admin routes
-ROLE_USER → denied admin routes</code></pre></p>
+<pre><code>ROLE_ADMIN → access admin routes
+ROLE_USER → denied admin routes</code></pre>
+
 <hr />
 <h2 id="full-protected-request-flow">Full Protected Request Flow</h2>
-<p><pre><code>Client Request
+<pre><code>Client Request
 ↓
 SecurityFilterChain
 ↓
@@ -419,8 +472,9 @@ Repository
 ↓
 Database
 ↓
-Response</code></pre></p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
+Response</code></pre>
+
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
 <nav class="note-nav"><a class="prev" href="/n/spring-boot/theory-2/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/role-based-access-controller/"><span>Next</span>ROLE-Based Access Controller</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#spring-security-jwt-flow-notes">Spring Security + JWT Flow Notes</a><a class="note-link toc-h1" href="#dependency-order">Dependency Order</a><a class="note-link toc-h1" href="#1-passwordencoder">1. PasswordEncoder</a><a class="note-link toc-h1" href="#2-register-logic">2. Register Logic</a><a class="note-link toc-h1" href="#3-login-problem">3. Login Problem</a><a class="note-link toc-h1" href="#login-flow">Login Flow</a><a class="note-link toc-h1" href="#4-customuserdetails">4. CustomUserDetails</a><a class="note-link toc-h1" href="#5-customuserdetailsservice">5. CustomUserDetailsService</a><a class="note-link toc-h1" href="#6-authenticationmanager">6. AuthenticationManager</a><a class="note-link toc-h1" href="#7-jwtservice">7. JwtService</a><a class="note-link toc-h1" href="#8-jwt-filter">8. JWT Filter</a><a class="note-link toc-h1" href="#10-authentication-vs-authorization">10. Authentication vs Authorization</a><a class="note-link toc-h1" href="#full-protected-request-flow">Full Protected Request Flow</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>

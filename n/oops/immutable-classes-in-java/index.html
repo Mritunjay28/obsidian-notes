@@ -32,7 +32,7 @@
 </header>
 <div class="workspace"><main class="document"><h1 class="note-title">Immutable Classes in Java</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
-<p>v## <strong>Why Use Immutable Classes?</strong></p>
+<h2 id="why-use-immutable-classes"><strong>Why Use Immutable Classes?</strong></h2>
 <ol>
 <li><strong>Thread Safety</strong>: Immutable objects are inherently thread-safe Multiple threads can access the same object concurrently without risk of race conditions or data corruption.</li>
 <li><strong>Security &amp; Reliability</strong>: The internal state cannot be accidentally or maliciously tampered with after creation</li>
@@ -54,7 +54,7 @@
 <li><strong>Defensive Copy in Getter</strong>: Create and return a new instance containing the field's current state rather than returning the internal reference pointer.</li>
 </ol>
 <h3 id="deep-copy-code-example"><strong>Deep Copy Code Example</strong></h3>
-<p><pre><code>// Mutable Helper Class
+<pre><code>// Mutable Helper Class
 class College {
     String name;
     String address;
@@ -86,7 +86,8 @@ public final class Student {
         return new College(this.college.name, this.college.address);
     }
 }
-</code></pre></p>
+</code></pre>
+
 <hr />
 <h2 id="6-how-fields-behave-in-immutable-classes"><strong>6. How Fields Behave in Immutable Classes</strong></h2>
 <div class="table-wrap"><table>
@@ -115,7 +116,7 @@ public final class Student {
 </tr>
 </tbody>
 </table></div>
-<nav class="note-nav"><a class="prev" href="/n/oops/strings/"><span>Previous</span>Strings</a><a class="next" href="/n/oops/exception-handling/"><span>Next</span>Exception Handling</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#the-mutable-reference-problem-shallow-copy-issue">The Mutable Reference Problem (Shallow Copy Issue)</a><a class="note-link toc-h2" href="#why-basic-immutability-fails-for-custom-objects">Why Basic Immutability Fails for Custom Objects</a><a class="note-link toc-h3" href="#deep-copy-code-example">Deep Copy Code Example</a><a class="note-link toc-h2" href="#6-how-fields-behave-in-immutable-classes">6. How Fields Behave in Immutable Classes</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/strings/"><span>Previous</span>Strings</a><a class="next" href="/n/oops/exception-handling/"><span>Next</span>Exception Handling</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#why-use-immutable-classes">Why Use Immutable Classes?</a><a class="note-link toc-h2" href="#the-mutable-reference-problem-shallow-copy-issue">The Mutable Reference Problem (Shallow Copy Issue)</a><a class="note-link toc-h2" href="#why-basic-immutability-fails-for-custom-objects">Why Basic Immutability Fails for Custom Objects</a><a class="note-link toc-h3" href="#deep-copy-code-example">Deep Copy Code Example</a><a class="note-link toc-h2" href="#6-how-fields-behave-in-immutable-classes">6. How Fields Behave in Immutable Classes</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

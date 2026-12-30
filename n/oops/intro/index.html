@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Intro</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Intro</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <ol>
 <li>Introduction &amp; Motivation for Multithreading</li>
@@ -46,7 +46,8 @@
 <ol start="2">
 <li>Program vs. Process</li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Process memory</p><p>A process gets a virtual address space. Its physical pages can be shared or absent from RAM, so a fixed private RAM block is a misleading model.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Process memory</p><p>A process gets a virtual address space. Its physical pages can be shared or absent from RAM, so a fixed private RAM block is a misleading model.</p></div>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -105,7 +106,7 @@
 </ul>
 </li>
 </ul>
-<p><pre><code>┌─────────────────────────────────────────────────────────────┐
+<pre><code>┌─────────────────────────────────────────────────────────────┐
 │                       PROCESS (RAM)                         │
 │  ┌───────────────────────────────────────────────────────┐  │
 │  │                        JVM                            │  │
@@ -122,7 +123,8 @@
 │  │  │ └───────┘   └───────┘ │   │ └───────┘   └───────┘ ││  │
 │  │  └───────────────────────┘   └───────────────────────┘│  │
 │  └───────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘</code></pre></p>
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
 <p>Shared vs. Thread-Private Memory</p>
 <ol>
 <li><strong>Shared Among All Threads in a Process:</strong><ul>
@@ -147,7 +149,8 @@
 <p>-<br />
 1. Concurrency vs. Parallelism<br />
 Concurrency (Single-Core Execution via Context Switching)</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Cores and concurrency</p><p>One logical processor can interleave work. A physical core can support multiple hardware threads. Concurrency means overlapping progress and can include parallel work.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Cores and concurrency</p><p>One logical processor can interleave work. A physical core can support multiple hardware threads. Concurrency means overlapping progress and can include parallel work.</p></div>
+
 <ul>
 <li><strong>Simplified model</strong> — One logical processor time-slices runnable threads. A physical core can support multiple hardware threads and issue multiple instructions.</li>
 <li><strong>How Concurrency Works:</strong> The CPU switches between active threads ($Main, T_1, \dots$) in small time slices (e.g., fractions of a second).</li>
@@ -161,7 +164,8 @@ Concurrency (Single-Core Execution via Context Switching)</p>
 </ul>
 <p>Parallelism (Multi-Core Execution / True Parallelism)<br />
 - <strong>Multi-Core Capability:</strong> When a system has multiple cores, each core can execute an independent thread simultaneously.</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Timing assumptions</p><p>Three seconds on two cores is an ideal example for independent CPU work. Scheduling and coordination can increase elapsed time.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Timing assumptions</p><p>Three seconds on two cores is an ideal example for independent CPU work. Scheduling and coordination can increase elapsed time.</p></div>
+
 <ul>
 <li><strong>Idealized parallel execution</strong> — independent tasks may run on separate cores. Scheduling, contention and coordination still cost time.</li>
 <li><strong>Idealized CPU-bound comparison</strong> with independent 3-second tasks and negligible overhead<ul>
@@ -176,7 +180,8 @@ Concurrency (Single-Core Execution via Context Switching)</p>
 <ol start="6">
 <li>Multitasking vs. Multithreading</li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Switching state</p><p>A switch saves execution and scheduling state beyond the PC and stack pointer. Threads of one process generally retain the address space.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Switching state</p><p>A switch saves execution and scheduling state beyond the PC and stack pointer. Threads of one process generally retain the address space.</p></div>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -214,7 +219,7 @@ Concurrency (Single-Core Execution via Context Switching)</p>
 </tbody>
 </table></div>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/input-output-in-java/"><span>Previous</span>Input-Output in Java</a><a class="next" href="/n/oops/thread-lifecycle/"><span>Next</span>Thread LifeCycle</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/input-output-in-java/"><span>Previous</span>Input-Output in Java</a><a class="next" href="/n/oops/thread-lifecycle/"><span>Next</span>Thread LifeCycle</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

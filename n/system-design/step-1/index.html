@@ -30,12 +30,13 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Step 1</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Step 1</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Intermediate › Design Rate Limiter</nav>
 <p>Rate Limiter : In network system it is something we used to control the rate of traffic sent by client or service.<br />
 Whereas In HTTP World it limits the no of client requests allowed to be sent over a specified period . </p>
 <p>Benefit of rate limiter :</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Limits of throttling</p><p>Rate limiting can reduce excess requests. A flood can still exhaust upstream network capacity before application-level limits run.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Limits of throttling</p><p>Rate limiting can reduce excess requests. A flood can still exhaust upstream network capacity before application-level limits run.</p></div>
+
 <ul>
 <li>Mitigate some denial-of-service traffic. Volumetric attacks may still saturate links : blocking excess intentional or unintentional requests .</li>
 <li>Reduce costs : limit request = few servers + more resources for high priority APIs , important if use 3rd party APIs </li>
@@ -71,7 +72,7 @@ Whereas In HTTP World it limits the no of client requests allowed to be sent ove
 - exception handling(informing user)<br />
 - distributed rate limiter (share across multiple servers)</p>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/step-4-follow-up-questions/"><span>Previous</span>Step 4 - Follow up Questions</a><a class="next" href="/n/system-design/step-2/"><span>Next</span>Step 2</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/step-4-follow-up-questions/"><span>Previous</span>Step 4 - Follow up Questions</a><a class="next" href="/n/system-design/step-2/"><span>Next</span>Step 2</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

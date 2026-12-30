@@ -30,16 +30,16 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Step 3 - Design Deep Dive</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Step 3 - Design Deep Dive</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Intermediate › Design News Feed System</nav>
 <p>2 main features we have to make :<br />
     - Feed Publishing <br />
     - News  Feed Retrieval</p>
 <p><img src="/content/06%20System%20Design/01%20System%20Design/03%20System%20Design%20Intermediate/99%20images/Pasted%20image%2020260711121152.png" alt="Pasted image 20260711121152.png" loading="lazy"></p>
-<p><img src="/content/06%20System%20Design/01%20System%20Design/03%20System%20Design%20Intermediate/99%20images/Pasted%20image%2020260711121307.png" alt="Pasted image 20260711121307.png" loading="lazy"><br />
+<p><img src="/content/06%20System%20Design/01%20System%20Design/03%20System%20Design%20Intermediate/99%20images/Pasted%20image%2020260711121307.png" alt="Pasted image 20260711121307.png" loading="lazy"></p>
 <div class="callout callout-note"><p class="callout-title">Added · Fresher review 2026</p><p>Publish with an authenticated principal from the Authorization header over TLS. Commit the post and an outbox record. Workers distribute post IDs to ordinary followers, deduplicating by recipient and post. Pull high-fanout accounts on read to avoid a write spike.</p>
-<p>Merge by descending (created_at, post_id) using a cursor. Recheck visibility after blocks, deletions or privacy changes even on cache hits. Test a duplicate delivery, delayed worker and a post deleted between pages. Measure publish-to-visible lag and retrieval p95 separately.</p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/"><span>Previous</span>Step 2 - Propose High Level Design and Get Agreement</a><a class="next" href="/n/system-design/step-4-follow-up-questions/"><span>Next</span>Step 4 - Follow up Questions</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<p>Merge by descending (created_at, post_id) using a cursor. Recheck visibility after blocks, deletions or privacy changes even on cache hits. Test a duplicate delivery, delayed worker and a post deleted between pages. Measure publish-to-visible lag and retrieval p95 separately.</p></div>
+<nav class="note-nav"><a class="prev" href="/n/system-design/step-2-propose-high-level-design-and-get-agreement/"><span>Previous</span>Step 2 - Propose High Level Design and Get Agreement</a><a class="next" href="/n/system-design/step-4-follow-up-questions/"><span>Next</span>Step 4 - Follow up Questions</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

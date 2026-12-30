@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Database Scaling, Sharding &amp; Justin Bieber Problem</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Database Scaling, Sharding &amp; Justin Bieber Problem</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Basics</nav>
 <p>-&gt; As our service grow , our data grow ,now database will overload , now we have to scale database server .</p>
 <p>Database Scaling : <br />
@@ -55,7 +55,8 @@ We must select Sharding key carefully so that data distributed evenly .<br />
 <p>Celebrity Problem (Justin Bieber Problem) (Hotspot Key Problem)<br />
 1. This problem occur due to Excessive access to a particular shard cause shard overload.<br />
 2. <img src="/content/06%20System%20Design/01%20System%20Design/02%20System%20Design%20Basics/99%20images/Pasted%20image%2020260708091410.png" alt="Pasted image 20260708091410.png" loading="lazy"></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · A single hot key</p><p>Isolating a celebrity protects other shards but leaves the traffic for that celebrity concentrated. Consider caching, replicated reads or splitting the work.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · A single hot key</p><p>Isolating a celebrity protects other shards but leaves the traffic for that celebrity concentrated. Consider caching, replicated reads or splitting the work.</p></div>
+
 <ol start="3">
 <li>Isolating hot users can protect other shards. One hot key may still require replicated reads, caching or partitioning the workload.<br />
    <img src="/content/06%20System%20Design/01%20System%20Design/02%20System%20Design%20Basics/99%20images/Pasted%20image%2020260708091442.png" alt="Pasted image 20260708091442.png" loading="lazy"></li>
@@ -65,7 +66,7 @@ We must select Sharding key carefully so that data distributed evenly .<br />
 </ol>
 <p><img src="/content/06%20System%20Design/01%20System%20Design/02%20System%20Design%20Basics/99%20images/Pasted%20image%2020260708091932.png" alt="Pasted image 20260708091932.png" loading="lazy"><img src="/content/06%20System%20Design/01%20System%20Design/02%20System%20Design%20Basics/99%20images/Pasted%20image%2020260708091953.png" alt="Pasted image 20260708091953.png" loading="lazy"></p>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/logging-metric-automation/"><span>Previous</span>Logging, Metric, Automation</a><a class="next" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/"><span>Next</span>Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/logging-metric-automation/"><span>Previous</span>Logging, Metric, Automation</a><a class="next" href="/n/system-design/normalization-vs-denormalization-in-rdbms-examples-tables-sql-query/"><span>Next</span>Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

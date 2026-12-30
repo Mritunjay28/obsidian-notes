@@ -39,7 +39,7 @@
 - <strong>Execution Logic:</strong> The <code>run()</code> method contains the code and task that the thread should execute.<br />
 - <strong>Instantiation &amp; Starting:</strong> Instantiate the custom class and call its <code>.start()</code> method.</li>
 </ol>
-<p><pre><code>class MyThread extends Thread {
+<pre><code>class MyThread extends Thread {
     @Override
     public void run() {
         System.out.println(&quot;Thread is running&quot;);
@@ -51,14 +51,15 @@ public class Main {
         MyThread t1 = new MyThread();
         t1.start(); // Initiates new thread execution
     }
-}</code></pre></p>
+}</code></pre>
+
 <ol start="2">
 <li><strong>Implementing the <code>Runnable</code> Interface</strong><br />
 - <strong>Mechanism:</strong> Create a class that implements the <code>java.lang.Runnable</code> interface and provides an implementation for the abstract <code>public void run()</code> method.<br />
 - <strong>Underlying Architecture:</strong> The built-in <code>Thread</code> class in Java itself implements the <code>Runnable</code> interface internally.<br />
 - <strong>Instantiation &amp; Starting:</strong> Instantiate your <code>Runnable</code> implementation, pass that instance into the constructor of a <code>Thread</code> object (<code>new Thread(task)</code>), and call <code>.start()</code> on the thread object.</li>
 </ol>
-<p><pre><code>class MyRunnable implements Runnable {
+<pre><code>class MyRunnable implements Runnable {
     @Override
     public void run() {
         System.out.println(&quot;Thread is running&quot;);
@@ -71,17 +72,19 @@ public class Main {
         Thread t1 = new Thread(r1);
         t1.start();
     }
-}</code></pre></p>
+}</code></pre>
+
 <ol start="3">
 <li><strong>Using Lambda Expressions</strong><br />
 - <strong>Functional Interface:</strong> Because <code>Runnable</code> contains only one abstract method (<code>run()</code>), it qualifies as a <strong>functional interface</strong>.<br />
 - <strong>Concise Syntax:</strong> Rather than declaring a separate class or using anonymous inner classes, developers can pass an inline lambda expression directly to the <code>Thread</code> constructor.</li>
 </ol>
-<p><pre><code>Thread t1 = new Thread(() -&gt; {
+<pre><code>Thread t1 = new Thread(() -&gt; {
     System.out.println(&quot;Thread is running via Lambda&quot;);
 });
-t1.start();</code></pre></p>
-<h3 id="2-extending-b27-vs-implementing-b28"><strong>2. Extending <code>Thread</code> vs. Implementing <code>Runnable</code></strong></h3>
+t1.start();</code></pre>
+
+<h3 id="2-extending-thread-vs-implementing-runnable"><strong>2. Extending <code>Thread</code> vs. Implementing <code>Runnable</code></strong></h3>
 <p>Industry best practice consistently favors implementing <code>Runnable</code> over extending <code>Thread</code> for several architectural reasons:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -119,18 +122,19 @@ t1.start();</code></pre></p>
 </tr>
 </tbody>
 </table></div>
-<h3 id="3-internal-mechanics-b39-vs-b40"><strong>3. Internal Mechanics: <code>start()</code> vs. <code>run()</code></strong></h3>
+<h3 id="3-internal-mechanics-start-vs-run"><strong>3. Internal Mechanics: <code>start()</code> vs. <code>run()</code></strong></h3>
 <p>Understanding the boundary between JVM instructions and Operating System scheduling is critical for multithreaded programming.</p>
-<p><pre><code>t1.start()  ──► JVM asks OS to spawn Thread ──► OS assigns Stack &amp;amp; PC ──► Thread executes run() asynchronously
-t1.run()    ──► Normal synchronous method call executed directly on current thread (e.g., main)</code></pre></p>
-<h4 id="what-happens-internally-when-b41-is-called"><strong>What Happens Internally When <code>.start()</code> is Called?</strong></h4>
+<pre><code>t1.start()  ──► JVM asks OS to spawn Thread ──► OS assigns Stack &amp;amp; PC ──► Thread executes run() asynchronously
+t1.run()    ──► Normal synchronous method call executed directly on current thread (e.g., main)</code></pre>
+
+<h4 id="what-happens-internally-when-start-is-called"><strong>What Happens Internally When <code>.start()</code> is Called?</strong></h4>
 <ol>
 <li><strong>OS Request:</strong> The JVM requests the Operating System kernel to create a brand-new native execution thread.</li>
 <li><strong>Memory Allocation:</strong> The OS provisions dedicated resources for the new thread, including its own <strong>private Stack</strong> and a <strong>Program Counter (PC) register</strong>.</li>
 <li><strong>Queue Placement:</strong> The thread is placed into the CPU scheduler queue.</li>
 <li><strong>Asynchronous Execution:</strong> When assigned CPU time, the thread invokes the target <code>run()</code> method concurrently with the caller thread.</li>
 </ol>
-<h4 id="what-happens-if-you-call-b43-directly"><strong>What Happens If You Call <code>.run()</code> Directly?</strong></h4>
+<h4 id="what-happens-if-you-call-run-directly"><strong>What Happens If You Call <code>.run()</code> Directly?</strong></h4>
 <ul>
 <li>Calling <code>t1.run()</code> executes <code>run()</code> as a <strong>standard synchronous method call</strong> on the calling thread (such as the <code>main</code> thread).</li>
 <li>The OS creates no new thread, allocates no independent stack or program counter, and code executes sequentially within the existing thread context.</li>
@@ -149,16 +153,17 @@ t1.run()    ──► Normal synchronous method call executed directly on curren
 </ul>
 <h4 id="why-thread-execution-is-non-deterministic"><strong>Why Thread Execution is Non-Deterministic</strong></h4>
 <p>When multiple threads (e.g., one printing even numbers and another printing odd numbers) are started concurrently, their console output interleaves unpredictably across executions.</p>
-<p><pre><code>Run 1: T1(2) -&gt; T1(4) -&gt; T2(1) -&gt; T2(3) -&gt; T1(6) -&gt; T2(5)
-Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)</code></pre></p>
+<pre><code>Run 1: T1(2) -&gt; T1(4) -&gt; T2(1) -&gt; T2(3) -&gt; T1(6) -&gt; T2(5)
+Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)</code></pre>
+
 <p>This non-determinism stems from several factors outside developer control:<br />
 - <strong>OS CPU Scheduling:</strong> Schedulers employ complex algorithms (e.g., Round Robin, Time-Slicing, Priority Preemption) to assign CPU execution quanta.<br />
 - <strong>Core Availability &amp; Hardware:</strong> The distribution of threads depends on physical CPU cores and active background processes (browser, OS tasks, recording software).<br />
 - <strong>Context Switching:</strong> Threads are repeatedly paused and resumed to share processing resources.<br />
 - <strong>OS Thread Creation Latency:</strong> Minute timing variations occur when the OS allocates thread memory and registers.</p>
-<h3 id="5-java-thread-lifecycle-b56"><strong>5. Java Thread Lifecycle (<code>java.lang.Thread.State</code>)</strong></h3>
+<h3 id="5-java-thread-lifecycle-javalangthreadstate"><strong>5. Java Thread Lifecycle (<code>java.lang.Thread.State</code>)</strong></h3>
 <p>The JVM formalizes a thread's state through the <code>Thread.State</code> enum, encompassing six official lifecycle states.</p>
-<p><pre><code>                     ┌───────────────┐
+<pre><code>                     ┌───────────────┐
                      │      NEW      │
                      └───────┬───────┘
                              │  t.start()
@@ -180,7 +185,8 @@ Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)</code><
                      ┌───────────────┐
                      │  TERMINATED   │
                      └───────────────┘
-</code></pre></p>
+</code></pre>
+
 <h4 id="detailed-breakdown-of-thread-states"><strong>Detailed Breakdown of Thread States</strong></h4>
 <ol>
 <li><strong>NEW</strong><br />
@@ -192,21 +198,24 @@ Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)</code><
 <li><strong>BLOCKED</strong><br />
 - A thread enters this state when attempting to enter a critical section guarded by a monitor lock (such as synchronized blocks or shared objects) that is currently held by another thread.</li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Java BLOCKED</p><p>This state refers to acquiring or reacquiring a monitor. A thread waiting in a native I/O call can still appear RUNNABLE.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Java BLOCKED</p><p>This state refers to acquiring or reacquiring a monitor. A thread waiting in a native I/O call can still appear RUNNABLE.</p></div>
+
 <ul>
 <li>OS I/O waits may appear as Java RUNNABLE. BLOCKED specifically concerns monitor acquisition.</li>
 <li>Execution can resume after the monitor is acquired.<br />
 4. <strong>WAITING</strong></li>
 <li>A thread enters indefinite waiting when explicitly directed to wait for another thread's signal (e.g., calling <code>wait()</code> or parameterless <code>join()</code>).</li>
 </ul>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Waiting and resumption</p><p>A join can finish on target termination. A waiter releases only its target monitor and must reacquire it even after interruption or a spurious wakeup. Recheck the condition.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Waiting and resumption</p><p>A join can finish on target termination. A waiter releases only its target monitor and must reacquire it even after interruption or a spurious wakeup. Recheck the condition.</p></div>
+
 <ul>
 <li>A join can finish when its target terminates. A wait can end on notification, interruption or a spurious wakeup, with monitor reacquisition required.</li>
 <li><strong>Lock Behavior:</strong> Calling <code>wait()</code> releases only the target monitor and reacquires it before returning or throwing InterruptedException. Recheck the condition in a loop.<br />
 5. <strong>TIMED_WAITING</strong></li>
 <li>A thread enters timed waiting when paused for a bounded duration using methods like <code>Thread.sleep(millis)</code>, <code>join(millis)</code>, or <code>wait(timeout)</code></li>
 </ul>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Timeout versus execution</p><p>A timeout makes progress possible. The scheduler and any required monitor reacquisition determine when code actually resumes.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Timeout versus execution</p><p>A timeout makes progress possible. The scheduler and any required monitor reacquisition determine when code actually resumes.</p></div>
+
 <ul>
 <li>Sleep ends on timeout or interruption. A timed join can also end on target completion. A timed wait may return after notification or a spurious wakeup and must reacquire its monitor.</li>
 <li><strong>Lock Behavior:</strong> Calling <code>Thread.sleep()</code> pauses execution <strong>without</strong> releasing any acquired monitor locks<br />
@@ -216,7 +225,7 @@ Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)</code><
 </ul>
 <h3 id="6-programmatic-inspection-of-thread-states"><strong>6. Programmatic Inspection of Thread States</strong></h3>
 <p>Thread states can be monitored at runtime using <code>thread.getState()</code>:</p>
-<p><pre><code>public class LifecycleDemo {
+<pre><code>public class LifecycleDemo {
     public static void main(String[] args) throws InterruptedException {
         Thread t1 = new Thread(() -&gt; {
             try {
@@ -243,9 +252,10 @@ Run 2: T2(1) -&gt; T2(3) -&gt; T2(5) -&gt; T1(2) -&gt; T1(4) -&gt; T2(7)</code><
         System.out.println(&quot;State after completion: &quot; + t1.getState()); 
         // Output: TERMINATED
     }
-}</code></pre></p>
+}</code></pre>
+
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/intro/"><span>Previous</span>Intro</a><a class="next" href="/n/oops/threads-methods/"><span>Next</span>Threads methods</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#approaches-to-creating-threads-in-java">Approaches to Creating Threads in Java</a><a class="note-link toc-h3" href="#2-extending-b27-vs-implementing-b28">2. Extending  B27  vs. Implementing  B28 </a><a class="note-link toc-h3" href="#3-internal-mechanics-b39-vs-b40">3. Internal Mechanics:  B39  vs.  B40 </a><a class="note-link toc-h3" href="#4-thread-identity-and-non-deterministic-execution">4. Thread Identity and Non-Deterministic Execution</a><a class="note-link toc-h3" href="#5-java-thread-lifecycle-b56">5. Java Thread Lifecycle ( B56 )</a><a class="note-link toc-h3" href="#6-programmatic-inspection-of-thread-states">6. Programmatic Inspection of Thread States</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/intro/"><span>Previous</span>Intro</a><a class="next" href="/n/oops/threads-methods/"><span>Next</span>Threads methods</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#approaches-to-creating-threads-in-java">Approaches to Creating Threads in Java</a><a class="note-link toc-h3" href="#2-extending-thread-vs-implementing-runnable">2. Extending Thread vs. Implementing Runnable</a><a class="note-link toc-h3" href="#3-internal-mechanics-start-vs-run">3. Internal Mechanics: start() vs. run()</a><a class="note-link toc-h3" href="#4-thread-identity-and-non-deterministic-execution">4. Thread Identity and Non-Deterministic Execution</a><a class="note-link toc-h3" href="#5-java-thread-lifecycle-javalangthreadstate">5. Java Thread Lifecycle (java.lang.Thread.State)</a><a class="note-link toc-h3" href="#6-programmatic-inspection-of-thread-states">6. Programmatic Inspection of Thread States</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

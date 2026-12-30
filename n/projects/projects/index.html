@@ -179,7 +179,7 @@
 </table></div>
 <p>Only the Repurposer shows the JWT implementation studied here. In the other two projects the access-control questions ask what you would add.</p>
 <h2 id="if-the-interviewer-changes-the-constraint">If the interviewer changes the constraint</h2>
-<p><details class="callout callout-question"><summary class="callout-title">All three applications now have three backend replicas. What changes first?</summary><p><strong>Repurposer</strong> · Coordinate verification keys and current authorization state. Prevent duplicate provider calls across instances.</p>
+<details class="callout callout-question"><summary class="callout-title">All three applications now have three backend replicas. What changes first?</summary><p><strong>Repurposer</strong> · Coordinate verification keys and current authorization state. Prevent duplicate provider calls across instances.</p>
 <p><strong>Shortener</strong> · Local IP budgets multiply. Keep uniqueness and click updates in a shared authority, then address a hot alias.</p>
 <p><strong>Risk Engine</strong> · Concurrent seeders or repeated ingests can duplicate work. Use a coordinated seed operation, unique event IDs and versioned calculations. Check model capacity before adding more callers.</p>
 <p>[!question]- You have one day to improve each project. What do you choose and how do you measure it?<br />
@@ -187,7 +187,8 @@
 <p><strong>Shortener</strong> · Enforce allocation and click invariants under concurrency. Demonstrate one alias winner and the expected count after parallel requests.</p>
 <p><strong>Risk Engine</strong> · Record scorer mode and distinguish completed tests from trigger decisions. Verify both during a simulated NLP outage and a failed stress calculation.</p>
 <p>[!question]- Tell me about a real bug, a trade-off and something you did not build.<br />
-Use a real commit or incident. Give the observed symptom, your first hypothesis, the evidence that changed your mind, the smallest fix and the regression check. Distinguish your contribution from collaborators, libraries and generated code. If your example comes from this review, say “I noticed this during review and would test it by…” instead of claiming a production incident.</p></details></p>
+Use a real commit or incident. Give the observed symptom, your first hypothesis, the evidence that changed your mind, the smallest fix and the regression check. Distinguish your contribution from collaborators, libraries and generated code. If your example comes from this review, say “I noticed this during review and would test it by…” instead of claiming a production incident.</p></details>
+
 <h2 id="practice-log">Practice log</h2>
 <p>Score each attempt yourself using 0–2 points each for accurate behavior, decision reasoning, failure analysis, test design and clarity. A checked box means you could explain the answer unaided. Keep practice records separate from mock scores.</p>
 <div class="table-wrap"><table>

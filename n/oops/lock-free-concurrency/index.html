@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Lock Free Concurrency</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Lock Free Concurrency</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <ol>
 <li>Fundamentals of Lock-Free Concurrency &amp; Atomic Variables</li>
@@ -80,14 +80,13 @@
 <li>Reference assignments like checking <code>if (seat == null) seat = name;</code> suffer from "check-then-act" flaws where multiple threads pass the check simultaneously and overwrite each other.</li>
 </ul>
 </li>
-<li>
-<p><pre><code>AtomicReference&lt;T&gt;  &amp; compareAndSet():</code></pre></p>
-<ul>
-<li>Wraps object references for atomic updates using <code>compareAndSet(expectedValue, newValue)</code>.</li>
-<li>Compares current reference against <code>expectedValue</code>; if equal, updates to <code>newValue</code> and returns <code>true</code>. Otherwise, leaves reference untouched and returns <code>false</code>.</li>
+<li></li>
 </ul>
-</li>
-</ul>
+<pre><code>AtomicReference&lt;T&gt;  &amp; compareAndSet():</code></pre>
+
+<pre><code>- Wraps object references for atomic updates using &lt;code&gt;compareAndSet(expectedValue, newValue)&lt;/code&gt;.
+- Compares current reference against &lt;code&gt;expectedValue&lt;/code&gt;; if equal, updates to &lt;code&gt;newValue&lt;/code&gt; and returns &lt;code&gt;true&lt;/code&gt;. Otherwise, leaves reference untouched and returns &lt;code&gt;false&lt;/code&gt;.
+</code></pre>
 <hr />
 <ol start="4">
 <li>Lock-Free CAS Retry Loop Pattern</li>
@@ -100,7 +99,7 @@
 </li>
 <li><strong>Idiomatic Retry Loop Code Pattern</strong>:</li>
 </ul>
-<p><pre><code>int currentCount, finalCount;
+<pre><code>int currentCount, finalCount;
 while (true) {
     currentCount = totalCount.get(); // Capture expected value
     finalCount = currentCount + 1;  // Compute target value
@@ -108,7 +107,8 @@ while (true) {
         return; // Success, exit loop
     }
     // Conflict detected: retry loop with fresh currentCount
-}</code></pre></p>
+}</code></pre>
+
 <ul>
 <li><strong>Internal Java Implementation</strong>: Higher-level atomic methods like <code>AtomicInteger.incrementAndGet()</code> internally execute this exact CAS retry loops.</li>
 </ul>
@@ -177,8 +177,8 @@ while (true) {
 </ul>
 </li>
 </ul>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/java-locks/"><span>Previous</span>JAVA Locks</a><a class="next" href="/n/oops/executor-framework/"><span>Next</span>Executor Framework</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/oops/java-locks/"><span>Previous</span>JAVA Locks</a><a class="next" href="/n/oops/executor-framework/"><span>Next</span>Executor Framework</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

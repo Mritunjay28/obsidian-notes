@@ -32,7 +32,8 @@
 </header>
 <div class="workspace"><main class="document"><h1 class="note-title">Database practice and learning order</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/dbms/">DBMS</a></nav>
-<p><div class="callout callout-note"><p class="callout-title">Added · Fresher review 2026</p><p><a href="/study-orders/">Learning path</a> · <a href="/coverage/">Review</a></p></div></p>
+<div class="callout callout-note"><p class="callout-title">Added · Fresher review 2026</p><p><a href="/study-orders/">Learning path</a> · <a href="/coverage/">Review</a></p></div>
+
 <h2 id="prerequisite-order">Prerequisite order</h2>
 <ol>
 <li><a href="/n/dbms/lec-1-intro/">LEC-1 INTRO</a> → <a href="/n/dbms/lec-2-dbms-architecture/">LEC-2 DBMS Architecture</a> → <a href="/n/dbms/lec-3-entity-relationship-model/">LEC-3 Entity-Relationship Model</a> → <a href="/n/dbms/lec-4-extended-er-features/">LEC-4 Extended ER Features</a> → <a href="/n/dbms/lec-5-er-diagram-steps/">LEC-5 ER Diagram Steps</a> → <a href="/n/dbms/lec-7-relational-model/">LEC-7 Relational Model</a> → <a href="/n/dbms/lec-8-transformation-of-er-to-relational-model/">LEC-8 Transformation of ER to Relational Model</a>. Model customer, order and order line. Give order line a composite key (order_id, line_no). An order may contain the same product twice.</li>
@@ -42,21 +43,23 @@
 </ol>
 <h2 id="sql-lab-run-in-a-disposable-sqlite-database">SQL lab · run in a disposable SQLite database</h2>
 <p>Predict the result before executing. Every customer must appear, including one with only a cancelled order and one with no orders.</p>
-<p><pre><code>CREATE TABLE customer(id INTEGER PRIMARY KEY);
+<pre><code>CREATE TABLE customer(id INTEGER PRIMARY KEY);
 CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customer(id), state TEXT NOT NULL, amount INTEGER NOT NULL);
 INSERT INTO customer VALUES (1),(2),(3);
 INSERT INTO orders VALUES (10,1,&#x27;paid&#x27;,40),(11,1,&#x27;paid&#x27;,40),(12,2,&#x27;cancelled&#x27;,80);
 SELECT c.id, COUNT(o.id) AS purchases, COALESCE(SUM(o.amount),0) AS total
 FROM customer c LEFT JOIN orders o
   ON o.customer_id=c.id AND o.state=&#x27;paid&#x27;
-GROUP BY c.id ORDER BY c.id;</code></pre></p>
+GROUP BY c.id ORDER BY c.id;</code></pre>
+
 <p>Expected rows (1,2,80), (2,0,0), (3,0,0). Moving the paid filter to WHERE removes both zero rows. COUNT(*) counts the outer placeholder. SUM(DISTINCT amount) loses a real purchase. Pre-aggregate line items before joining to order totals. HAVING filters groups after aggregation.</p>
-<p><pre><code>CREATE INDEX orders_lookup ON orders(customer_id,state,id);
+<pre><code>CREATE INDEX orders_lookup ON orders(customer_id,state,id);
 EXPLAIN QUERY PLAN SELECT id FROM orders
 WHERE customer_id=1 AND state=&#x27;paid&#x27; AND id&gt;10 ORDER BY id LIMIT 10;
 SELECT id, RANK() OVER (ORDER BY amount DESC) AS price_rank,
        ROW_NUMBER() OVER (ORDER BY amount DESC,id) AS position
-FROM orders ORDER BY position;</code></pre></p>
+FROM orders ORDER BY position;</code></pre>
+
 <p>Expect id 11 from the lookup. The equality prefix narrows a range ordered by id. Compare plans without the index on a larger dataset. A small scan can be cheaper. Every extra index consumes storage and adds writes. Ranks 1,2,2 contrast with positions 1,2,3. For pagination with ties use a unique tie-breaker in both cursor and ordering.</p>
 <h2 id="derive-the-schema">Derive the schema</h2>
 <p>For R(student,course,instructor,office), assume course → instructor and instructor → office. Closing {student,course} yields all attributes. Neither alone works and neither can be derived. Split into Enrollment(student,course), Teaching(course,instructor), Instructor(instructor,office). Split office first on instructor, then teaching on course. Each shared determinant identifies one side, so each split is lossless. Both dependencies can be checked locally.</p>

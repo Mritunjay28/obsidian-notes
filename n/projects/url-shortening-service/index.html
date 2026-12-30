@@ -42,107 +42,127 @@
 <ul>
 <li><input type="checkbox" disabled> <strong>01</strong> What does your URL shortener do? <a id="basicu01"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It turns a long link into a short one that is easier to share. Users can choose a custom name, set an expiry time and check how many times the link was used.</p>
-<p><a href="#u01">Follow-up · U01</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It turns a long link into a short one that is easier to share. Users can choose a custom name, set an expiry time and check how many times the link was used.</p>
+<p><a href="#u01">Follow-up · U01</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>02</strong> Can you give me an example of how it works? <a id="basicu02"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Suppose I shorten a long college registration link with the name fest26. The database stores fest26 and the original address together. When someone opens the short link, the browser gets sent to the registration page.</p>
-<p><a href="#u16">Follow-up · U16</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Suppose I shorten a long college registration link with the name fest26. The database stores fest26 and the original address together. When someone opens the short link, the browser gets sent to the registration page.</p>
+<p><a href="#u16">Follow-up · U16</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>03</strong> Why build this when URL shorteners already exist? <a id="basicu03"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">How to frame your answer</summary><p>Explain your actual motivation. A good technical reason to discuss is that a small user-facing feature involves several backend problems, including unique names, redirects, expiry and counting clicks correctly.</p>
-<p><a href="#u04">Follow-up · U04</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">How to frame your answer</summary><p>Explain your actual motivation. A good technical reason to discuss is that a small user-facing feature involves several backend problems, including unique names, redirects, expiry and counting clicks correctly.</p>
+<p><a href="#u04">Follow-up · U04</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>04</strong> Which feature did you personally implement? <a id="basicu04"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">How to frame your answer</summary><p>Choose one change you made and trace it in the code. If you implemented expiry, explain how the browser sends the date, how the service checks it and what happens when somebody opens the link too late.</p>
-<p><a href="#u06">Follow-up · U06</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">How to frame your answer</summary><p>Choose one change you made and trace it in the code. If you implemented expiry, explain how the browser sends the date, how the service checks it and what happens when somebody opens the link too late.</p>
+<p><a href="#u06">Follow-up · U06</a></p></details>
+
 <h3 id="java-and-short-codes">Java and short codes</h3>
 <ul>
 <li><input type="checkbox" disabled> <strong>05</strong> How do you generate a short URL? <a id="basicu05"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The Java generator chooses six random characters from uppercase letters, lowercase letters and digits using SecureRandom. The service checks whether the code is taken, saves the mapping and attaches the code to the public base URL.</p>
-<p><a href="#u07">Follow-up · U07</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The Java generator chooses six random characters from uppercase letters, lowercase letters and digits using SecureRandom. The service checks whether the code is taken, saves the mapping and attaches the code to the public base URL.</p>
+<p><a href="#u07">Follow-up · U07</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>06</strong> What is a custom alias? <a id="basicu06"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It is a short name chosen by the user instead of a generated code. For example, fest26 is easier to remember. The service accepts 3 to 10 characters using letters, digits, underscores and hyphens.</p>
-<p><a href="#u21">Follow-up · U21</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>It is a short name chosen by the user instead of a generated code. For example, fest26 is easier to remember. The service accepts 3 to 10 characters using letters, digits, underscores and hyphens.</p>
+<p><a href="#u21">Follow-up · U21</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>07</strong> Can two different URLs get the same short code? <a id="basicu07"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The generator can pick the same code twice. The service checks for an existing mapping and tries another random code. A unique database constraint is the final safeguard when requests arrive at the same time.</p>
-<p><a href="#u23">Follow-up · U23</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The generator can pick the same code twice. The service checks for an existing mapping and tries another random code. A unique database constraint is the final safeguard when requests arrive at the same time.</p>
+<p><a href="#u23">Follow-up · U23</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>08</strong> If I shorten the same URL twice, will I get the same link? <a id="basicu08"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Usually I get two different random codes. The service checks whether the short code is taken. It does not reuse an earlier code just because the destination matches. That allows separate expiry dates and click counts.</p>
-<p><a href="#u10">Follow-up · U10</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Usually I get two different random codes. The service checks whether the short code is taken. It does not reuse an earlier code just because the destination matches. That allows separate expiry dates and click counts.</p>
+<p><a href="#u10">Follow-up · U10</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>09</strong> Why do you need a database? Can you use a HashMap? <a id="basicu09"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A HashMap would work for a small in-memory demo. Its mappings disappear when the process restarts, and different servers would have different copies. PostgreSQL keeps the mappings available across restarts and can enforce unique codes.</p>
-<p><a href="#u05">Follow-up · U05</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A HashMap would work for a small in-memory demo. Its mappings disappear when the process restarts, and different servers would have different copies. PostgreSQL keeps the mappings available across restarts and can enforce unique codes.</p>
+<p><a href="#u05">Follow-up · U05</a></p></details>
+
 <h3 id="spring-boot-and-rest">Spring Boot and REST</h3>
 <ul>
 <li><input type="checkbox" disabled> <strong>10</strong> Which APIs did you create? <a id="basicu10"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The main operations are POST /api/urls to create a link, GET /{code} to redirect and GET /{code}/stats to read statistics. The reviewed GitHub version also has GET /health for a basic service check.</p>
-<p><a href="#u02">Follow-up · U02</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The main operations are POST /api/urls to create a link, GET /{code} to redirect and GET /{code}/stats to read statistics. The reviewed GitHub version also has GET /health for a basic service check.</p>
+<p><a href="#u02">Follow-up · U02</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>11</strong> Why did you use POST for creating links and GET for opening them? <a id="basicu11"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Creation sends data and creates a saved mapping. Opening a link retrieves the redirect and works through an ordinary browser address. Recording a click is a side effect of serving that request.</p>
-<p><a href="#u18">Follow-up · U18</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Creation sends data and creates a saved mapping. Opening a link retrieves the redirect and works through an ordinary browser address. Recording a click is a side effect of serving that request.</p>
+<p><a href="#u18">Follow-up · U18</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>12</strong> What happens when I click a short link? <a id="basicu12"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Spring extracts the code from the path. The service looks it up, checks expiry and updates the click count. The controller returns a redirect with the destination address. The browser then requests that address.</p>
-<p><a href="#u16">Follow-up · U16</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Spring extracts the code from the path. The service looks it up, checks expiry and updates the click count. The controller returns a redirect with the destination address. The browser then requests that address.</p>
+<p><a href="#u16">Follow-up · U16</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>13</strong> What is a 302 response? Why did you use it? <a id="basicu13"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>302 tells the browser to go to the URL in the Location header temporarily. It fits a link that can expire. If every click must reach the backend, I would also set an explicit cache policy.</p>
-<p><a href="#u17">Follow-up · U17</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>302 tells the browser to go to the URL in the Location header temporarily. It fits a link that can expire. If every click must reach the backend, I would also set an explicit cache policy.</p>
+<p><a href="#u17">Follow-up · U17</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>14</strong> What happens if the link is wrong or expired? <a id="basicu14"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A code that does not exist returns 404. A known code whose expiry time has passed returns 410. The service checks that before incrementing the click count.</p>
-<p><a href="#u19">Follow-up · U19</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>A code that does not exist returns 404. A known code whose expiry time has passed returns 410. The service checks that before incrementing the click count.</p>
+<p><a href="#u19">Follow-up · U19</a></p></details>
+
 <h3 id="database-and-rate-limiting">Database and rate limiting</h3>
 <ul>
 <li><input type="checkbox" disabled> <strong>15</strong> What fields are in your main table? <a id="basicu15"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The <code>url_mapping</code> table stores an internal ID, original URL, unique short code, creation time, optional expiry and click count. The user shares the short code while the database uses the ID as the primary key.</p>
-<p><a href="#u31">Follow-up · U31</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The <code>url_mapping</code> table stores an internal ID, original URL, unique short code, creation time, optional expiry and click count. The user shares the short code while the database uses the ID as the primary key.</p>
+<p><a href="#u31">Follow-up · U31</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>16</strong> How do you count clicks? Does that tell you how many people visited? <a id="basicu16"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Each successful redirect lookup increments the mapping’s counter. One person can click several times, and link previews may make requests too. The count measures redirect activity, not unique visitors.</p>
-<p><a href="#u26">Follow-up · U26</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Each successful redirect lookup increments the mapping’s counter. One person can click several times, and link previews may make requests too. The count measures redirect activity, not unique visitors.</p>
+<p><a href="#u26">Follow-up · U26</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>17</strong> What is rate limiting, and why did you add it? <a id="basicu17"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Rate limiting caps how frequently a client can use an operation. The app limits link creation per IP address to reduce excessive requests. It uses Bucket4j and stores the buckets in memory.</p>
-<p><a href="#u34">Follow-up · U34</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Rate limiting caps how frequently a client can use an operation. The app limits link creation per IP address to reduce excessive requests. It uses Bucket4j and stores the buckets in memory.</p>
+<p><a href="#u34">Follow-up · U34</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>18</strong> What will I see if I create too many links? <a id="basicu18"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Each IP bucket holds ten tokens and refills every two minutes. Each creation request uses one token. When none remain the API returns 429 and a retry delay. The page shows a countdown.</p>
-<p><a href="#u40">Follow-up · U40</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>Each IP bucket holds ten tokens and refills every two minutes. Each creation request uses one token. When none remain the API returns 429 and a retry delay. The page shows a countdown.</p>
+<p><a href="#u40">Follow-up · U40</a></p></details>
+
 <h3 id="testing-and-improvement">Testing and improvement</h3>
 <ul>
 <li><input type="checkbox" disabled> <strong>19</strong> How did you test the redirect feature? <a id="basicu19"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The controller test uses MockMvc with a simulated service result and checks the redirect response. The service test checks that a valid lookup returns the original URL and changes the counter from five to six. A database concurrency test would cover simultaneous clicks.</p>
-<p><a href="#u53">Follow-up · U53</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>The controller test uses MockMvc with a simulated service result and checks the redirect response. The service test checks that a valid lookup returns the original URL and changes the counter from five to six. A database concurrency test would cover simultaneous clicks.</p>
+<p><a href="#u53">Follow-up · U53</a></p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>20</strong> If your link went viral, what would you improve first? <a id="basicu20"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>I would measure lookup time and counter-update time separately. If repeated lookups are slow, cache popular destinations with their expiry. If many updates to one row cause delays, I would consider grouping click updates and explain the delay in stats.</p>
-<p><a href="#u44">Follow-up · U44</a></p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Short answer</summary><p>I would measure lookup time and counter-update time separately. If repeated lookups are slow, cache popular destinations with their expiry. If many updates to one row cause delays, I would consider grouping click updates and explain the delay in stats.</p>
+<p><a href="#u44">Follow-up · U44</a></p></details>
+
 <p><a href="#basic-interview-questions">Repeat the basics</a> · <a href="/n/projects/projects/">Choose another project</a></p>
 <h2 id="detailed-follow-up-questions">Detailed follow-up questions</h2>
 <p>Keep three guarantees separate. One code has one destination, expired links stop redirecting, and the counter has a precise meaning under concurrency.</p>
@@ -162,247 +182,303 @@
 <ul>
 <li><input type="checkbox" disabled> <strong>U01 ★</strong> What did you build, and what is hard beyond generating six characters? <a id="u01"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A client submits a destination, an optional alias and an optional expiry. Spring validates them and stores a code-to-URL mapping in PostgreSQL. A subsequent GET checks the mapping, updates a counter and returns a redirect. The hard parts are unique allocation under contention, enforcing deadlines and keeping analytics from slowing a popular link.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A client submits a destination, an optional alias and an optional expiry. Spring validates them and stores a code-to-URL mapping in PostgreSQL. A subsequent GET checks the mapping, updates a counter and returns a redirect. The hard parts are unique allocation under contention, enforcing deadlines and keeping analytics from slowing a popular link.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U02 ★</strong> Your résumé says 5+ APIs. Name the routes and their response shapes. <a id="u02"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>POST <code>/api/urls</code> returns the original URL, short URL and code. GET <code>/{code}</code> returns 302 and Location. GET <code>/{code}/stats</code> returns the destination, code, creation time and clicks. The GitHub snapshot adds GET <code>/health</code> returning ok. That is three product operations and a health check. Verify any further routes against the version you presented.</p>
-<p><strong>Follow-up</strong> · Custom aliases and expiry are options on create. Counting them again as separate HTTP endpoints would inflate the count.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>POST <code>/api/urls</code> returns the original URL, short URL and code. GET <code>/{code}</code> returns 302 and Location. GET <code>/{code}/stats</code> returns the destination, code, creation time and clicks. The GitHub snapshot adds GET <code>/health</code> returning ok. That is three product operations and a health check. Verify any further routes against the version you presented.</p>
+<p><strong>Follow-up</strong> · Custom aliases and expiry are options on create. Counting them again as separate HTTP endpoints would inflate the count.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U03</strong> What does 100+ shortened URLs measure? <a id="u03"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A creation count differs from unique visitors, successful redirects and peak requests per second. Reconstruct the dated count from successful inserts or a creation event log, identify test traffic and deleted mappings, and state the observation period. Page views are weak evidence for successful writes.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A creation count differs from unique visitors, successful redirects and peak requests per second. Reconstruct the dated count from successful inserts or a creation event log, identify test traffic and deleted mappings, and state the observation period. Page views are weak evidence for successful writes.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U04</strong> How would you defend the expression production-ready? <a id="u04"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Name what was actually deployed and tested. Then show measured availability, p95 redirect latency, error rates, backup restore evidence, safe migrations, abuse handling and a rollback plan if available. Without that evidence describe a deployed project with explicit remaining risks.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Name what was actually deployed and tested. Then show measured availability, p95 redirect latency, error rates, backup restore evidence, safe migrations, abuse handling and a rollback plan if available. Without that evidence describe a deployed project with explicit remaining risks.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U05</strong> Why PostgreSQL for what looks like a key-value lookup? <a id="u05"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Unique aliases, constraints and atomic updates fit a relational store. A key-value cache can accelerate repeated reads later. A managed key-value database would need conditional creates, expiration semantics and an analytics plan. At the demonstrated scale, one primary is easier to operate.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Unique aliases, constraints and atomic updates fit a relational store. A key-value cache can accelerate repeated reads later. A managed key-value database would need conditional creates, expiration semantics and an analytics plan. At the demonstrated scale, one primary is easier to operate.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U06</strong> What would you demonstrate first in two minutes? <a id="u06"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Create an alias, inspect its response, request the alias with redirect following disabled, then retrieve stats. Repeat the alias for a conflict and use a controlled clock for expiry. Annotate the distinction between a successful lookup and a completed visit. Choose a concrete decision you personally made.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Create an alias, inspect its response, request the alias with redirect following disabled, then retrieve stats. Repeat the alias for a conflict and use a controlled clock for expiry. Annotate the distinction between a successful lookup and a completed visit. Choose a concrete decision you personally made.</p></details>
+
 <h2 id="java-hashing-and-probability">Java, hashing and probability</h2>
 <p>Use <a href="/n/oops/collections-internals/">Collections Internals</a> and <span class="unpublished" title="This note is not published on the site yet">Java from buckets to concurrent requests</span> for Java vocabulary. Derive the numbers instead of memorizing them.</p>
 <p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/util/ShortCodeGenerator.java">ShortCodeGenerator.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/RateLimiterService.java">RateLimiterService.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/UrlMappingServiceImpl.java">UrlMappingServiceImpl.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/UrlMappingService.java">UrlMappingService.java</a></p>
 <ul>
 <li><input type="checkbox" disabled> <strong>U07 ★</strong> Is the short code a hash, a Base62 integer or a random string? <a id="u07"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>ShortCodeGenerator draws six independent indexes using SecureRandom into a shuffled alphabet of digits and upper- and lowercase letters. This uses 62 symbols but does not encode a row ID or hash the destination. The table supplies the reverse lookup. The same URL can receive multiple codes.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>ShortCodeGenerator draws six independent indexes using SecureRandom into a shuffled alphabet of digits and upper- and lowercase letters. This uses 62 symbols but does not encode a row ID or hash the destination. The table supplies the reverse lookup. The same URL can receive multiple codes.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U08 ★</strong> How large is the space? At one million allocations is a collision likely? <a id="u08"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Assuming uniform independent draws and case-sensitive storage, N = 62⁶ = 56,800,235,584. With one million distinct occupied codes the next draw hits one with probability about 0.00176%. Across one million raw draws, the expected number of colliding pairs is n(n−1)/(2N) ≈ 8.80. The chance of at least one collision is about 99.985% using the birthday approximation.</p>
-<p><strong>Follow-up</strong> · A high chance of ever retrying and a low cost for the next allocation are compatible. A database constraint still decides uniqueness.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Assuming uniform independent draws and case-sensitive storage, N = 62⁶ = 56,800,235,584. With one million distinct occupied codes the next draw hits one with probability about 0.00176%. Across one million raw draws, the expected number of colliding pairs is n(n−1)/(2N) ≈ 8.80. The chance of at least one collision is about 99.985% using the birthday approximation.</p>
+<p><strong>Follow-up</strong> · A high chance of ever retrying and a low cost for the next allocation are compatible. A database constraint still decides uniqueness.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U09</strong> What changes if the generator uses seven characters? <a id="u09"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Capacity multiplies by 62. For occupied fraction f, the expected tries under uniform draws is 1/(1−f). Today the loop has no attempt limit. Bound retries, monitor conflicts and change generated length before saturation. Preserve old codes and check the ten-character column limit.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Capacity multiplies by 62. For occupied fraction f, the expected tries under uniform draws is 1/(1−f). Today the loop has no attempt limit. Bound retries, monitor conflicts and change generated length before saturation. Preserve old codes and check the ten-character column limit.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U10</strong> Compare an encoded sequence, a truncated hash and random codes. <a id="u10"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A unique sequence encoded bijectively avoids generated collisions in its own namespace but reveals order and needs allocation coordination. A truncated digest is deterministic but collides and complicates multiple expirations for one URL. Random allocation avoids a central sequence and needs conflict handling. Custom aliases can overlap all three schemes.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A unique sequence encoded bijectively avoids generated collisions in its own namespace but reveals order and needs allocation coordination. A truncated digest is deterministic but collides and complicates multiple expirations for one URL. Random allocation avoids a central sequence and needs conflict handling. Custom aliases can overlap all three schemes.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U11</strong> Why use SecureRandom and StringBuilder? Does either guarantee uniqueness? <a id="u11"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>SecureRandom makes draws less predictable. StringBuilder mutates a local character buffer, so construction costs O(L) for length L. The builder is per invocation. The shared generator supplies randomness. Neither prevents collisions. A short public code must never serve as authorization to private data.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>SecureRandom makes draws less predictable. StringBuilder mutates a local character buffer, so construction costs O(L) for length L. The builder is per invocation. The shared generator supplies randomness. Neither prevents collisions. A short public code must never serve as authorization to private data.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U12</strong> What is the difference between a HashMap collision and a short-code collision? <a id="u12"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A hash bucket can hold several unequal keys that equals distinguishes. A short-code collision means the public identifier itself is equal, so two destinations would be ambiguous. A hash table cannot resolve the product decision. Reject or reallocate before returning a mapping.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A hash bucket can hold several unequal keys that equals distinguishes. A short-code collision means the public identifier itself is equal, so two destinations would be ambiguous. A hash table cannot resolve the product decision. Reject or reallocate before returning a mapping.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U13</strong> How would you make random collisions easy to test? <a id="u13"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Extract an injected CodeGenerator interface. Provide a fake yielding occupied, occupied, free. Verify three draws, one successful mapping and the correct response. A second fake always returns an occupied code to test exhaustion after adding a retry limit. Inject Clock for the same reason.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Extract an injected CodeGenerator interface. Provide a fake yielding occupied, occupied, free. Verify three draws, one successful mapping and the correct response. A second fake always returns an occupied code to test exhaustion after adding a retry limit. Inject Clock for the same reason.</p></details>
+
 <h2 id="spring-mvc-and-http">Spring MVC and HTTP</h2>
 <p>Review <a href="/n/spring-boot/exception-handling/">Spring MVC exception handling</a> and the HTTP sections in your CN notes. These questions ask what a client actually observes.</p>
 <p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/controller/UrlShortenerController.java">UrlShortenerController.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/DTO/request/CreateShortUrlRequest.java">CreateShortUrlRequest.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/DTO/response/ShortUrlResponse.java">ShortUrlResponse.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/DTO/response/UrlStatsResponse.java">UrlStatsResponse.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/exceptions/GlobalExceptionHandler.java">GlobalExceptionHandler.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/UrlMappingServiceImpl.java">UrlMappingServiceImpl.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/controller/HealthController.java">HealthController.java</a></p>
 <ul>
 <li><input type="checkbox" disabled> <strong>U14 ★</strong> Trace a create request through MVC. <a id="u14"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The request maps to UrlShortenerController. The matching interceptor can reject it before controller invocation. MVC binds JSON and validates the DTO. UrlMappingServiceImpl parses the destination, selects a custom or generated code, checks time, saves the entity and builds the short URL using app.base-url. The controller returns a DTO with 200 today.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The request maps to UrlShortenerController. The matching interceptor can reject it before controller invocation. MVC binds JSON and validates the DTO. UrlMappingServiceImpl parses the destination, selects a custom or generated code, checks time, saves the entity and builds the short URL using app.base-url. The controller returns a DTO with 200 today.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U15</strong> Would you return 200, 201 or 202? Is create idempotent? <a id="u15"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The existing synchronous endpoint returns 200. A resource-creation contract could use 201 with Location. Use 202 only for accepted work still pending. Repeating an ordinary POST can create two random codes. Add a scoped idempotency key and compare payload fingerprints for safe retries.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The existing synchronous endpoint returns 200. A resource-creation contract could use 201 with Location. Use 202 only for accepted work still pending. Repeating an ordinary POST can create two random codes. Add a scoped idempotency key and compare payload fingerprints for safe retries.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U16 ★</strong> What exactly happens after the browser sees 302? <a id="u16"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Spring sends a Location header with the destination and no destination page body. The browser makes a second request to that host. The shortener does not relay the page. The destination may be down even though the shortener already recorded a click. Inspect the first response separately when debugging.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Spring sends a Location header with the destination and no destination page body. The browser makes a second request to that host. The shortener does not relay the page. The destination may be down even though the shortener already recorded a click. Inspect the first response separately when debugging.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U17</strong> Why 302 over 301, 307 or 308? <a id="u17"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A temporary redirect fits links whose validity may change. 301 and 308 signal permanence. 307 and 308 explicitly preserve the request method. This route uses GET, so method conversion is not the main issue. Set explicit cache policy when every visit or expiry check must reach the service.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A temporary redirect fits links whose validity may change. 301 and 308 signal permanence. 307 and 308 explicitly preserve the request method. This route uses GET, so method conversion is not the main issue. Set explicit cache policy when every visit or expiry check must reach the service.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U18</strong> Can a GET increment a counter and remain safe and idempotent? <a id="u18"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The requested effect is retrieving a redirect. Incidental logging can occur on each request under HTTP semantics. The observable analytics count is still sensitive to retries, bots, previews and prefetch. Never promise unique human visits from this raw count.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The requested effect is retrieving a redirect. Incidental logging can occur on each request under HTTP semantics. The observable analytics count is still sensitive to retries, bots, previews and prefetch. Never promise unique human visits from this raw count.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U19</strong> Which failures map to 400, 404, 409, 410, 429 and 500? <a id="u19"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Invalid input maps to 400, missing code to 404, a known duplicate alias to 409 and an expired redirect to 410. The interceptor writes 429 directly. Unclassified failures reach the generic 500 handler. A database uniqueness violation needs explicit translation to preserve the expected 409 under races.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Invalid input maps to 400, missing code to 404, a known duplicate alias to 409 and an expired redirect to 410. The interceptor writes 429 directly. Unclassified failures reach the generic 500 handler. A database uniqueness violation needs explicit translation to preserve the expected 409 under races.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U20 ★</strong> Why might a successfully created alias never redirect? <a id="u20"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The current GitHub version has a literal GET <code>/health</code> mapping. The alias health matches the validation rule but a literal route is more specific than <code>/{code}</code>. Reserve infrastructure and static names or move public links to <code>/r/{code}</code>. Test creation and actual resolution across proxy and controller boundaries.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The current GitHub version has a literal GET <code>/health</code> mapping. The alias health matches the validation rule but a literal route is more specific than <code>/{code}</code>. Reserve infrastructure and static names or move public links to <code>/r/{code}</code>. Test creation and actual resolution across proxy and controller boundaries.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U21</strong> Where does validation happen, and what can it miss? <a id="u21"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Valid activates NotBlank on originalUrl. Service code uses URI.create followed by toURL and validates a trimmed nonempty custom alias against 3–10 letters, digits, underscore or hyphen. Whitespace-only custom input selects generation. Require an explicit HTTP or HTTPS scheme, valid host, length budget and a policy for self-links.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Valid activates NotBlank on originalUrl. Service code uses URI.create followed by toURL and validates a trimmed nonempty custom alias against 3–10 letters, digits, underscore or hyphen. Whitespace-only custom input selects generation. Require an explicit HTTP or HTTPS scheme, valid host, length budget and a policy for self-links.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U22</strong> How do 404 and 410 interact with reusing an expired alias? <a id="u22"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A known expired row gives 410 on redirect. Stats still looks up the row without an expiry check and existence checks still reserve it. Reassignment could send an old printed link to a new destination. Keep a tombstone or document a deliberate reuse policy and account for cached responses.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A known expired row gives 410 on redirect. Stats still looks up the row without an expiry check and existence checks still reserve it. Reassignment could send an old printed link to a new destination. Keep a tombstone or document a deliberate reuse policy and account for cached responses.</p></details>
+
 <h2 id="postgresql-jpa-and-concurrency">PostgreSQL, JPA and concurrency</h2>
 <p><span class="unpublished" title="This note is not published on the site yet">Scaling the shortener and booking service</span> gives an atomic increment. Here the interview adds expiry, retries and returned rows.</p>
 <p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/entity/UrlMapping.java">UrlMapping.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/repository/UrlMappingrepo.java">UrlMappingrepo.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/UrlMappingServiceImpl.java">UrlMappingServiceImpl.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/exceptions/GlobalExceptionHandler.java">GlobalExceptionHandler.java</a></p>
 <ul>
 <li><input type="checkbox" disabled> <strong>U23 ★</strong> Two callers both see an available alias. What happens next? <a id="u23"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>T1 reads false, T2 reads false, then both attempt an insert. A real unique constraint on short_code permits at most one committed mapping. The entity requests uniqueness. Verify the deployed index. A failed pre-check is already handled, while a late database conflict can reach generic error handling.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>T1 reads false, T2 reads false, then both attempt an insert. A real unique constraint on short_code permits at most one committed mapping. The entity requests uniqueness. Verify the deployed index. A failed pre-check is already handled, while a late database conflict can reach generic error handling.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U24</strong> How should generated and user-selected conflicts differ? <a id="u24"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>For a requested alias return 409 and allow the user to choose. For a generated collision draw another candidate within a bounded retry budget. Use an insert that reports whether it won, such as PostgreSQL ON CONFLICT DO NOTHING RETURNING. Avoid retrying arbitrary database failures as alias collisions.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>For a requested alias return 409 and allow the user to choose. For a generated collision draw another candidate within a bounded retry budget. Use an insert that reports whether it won, such as PostgreSQL ON CONFLICT DO NOTHING RETURNING. Avoid retrying arbitrary database failures as alias collisions.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U25</strong> Why doesn't <code>@Transactional</code> fix the pre-check race by itself? <a id="u25"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>With ordinary read-committed behavior two transactions can both observe absence. A unique constraint enforces the invariant even across instances. A serialization failure at a stricter level requires retrying the transaction. A Java synchronized block would coordinate only calls sharing that monitor.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>With ordinary read-committed behavior two transactions can both observe absence. A unique constraint enforces the invariant even across instances. A serialization failure at a stricter level requires retrying the transaction. A Java synchronized block would coordinate only calls sharing that monitor.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U26 ★</strong> Give a lost-update trace using concrete values. <a id="u26"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Two redirects load 41. Each calculates 42 and saves 42, leaving 42 instead of 43. A thread-safe map for IP buckets is unrelated to this database write. Use a database expression that increments the existing row atomically. Prove it with simultaneous requests and a final database read.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Two redirects load 41. Each calculates 42 and saves 42, leaving 42 instead of 43. A thread-safe map for IP buckets is unrelated to this database write. Use a database expression that increments the existing row atomically. Prove it with simultaneous requests and a final database read.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U27 ★</strong> How can one database statement check expiry, increment and return the destination? <a id="u27"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Update by short_code with an additional predicate requiring no expiry or expiry later than the chosen cutoff. Set click_count = click_count + 1 and RETURNING original_url. If no row is returned, distinguish absent from expired if the contract requires it. A separate lookup can race with cleanup. See the worked SQL exercise.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Update by short_code with an additional predicate requiring no expiry or expiry later than the chosen cutoff. Set click_count = click_count + 1 and RETURNING original_url. If no row is returned, distinguish absent from expired if the contract requires it. A separate lookup can race with cleanup. See the worked SQL exercise.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U28</strong> Compare optimistic locking, pessimistic locking and an atomic increment. <a id="u28"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A version field detects stale saves and requires retries. A row lock serializes a multi-step decision but holds a lock longer. A single conditional update keeps this counter simple. A viral alias still concentrates writes on one row, so consider asynchronous counting if exact immediate stats are unnecessary.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A version field detects stale saves and requires retries. A row lock serializes a multi-step decision but holds a lock longer. A single conditional update keeps this counter simple. A viral alias still concentrates writes on one row, so consider asynchronous counting if exact immediate stats are unnecessary.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U29</strong> What is wrong with only checking <code>isBefore(now)</code>? <a id="u29"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>At exact equality the current checks treat the deadline as still valid. Define the intended half-open interval explicitly. Reject expiry at or before now for creation and accept a redirect only if now is before expiry. Inject a fixed clock and test just before, exactly at and just after the boundary.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>At exact equality the current checks treat the deadline as still valid. Define the intended half-open interval explicitly. Reject expiry at or before now for creation and accept a redirect only if now is before expiry. Inject a fixed clock and test just before, exactly at and just after the boundary.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U30</strong> How do time zones affect expiry and stats? <a id="u30"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The browser converts a locally entered time to an ISO instant. The request and entity use OffsetDateTime for expiry. CreatedAt is LocalDateTime without an offset. Document conversion to UTC, preserve a clear wire format and test equal instants with different offsets and daylight-saving transitions.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The browser converts a locally entered time to an ISO instant. The request and entity use OffsetDateTime for expiry. CreatedAt is LocalDateTime without an offset. Document conversion to UTC, preserve a clear wire format and test equal instants with different offsets and daylight-saving transitions.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U31</strong> What purpose do the entity annotations serve? <a id="u31"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>An identity ID gives an internal key. The public code is unique, non-null and length 10. TEXT holds the destination. CreationTimestamp sets creation time and Builder.Default preserves the initial zero counter when the builder omits it. Verify a migration also protects inserts outside Hibernate.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>An identity ID gives an internal key. The public code is unique, non-null and length 10. TEXT holds the destination. CreationTimestamp sets creation time and Builder.Default preserves the initial zero counter when the builder omits it. Verify a migration also protects inserts outside Hibernate.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U32</strong> Which indexes would you add, and which would you avoid? <a id="u32"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use the unique B-tree on short_code for point lookups and avoid a duplicate index. A cleanup job may justify an expiry index over rows with deadlines. Indexing click_count adds write maintenance on every redirect. Inspect plans, row counts and write latency before adding a leaderboard index.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use the unique B-tree on short_code for point lookups and avoid a duplicate index. A cleanup job may justify an expiry index over rows with deadlines. Indexing click_count adds write maintenance on every redirect. Inspect plans, row counts and write latency before adding a leaderboard index.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U33</strong> Will saving a mapping always issue exactly one INSERT? <a id="u33"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A new entity with a generated ID normally follows persist. A detached existing entity can require merge. Flush timing and identity generation affect SQL timing. The service has no broad transaction around the entire redirect. Inspect SQL and transaction boundaries before claiming a query count or atomic read-modify-write.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A new entity with a generated ID normally follows persist. A detached existing entity can require merge. Flush timing and identity generation affect SQL timing. The service has no broad transaction around the entire redirect. Inspect SQL and transaction boundaries before claiming a query count or atomic read-modify-write.</p></details>
+
 <h2 id="rate-limiting-and-security">Rate limiting and security</h2>
 <p>Connect the rate limiter design notes to the actual path patterns, headers and refill schedule.</p>
 <p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/config/CorsConfig.java">CorsConfig.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/config/RateLimitInterceptor.java">RateLimitInterceptor.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/config/WebMvcConfig.java">WebMvcConfig.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/RateLimiterService.java">RateLimiterService.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/Frontend/script.js">script.js</a></p>
 <ul>
 <li><input type="checkbox" disabled> <strong>U34 ★</strong> Where is the rate limit enforced and which endpoints escape that policy? <a id="u34"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>WebMvcConfig attaches a HandlerInterceptor to <code>/api/urls/**</code>. Its preHandle resolves a bucket, attempts to consume one token and returns false after writing a rejection. The general redirect and stats mappings lie outside this rule. Apply separate policies for creation, reads and abusive bursts.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>WebMvcConfig attaches a HandlerInterceptor to <code>/api/urls/**</code>. Its preHandle resolves a bucket, attempts to consume one token and returns false after writing a rejection. The general redirect and stats mappings lie outside this rule. Apply separate policies for creation, reads and abusive bursts.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U35 ★</strong> How many requests can arrive in two seconds around a refill? <a id="u35"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A bucket starts with capacity ten and gains ten at each two-minute interval up to capacity. If ten tokens remain just before a refill, ten requests can consume them and ten more can succeed just after. This is not a strict rolling-window cap. Test with a fixed time source.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>A bucket starts with capacity ten and gains ten at each two-minute interval up to capacity. If ten tokens remain just before a refill, ten requests can consume them and ten more can succeed just after. This is not a strict rolling-window cap. Test with a fixed time source.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U36</strong> What makes <code>computeIfAbsent</code> useful here? <a id="u36"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>ConcurrentHashMap atomically installs a bucket for an absent IP key, preventing two newly created quotas for the same key in one map. The bucket itself must support concurrent consumption. Keep the mapping function short. This guarantee ends at the JVM boundary.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>ConcurrentHashMap atomically installs a bucket for an absent IP key, preventing two newly created quotas for the same key in one map. The bucket itself must support concurrent consumption. Keep the mapping function short. This guarantee ends at the JVM boundary.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U37</strong> Why might the limiter use more memory every week? <a id="u37"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The map retains keys for previously seen addresses and has no eviction here. Estimate distinct keys times retained bytes using a heap profile. Use bounded idle expiration that preserves active quota semantics. Monitor key count, evictions and throttling. Premature eviction resets a client's budget.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The map retains keys for previously seen addresses and has no eviction here. Estimate distinct keys times retained bytes using a heap profile. Use bounded idle expiration that preserves active quota semantics. Monitor key count, evictions and throttling. Premature eviction resets a client's budget.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U38</strong> How do proxies and shared networks change the meaning of client IP? <a id="u38"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The interceptor takes the first forwarded entry when present and otherwise uses the remote address. Establish a trusted proxy boundary that normalizes forwarding headers. Shared campus networks can make unrelated users consume one budget. Prefer authenticated identity where available and layer broad IP limits for anonymous traffic.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The interceptor takes the first forwarded entry when present and otherwise uses the remote address. Establish a trusted proxy boundary that normalizes forwarding headers. Shared campus networks can make unrelated users consume one budget. Prefer authenticated identity where available and layer broad IP limits for anonymous traffic.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U39 ★</strong> What happens when Render runs three replicas? <a id="u39"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Three independent full buckets can admit up to thirty immediate requests for one client across all replicas. Restarts reset local state. Use a gateway or atomic shared store operation that refills, consumes and expires state together. Decide whether creation should be denied or locally limited if the store is unavailable.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Three independent full buckets can admit up to thirty immediate requests for one client across all replicas. Restarts reset local state. Use a gateway or atomic shared store operation that refills, consumes and expires state together. Decide whether creation should be denied or locally limited if the store is unavailable.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U40</strong> How does the UI know when to retry? <a id="u40"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The response exposes X-Rate-Limit-Remaining on success. On exhaustion the interceptor writes 429 and X-Rate-Limit-Retry-After-Seconds. Integer division rounds down and the UI falls back to 120 for a falsy parsed zero. Round upward, supply standard Retry-After too, and test a subsecond remainder.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The response exposes X-Rate-Limit-Remaining on success. On exhaustion the interceptor writes 429 and X-Rate-Limit-Retry-After-Seconds. Integer division rounds down and the UI falls back to 120 for a falsy parsed zero. Round upward, supply standard Retry-After too, and test a subsecond remainder.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U41</strong> Why can browser JavaScript fail to read a header visible in developer tools? <a id="u41"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Cross-origin JavaScript can access only permitted response headers. CorsConfig exposes both custom limit headers. A same-origin Netlify rewrite changes the browser boundary. Inspect the browser-visible URL and distinguish allowed request headers from exposed response headers.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Cross-origin JavaScript can access only permitted response headers. CorsConfig exposes both custom limit headers. A same-origin Netlify rewrite changes the browser boundary. Inspect the browser-visible URL and distinguish allowed request headers from exposed response headers.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U42</strong> Do public redirects need JWT? What about the stats endpoint? <a id="u42"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Public sharing requires anonymous redirects. The current stats response includes destination and count with no owner check in the controller. If analytics are private, add ownership and protect stats and management operations while preserving public resolution. A guess-resistant code is not proof of identity.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Public sharing requires anonymous redirects. The current stats response includes destination and count with no owner check in the controller. If analytics are private, add ownership and protect stats and management operations while preserving public resolution. A guess-resistant code is not proof of identity.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U43</strong> How would you handle malicious destinations without becoming a crawler? <a id="u43"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Validate schemes and hosts, provide reporting and takedown, apply abuse quotas and evaluate destination reputation. The current redirect returns Location. A future preview fetch would introduce server-side network access, so isolate that component and restrict its network access independently.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Validate schemes and hosts, provide reporting and takedown, apply abuse quotas and evaluate destination reputation. The current redirect returns Location. A future preview fetch would introduce server-side network access, so isolate that component and restrict its network access independently.</p></details>
+
 <h2 id="scaling-caching-and-networking">Scaling, caching and networking</h2>
 <p>Use <a href="/n/system-design/caching/">7. Caching</a>, <a href="/n/system-design/database-replication/">6. Database Replication</a> and <a href="/n/system-design/load-balancer/">5. Load Balancer</a> for the underlying trade-offs.</p>
 <p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/UrlMappingServiceImpl.java">UrlMappingServiceImpl.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/controller/UrlShortenerController.java">UrlShortenerController.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/main/java/com/Project/URL/Shortner/service/RateLimiterService.java">RateLimiterService.java</a></p>
 <ul>
 <li><input type="checkbox" disabled> <strong>U44 ★</strong> Design the read path for a viral alias. <a id="u44"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Cache destination and absolute expiry together. On a hit recheck time. On a miss query the primary or an appropriate replica and populate with bounded TTL. Coalesce misses for hot keys. If every click still synchronously updates one row, that write remains the bottleneck.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Cache destination and absolute expiry together. On a hit recheck time. On a miss query the primary or an appropriate replica and populate with bounded TTL. Coalesce misses for hot keys. If every click still synchronously updates one row, that write remains the bottleneck.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U45</strong> How would you keep analytics when serving redirects from cache? <a id="u45"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Define a counted event at the redirect decision. Emit an event with a stable ID and aggregate by code and time bucket. Deduplicate repeated deliveries before updating totals. Accept a stated delay. A crash between responding and publishing can lose events unless a durable handoff occurs first.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Define a counted event at the redirect decision. Emit an event with a stable ID and aggregate by code and time bucket. Deduplicate repeated deliveries before updating totals. Accept a stated delay. A crash between responding and publishing can lose events unless a durable handoff occurs first.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U46</strong> When would you permit a stale read? <a id="u46"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>An analytics dashboard can tolerate a documented delay. A newly created code read from a lagging replica may look absent and get negatively cached. Retry appropriate misses on the primary or use read-after-write routing. A removed or expired destination needs stricter invalidation.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>An analytics dashboard can tolerate a documented delay. A newly created code read from a lagging replica may look absent and get negatively cached. Retry appropriate misses on the primary or use read-after-write routing. A removed or expired destination needs stricter invalidation.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U47</strong> How would you shard this table? What remains difficult? <a id="u47"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Route by a stable hash of the public code so creation and lookup reach the same authority. Use virtual partitions to ease movement and route custom aliases identically. One viral code still maps to one partition. Spread its reads with caches and scale its analytics separately.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Route by a stable hash of the public code so creation and lookup reach the same authority. Use virtual partitions to ease movement and route custom aliases identically. One viral code still maps to one partition. Spread its reads with caches and scale its analytics separately.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U48</strong> Estimate load for ten million daily redirects and one hundred thousand creates. <a id="u48"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Illustrative averages are about 116 redirects and 1.16 creates per second. At a tenfold peak plan for roughly 1,160 redirects per second. At 500 bytes per new mapping that is 50 MB per day before indexes, replicas and backups. Measure skew, latency and retention before choosing infrastructure.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Illustrative averages are about 116 redirects and 1.16 creates per second. At a tenfold peak plan for roughly 1,160 redirects per second. At 500 bytes per new mapping that is 50 MB per day before indexes, replicas and backups. Measure skew, latency and retention before choosing infrastructure.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U49</strong> Trace a slow click through the network. <a id="u49"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Separate DNS, TCP and TLS setup, proxy routing, application wait, database lookup and update, and time to the first 302. Then measure the destination separately. A slow destination is outside the shortener response time. Compare warm and cold starts and correlate trace IDs.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Separate DNS, TCP and TLS setup, proxy routing, application wait, database lookup and update, and time to the first 302. Then measure the destination separately. A slow destination is outside the shortener response time. Compare warm and cold starts and correlate trace IDs.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U50</strong> What would you do if the database were unavailable? <a id="u50"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Reject new writes clearly. For public links consider a bounded cached response only while its expiry and takedown policy permit it. Decide whether analytics may be delayed or dropped. Recover with bounded retries and monitor backlog. Avoid labeling a storage outage as a permanent 404.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Reject new writes clearly. For public links consider a bounded cached response only while its expiry and takedown policy permit it. Decide whether analytics may be delayed or dropped. Recover with bounded retries and monitor backlog. Avoid labeling a storage outage as a permanent 404.</p></details>
+
 <h2 id="frontend-testing-and-deployment">Frontend, testing and deployment</h2>
 <p>The résumé gives a test count. Use the methods and assertions to show what the suite can establish.</p>
 <p><strong>Code</strong> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/Frontend/script.js">script.js</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/Frontend/_redirects">_redirects</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/test/java/com/Project/URL/Shortner/controller/UrlShortenerControllerTest.java">UrlShortenerControllerTest.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/test/java/com/Project/URL/Shortner/service/UrlMappingServiceImplTest.java">UrlMappingServiceImplTest.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/src/test/java/com/Project/URL/Shortner/UrlShortnerApplicationTests.java">UrlShortnerApplicationTests.java</a> · <a href="https://github.com/Mritunjay28/URL_Shortner/blob/7bffcf91d8403487bb471462b7bf1ebc151a8239/Dockerfile">Dockerfile</a></p>
 <ul>
 <li><input type="checkbox" disabled> <strong>U51 ★</strong> How many tests can you point to? What does each kind isolate? <a id="u51"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>I count seven service tests using Mockito and six controller tests using WebMvcTest and MockMvc, plus a separate context-load test. The service tests stub the repository. The MVC tests substitute the service. Neither proves PostgreSQL locking or live deployment behavior. These are source counts, with execution status unverified.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>I count seven service tests using Mockito and six controller tests using WebMvcTest and MockMvc, plus a separate context-load test. The service tests stub the repository. The MVC tests substitute the service. Neither proves PostgreSQL locking or live deployment behavior. These are source counts, with execution status unverified.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U52</strong> What is the difference between Mock, InjectMocks and MockitoBean? <a id="u52"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Mock creates a test double. InjectMocks constructs the service under test with those doubles. MockitoBean substitutes a dependency in the Spring test context. MockMvc exercises the MVC pipeline without a live port. Verify the interceptor and its dependencies are included when testing limits.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Mock creates a test double. InjectMocks constructs the service under test with those doubles. MockitoBean substitutes a dependency in the Spring test context. MockMvc exercises the MVC pipeline without a live port. Verify the interceptor and its dependencies are included when testing limits.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U53</strong> What does the existing increment test prove, and what would you add? <a id="u53"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The test already starts at 5, checks the in-memory value is 6, verifies save and checks the destination. Add a no-save assertion for the expired path. Then use separate database transactions and read the committed value after two concurrent redirects. A mock cannot establish that both increments survived.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The test already starts at 5, checks the in-memory value is 6, verifies save and checks the destination. Add a no-save assertion for the expired path. Then use separate database transactions and read the committed value after two concurrent redirects. A mock cannot establish that both increments survived.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U54 ★</strong> How would you reproduce the duplicate alias race reliably? <a id="u54"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use two workers, separate transactions and a barrier after both observe absence. Attempt the same alias with different destinations. Require one winner, one documented conflict, one committed row and the winning URL on readback. Run against isolated PostgreSQL and avoid a shared test transaction or timing sleeps.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>Use two workers, separate transactions and a barrier after both observe absence. Attempt the same alias with different destinations. Require one winner, one documented conflict, one committed row and the winning URL on readback. Run against isolated PostgreSQL and avoid a shared test transaction or timing sleeps.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U55</strong> Why is API_BASE empty on a separately hosted frontend? <a id="u55"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The script calls relative paths. Netlify's _redirects rewrites API and catch-all paths to the Render service with a proxy rule. That internal rewrite differs from the 302 returned to a visitor. Verify static assets, stats, route precedence and the externally configured app.base-url.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The script calls relative paths. Netlify's _redirects rewrites API and catch-all paths to the Render service with a proxy rule. That internal rewrite differs from the 302 returned to a visitor. Verify static assets, stats, route precedence and the externally configured app.base-url.</p></details>
+
 <ul>
 <li><input type="checkbox" disabled> <strong>U56</strong> How do you validate a release safely? <a id="u56"></a></li>
 </ul>
-<p><details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The Dockerfile packages with tests skipped. Run tests separately in CI, apply compatible migrations, smoke-test creation, Location, stats, expiry and 429 in staging, and observe errors before increasing traffic. The GitHub health controller returning ok only shows basic responsiveness. Test database readiness separately.</p></details></p>
+<details class="callout callout-answer"><summary class="callout-title">Compare your answer</summary><p>The Dockerfile packages with tests skipped. Run tests separately in CI, apply compatible migrations, smoke-test creation, Location, stats, expiry and 429 in staging, and observe errors before increasing traffic. The GitHub health controller returning ok only shows basic responsiveness. Test database readiness separately.</p></details>
+
 <h2 id="technical-references">Technical references</h2>
 <p><a href="https://www.rfc-editor.org/rfc/rfc9110.html">HTTP semantics</a> · <a href="https://www.postgresql.org/docs/16/sql-insert.html">PostgreSQL conflict handling</a></p>
 <p><a href="/n/projects/project-coverage-and-sources/">PDF and code comparison</a> · <a href="/n/projects/projects/">Choose another project</a></p>

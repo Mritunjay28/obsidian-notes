@@ -30,9 +30,9 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">DB Backed and Role Based Basic Auth</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">DB Backed and Role Based Basic Auth</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 3 Security &amp; Authentication › Basic</nav>
-<p>Entity<br />
+<p>Entity</p>
 <pre><code>package User_Managment.Crud_API.entity;
 
 @Entity
@@ -58,8 +58,8 @@ public class User {
     private String email;
     private int age;
 }
-</code></pre><br />
- DTO — <code>UserDto.java</code><br />
+</code></pre>
+<p>DTO — <code>UserDto.java</code></p>
 <pre><code>package User_Managment.Crud_API.dto;
 
 @Data
@@ -72,16 +72,16 @@ public class UserDto {
     private String email;
     private int age;
 }
-</code></pre><br />
- Repository — <code>UserRepository.java</code></p>
-<p><pre><code>package User_Managment.Crud_API.repository;
+</code></pre>
+<p>Repository — <code>UserRepository.java</code></p>
+<pre><code>package User_Managment.Crud_API.repository;
 
 public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
     Optional&lt;User&gt; findByUsername(String username);
 }
-</code></pre><br />
- Wrapper — <code>CustomUserDetails.java</code></p>
-<p><pre><code>package User_Managment.Crud_API.wrapper;
+</code></pre>
+<p>Wrapper — <code>CustomUserDetails.java</code></p>
+<pre><code>package User_Managment.Crud_API.wrapper;
 
 public class CustomUserDetails implements UserDetails {
     private final User user;
@@ -106,9 +106,9 @@ public class CustomUserDetails implements UserDetails {
     @Override public boolean isCredentialsNonExpired() { return true; }
     @Override public boolean isEnabled() { return true; }
 }
-</code></pre><br />
- Custom Service — <code>CustomUserDetailService.java</code></p>
-<p><pre><code>package User_Managment.Crud_API.service.implementation;
+</code></pre>
+<p>Custom Service — <code>CustomUserDetailService.java</code></p>
+<pre><code>package User_Managment.Crud_API.service.implementation;
 
 @Service
 public class CustomUserDetailService implements UserDetailsService {
@@ -127,9 +127,9 @@ public class CustomUserDetailService implements UserDetailsService {
         return new CustomUserDetails(user);
     }
 }
-</code></pre><br />
- Security Config — <code>SecurityConfig.java</code></p>
-<p><pre><code>package User_Managment.Crud_API.config;
+</code></pre>
+<p>Security Config — <code>SecurityConfig.java</code></p>
+<pre><code>package User_Managment.Crud_API.config;
 
 @Configuration
 @EnableMethodSecurity
@@ -177,9 +177,9 @@ public class SecurityConfig {
         return config.getAuthenticationManager();
     }
 }
-</code></pre><br />
- Controller — <code>UserController.java</code></p>
-<p><pre><code>package User_Managment.Crud_API.controller;
+</code></pre>
+<p>Controller — <code>UserController.java</code></p>
+<pre><code>package User_Managment.Crud_API.controller;
 
 @RestController
 @RequestMapping(&quot;/entry&quot;)
@@ -229,9 +229,10 @@ public class UserController {
         return &quot;Hello ADMIN 🔑 — you have full access.&quot;;
     }
 }
-</code></pre></p>
+</code></pre>
+
 <p>Flow in Get and Post request </p>
-<p>post <br />
+<p>post </p>
 <pre><code>DispatcherServlet 
    ↓
 UserController.createUser()
@@ -243,8 +244,9 @@ UserRepository.save()  →  [INSERT INTO DB]
 Return saved user → UserService → Controller
    ↑
 JSON Response to Postman
-</code></pre></p>
-<p>get<br />
+</code></pre>
+
+<p>get</p>
 <pre><code>DispatcherServlet 
    ↓
 Spring Security FilterChain (check token/auth)
@@ -256,26 +258,28 @@ UserService.getUserById()
 UserRepository.findById()  → [SELECT FROM DB]
    ↑
 Return UserDto → Controller → JSON response
-</code></pre></p>
+</code></pre>
+
 <p>in Security Filter Chain we use .httpBasic(); <br />
 - Spring’s <code>BasicAuthenticationFilter</code> sees this header.<br />
 - Extracts username &amp; password.<br />
 - Calls your custom <code>UserDetailsService</code> to load the user.</p>
 <p>public class CustomUserDetailsService implements UserDetailsService in this we load from Db </p>
-<p><pre><code>   @Override
+<pre><code>   @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userRepository.findByUsername(username)
                    .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;User not found&quot;));
         return new CustomUserDetails(user);
-    }</code></pre></p>
+    }</code></pre>
+
 <p>here we return our <code>CustomUserDetails</code> (which wraps the DB user).<br />
 - The filter checks password:<br />
     <code>passwordEncoder.matches(rawPassword, encodedPasswordFromDB)</code><br />
 - If it matches → Authentication successful → SecurityContext is updated with user info.<br />
 - Request continues to controller.<br />
 - If not → <code>401 Unauthorized</code>.</p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/basic-authentication/"><span>Previous</span>Basic Authentication</a><a class="next" href="/n/spring-boot/role-based-access-control-authorization/"><span>Next</span>Role-Based Access Control (Authorization)</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/basic-authentication/"><span>Previous</span>Basic Authentication</a><a class="next" href="/n/spring-boot/role-based-access-control-authorization/"><span>Next</span>Role-Based Access Control (Authorization)</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

@@ -32,10 +32,11 @@
 </header>
 <div class="workspace"><main class="document"><h1 class="note-title">Enum</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
-<p>Introduction to Java Enums in <strong>Java 5</strong>, an <strong>enum</strong> <strong>(Enumeration)</strong> defines a predefined, fixed set of named constants.<br />
+<p>Introduction to Java Enums in <strong>Java 5</strong>, an <strong>enum</strong> <strong>(Enumeration)</strong> defines a predefined, fixed set of named constants.</p>
 <pre><code>public enum PaymentStatus {
     SUCCESS, FAILED, PENDING;
-}</code></pre></p>
+}</code></pre>
+
 <h3 id="key-advantages"><strong>Key Advantages</strong></h3>
 <ul>
 <li><strong>Compile-Time Type Safety:</strong> A variable declared as <code>PaymentStatus</code> can <strong>only</strong> hold one of the values defined in the enum Passing integers, arbitrary strings, or constants from unrelated enums results in an immediate <strong>compile-time error</strong></li>
@@ -53,11 +54,11 @@
 3. <strong>Risk of Arbitrary Values:</strong></p>
 <h2 id="under-the-hood">Under the Hood</h2>
 <p>an <code>enum</code> is <strong>not a primitive type</strong>; it is a <strong>special class</strong> managed by the compiler[<br />
-When you define:<br />
+When you define:</p>
 <pre><code>enum Direction {
     NORTH, SOUTH, EAST, WEST;
-}</code></pre><br />
-The Java compiler converts it behind the scenes into:<br />
+}</code></pre>
+<p>The Java compiler converts it behind the scenes into:</p>
 <pre><code>public final class Direction extends java.lang.Enum&lt;Direction&gt;{
 
 public static final Direction NORTH = new Direction(); 
@@ -67,7 +68,7 @@ public static final Direction WEST = new Direction();
 
 private Direction() { }
 
-}</code></pre></p>
+}</code></pre>
 <nav class="note-nav"><a class="prev" href="/n/oops/nested-classes/"><span>Previous</span>Nested Classes</a><a class="next" href="/n/oops/memory-management/"><span>Next</span>Memory Management</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#key-advantages">Key Advantages</a><a class="note-link toc-h2" href="#under-the-hood">Under the Hood</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>

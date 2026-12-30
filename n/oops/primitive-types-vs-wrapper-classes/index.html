@@ -136,21 +136,23 @@
 </tbody>
 </table></div>
 <h3 id="feature">Feature :</h3>
-<p>i) Autoboxing and Unboxing : Java <strong>automatically converts</strong> between primitive ↔ wrapper as needed<br />
+<p>i) Autoboxing and Unboxing : Java <strong>automatically converts</strong> between primitive ↔ wrapper as needed</p>
 <pre><code>int x = 5;
 Integer y = x;  // auto-converted to wrapper
 
 Integer z = 100;
-int k = z;  // auto-converted to primitive</code></pre></p>
+int k = z;  // auto-converted to primitive</code></pre>
+
 <p>ii) Java allows declaring integers across four different number systems using specific prefixes</p>
-<p><pre><code>int decimal     = 10;        // Base-10 (Standard) [36]
+<pre><code>int decimal     = 10;        // Base-10 (Standard) [36]
 int binary      = 0b1010;    // Prefix &#x27;0b&#x27; or &#x27;0B&#x27; (Base-2) [37]
 int octal       = 012;       // Prefix &#x27;0&#x27; (Base-8, digits 0-7) [38]
-int hex         = 0xA;       // Prefix &#x27;0x&#x27; or &#x27;0X&#x27; (Base-16, digits 0-9, A-F) [39, 40]</code></pre></p>
+int hex         = 0xA;       // Prefix &#x27;0x&#x27; or &#x27;0X&#x27; (Base-16, digits 0-9, A-F) [39, 40]</code></pre>
+
 <p>iii)  <strong>Underscores in Numeric Literals (</strong> )</p>
 <ul>
 <li>Developers can place underscores inside long numbers to improve readability without affecting execution.</li>
-<li><em>Example</em>: <code>long population = 12_34_56_789L;</code></li>
+<li>_Example: <code>long population = 12_34_56_789L;</code></li>
 </ul>
 <p>iv) Type Conversion in Java <br />
      ├── Implicit Conversion (Widening / Automatic) (<code>byte</code> $\rightarrow$ <code>short</code> $\rightarrow$ <code>int</code> $\rightarrow$ <code>long</code> $\rightarrow$ <code>float</code> $\rightarrow$ <code>double</code>)<br />
@@ -158,7 +160,7 @@ int hex         = 0xA;       // Prefix &#x27;0x&#x27; or &#x27;0X&#x27; (Base-16
      │        └── Truncating Conversion (Floating-point to Integer) <br />
      └── Automatic Type Promotion in Expressions</p>
 <h3 id="wrapper-classes-need">Wrapper classes Need :</h3>
-<p><pre><code>**Collections require objects**, not primitives:
+<pre><code>**Collections require objects**, not primitives:
 List&lt;int&gt; list = new ArrayList&lt;&gt;(); // ❌ Compile Error
 List&lt;Integer&gt; list = new ArrayList&lt;&gt;(); // ✅
 
@@ -169,17 +171,20 @@ int score = null;     // ❌ Error
 
 **Utility methods**:
 int x = Integer.parseInt(&quot;123&quot;);       // String ➝ int
-String s = Double.toString(3.14);      // double ➝ String</code></pre></p>
-<h3 id="the-wrapper-class-integer-cache-trap-b39-to-b40">The Wrapper Class Integer Cache Trap (<code>-128</code> to <code>127</code>)</h3>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Wrapper identity</p><p>The output question is a practice prompt. Equality of boxed references can depend on caching. Compare values with equals when that is the intended test.</p></div></p>
+String s = Double.toString(3.14);      // double ➝ String</code></pre>
+
+<h3 id="the-wrapper-class-integer-cache-trap-128-to-127">The Wrapper Class Integer Cache Trap (<code>-128</code> to <code>127</code>)</h3>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Wrapper identity</p><p>The output question is a practice prompt. Equality of boxed references can depend on caching. Compare values with equals when that is the intended test.</p></div>
+
 <p>^review-fix</p>
 <p>In your Wrapper Classes section, you covered Autoboxing, but try this identity-versus-equality question:</p>
 <p>Java</p>
-<p><pre><code>Integer a = 100, b = 100;
+<pre><code>Integer a = 100, b = 100;
 System.out.println(a == b); // true!
 
 Integer x = 200, y = 200;
-System.out.println(x == y); // false!</code></pre></p>
+System.out.println(x == y); // false!</code></pre>
+
 <ul>
 <li><strong>Why?</strong> Java caches <code>Integer</code> (plus <code>Byte</code>, <code>Short</code>, <code>Long</code>, <code>Character</code>) objects in the range <strong><code>-128</code> to <code>127</code></strong> inside an internal static array (<code>IntegerCache.cache</code>) when autoboxing (<code>Integer.valueOf(int)</code>). Values outside this range allocate a brand-new object on the Heap every time. Always use <code>.equals()</code> to compare Wrapper objects.</li>
 </ul>
@@ -226,7 +231,7 @@ System.out.println(x == y); // false!</code></pre></p>
 </tbody>
 </table></div>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/problem-before-java/"><span>Previous</span>Problem Before JAVA</a><a class="next" href="/n/oops/objects-and-classes/"><span>Next</span>Objects And Classes</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#feature">Feature :</a><a class="note-link toc-h3" href="#wrapper-classes-need">Wrapper classes Need :</a><a class="note-link toc-h3" href="#the-wrapper-class-integer-cache-trap-b39-to-b40">The Wrapper Class Integer Cache Trap ( B39  to  B40 )</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/problem-before-java/"><span>Previous</span>Problem Before JAVA</a><a class="next" href="/n/oops/objects-and-classes/"><span>Next</span>Objects And Classes</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#feature">Feature :</a><a class="note-link toc-h3" href="#wrapper-classes-need">Wrapper classes Need :</a><a class="note-link toc-h3" href="#the-wrapper-class-integer-cache-trap-128-to-127">The Wrapper Class Integer Cache Trap (-128 to 127)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

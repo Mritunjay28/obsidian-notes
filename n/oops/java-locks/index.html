@@ -59,7 +59,8 @@
 </ul>
 </li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Lock fairness</p><p>A fair ReentrantLock favors waiting contenders. Untimed tryLock can barge and the scheduler can delay any thread.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Lock fairness</p><p>A fair ReentrantLock favors waiting contenders. Untimed tryLock can barge and the scheduler can delay any thread.</p></div>
+
 <pre><code>- **Fair Lock** favors long-waiting contenders under contention. Scheduling fairness is separate and untimed tryLock can barge.
 </code></pre>
 <ol start="4">
@@ -80,13 +81,14 @@
 - Uses a <code>long</code> <strong>stamp</strong> (a ticket/token ID) returned upon lock acquisition and passed back during release.</p>
 </li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · StampedLock</p><p>An incompatible reacquisition can self-block. A second lock operation need not always deadlock. Validate an optimistic read before using the result.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · StampedLock</p><p>An incompatible reacquisition can self-block. A second lock operation need not always deadlock. Validate an optimistic read before using the result.</p></div>
+
 <ul>
 <li><strong>Non-reentrant</strong>. Attempting to reacquire an incompatible lock in the same thread can self-block. Optimistic reads must validate their stamp and retry safely.</li>
 <li><strong>Three Modes</strong>:<ol>
 <li><strong>Write Lock</strong>: Exclusive pessimistic lock.</li>
 <li><strong>Read Lock</strong>: Shared pessimistic lock.</li>
-<li><strong>Optimistic Read (</strong><strong>tryOptimisticRead()</strong><strong>)</strong>:<ul>
+<li><strong>Optimistic Read (</strong>tryOptimisticRead()<strong>)</strong>:<ul>
 <li>Returns a stamp without acquiring an actual lock.</li>
 <li>Reads the data, then validates the stamp via <code>lock.validate(stamp)</code>.</li>
 <li>If <code>validate()</code> returns <code>true</code>, no write occurred during the read. If <code>false</code>, falls back to a standard pessimistic Read Lock.</li>
@@ -98,7 +100,8 @@
 <ol start="6">
 <li><code>Semaphore</code></li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Permit accounting</p><p>Semaphore permits have no owner. Pair one release with each successful acquisition to preserve the intended bound. This limits concurrent access, while a rate limit also needs a time policy.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Permit accounting</p><p>Semaphore permits have no owner. Pair one release with each successful acquisition to preserve the intended bound. This limits concurrent access, while a rate limit also needs a time policy.</p></div>
+
 <ul>
 <li>The initial permit count sets the intended concurrency bound. Balanced acquisition and release keep it intact.</li>
 <li><strong>Core Methods</strong>:<ul>
@@ -122,16 +125,17 @@
 </ul>
 </li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Condition signaling</p><p>Signal selects one waiter. SignalAll wakes all waiters. Each must reacquire the lock and check its own predicate.</p></div></p>
-<pre><code>- <code>signal()</code> wakes one waiter, analogous to notify. Recheck the predicate after reacquiring the lock.
-- <code>signalAll()</code> $\rightarrow$ <code>notifyAll()</code>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Condition signaling</p><p>Signal selects one waiter. SignalAll wakes all waiters. Each must reacquire the lock and check its own predicate.</p></div>
+
+<pre><code>- &lt;code&gt;signal()&lt;/code&gt; wakes one waiter, analogous to notify. Recheck the predicate after reacquiring the lock.
+- &lt;code&gt;signalAll()&lt;/code&gt; $\rightarrow$ &lt;code&gt;notifyAll()&lt;/code&gt;
 </code></pre>
 <ul>
 <li><strong>Key Advantage (Multiple Wait-Sets)</strong>: Allows creating multiple distinct <code>Condition</code> instances on a single lock (e.g., <code>notFull</code> and <code>notEmpty</code> queues in a Producer-Consumer buffer). This targets wake-ups precisely to specific thread types and eliminates cross-wakeup issues.</li>
 <li>Must always be invoked within a <code>while</code> loop (Guarded Block) to protect against <strong>spurious wakeups</strong>.</li>
 </ul>
-<h3 id="1-b60"><strong>1. <code>ReentrantLock</code></strong></h3>
-<p><pre><code>import java.util.concurrent.locks.Lock;
+<h3 id="1-reentrantlock"><strong>1. <code>ReentrantLock</code></strong></h3>
+<pre><code>import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class ReentrantLockDemo {
@@ -158,10 +162,11 @@ public class ReentrantLockDemo {
         }
     }
 }
-</code></pre></p>
+</code></pre>
+
 <hr />
-<h3 id="2-b61"><strong>2. <code>ReentrantReadWriteLock</code></strong></h3>
-<p><pre><code>import java.util.concurrent.locks.ReadWriteLock;
+<h3 id="2-reentrantreadwritelock"><strong>2. <code>ReentrantReadWriteLock</code></strong></h3>
+<pre><code>import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public class ReadWriteLockDemo {
@@ -188,10 +193,11 @@ public class ReadWriteLockDemo {
         }
     }
 }
-</code></pre></p>
+</code></pre>
+
 <hr />
-<h3 id="3-b62"><strong>3. <code>StampedLock</code></strong></h3>
-<p><pre><code>import java.util.concurrent.locks.StampedLock;
+<h3 id="3-stampedlock"><strong>3. <code>StampedLock</code></strong></h3>
+<pre><code>import java.util.concurrent.locks.StampedLock;
 
 public class StampedLockDemo {
     private final StampedLock lock = new StampedLock();
@@ -224,11 +230,13 @@ public class StampedLockDemo {
         }
     }
 }
-</code></pre></p>
+</code></pre>
+
 <hr />
-<h3 id="4-b63"><strong>4. <code>Semaphore</code></strong></h3>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Interrupted permit acquisition</p><p>Set <code>acquired</code> only after <code>acquire()</code> returns. If the wait is interrupted, restore the interrupt flag and skip <code>release()</code>. Releasing after a failed acquisition would turn a three-permit limit into four and allow an extra caller through.</p></div></p>
-<p><pre><code>import java.util.concurrent.Semaphore;
+<h3 id="4-semaphore"><strong>4. <code>Semaphore</code></strong></h3>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Interrupted permit acquisition</p><p>Set <code>acquired</code> only after <code>acquire()</code> returns. If the wait is interrupted, restore the interrupt flag and skip <code>release()</code>. Releasing after a failed acquisition would turn a three-permit limit into four and allow an extra caller through.</p></div>
+
+<pre><code>import java.util.concurrent.Semaphore;
 
 public class SemaphoreDemo {
     // Limits concurrent access to a maximum of 3 threads
@@ -247,10 +255,11 @@ public class SemaphoreDemo {
         }
     }
 }
-</code></pre></p>
+</code></pre>
+
 <hr />
-<h3 id="5-b64"><strong>5. <code>Condition</code></strong></h3>
-<p><pre><code>import java.util.concurrent.locks.Condition;
+<h3 id="5-condition"><strong>5. <code>Condition</code></strong></h3>
+<pre><code>import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -294,9 +303,10 @@ public class BoundedBuffer {
             lock.unlock();
         }
     }
-}</code></pre></p>
+}</code></pre>
+
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/inter-thread-communication/"><span>Previous</span>Inter Thread Communication</a><a class="next" href="/n/oops/lock-free-concurrency/"><span>Next</span>Lock Free Concurrency</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-b60">1.  B60 </a><a class="note-link toc-h3" href="#2-b61">2.  B61 </a><a class="note-link toc-h3" href="#3-b62">3.  B62 </a><a class="note-link toc-h3" href="#4-b63">4.  B63 </a><a class="note-link toc-h3" href="#5-b64">5.  B64 </a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/inter-thread-communication/"><span>Previous</span>Inter Thread Communication</a><a class="next" href="/n/oops/lock-free-concurrency/"><span>Next</span>Lock Free Concurrency</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-reentrantlock">1. ReentrantLock</a><a class="note-link toc-h3" href="#2-reentrantreadwritelock">2. ReentrantReadWriteLock</a><a class="note-link toc-h3" href="#3-stampedlock">3. StampedLock</a><a class="note-link toc-h3" href="#4-semaphore">4. Semaphore</a><a class="note-link toc-h3" href="#5-condition">5. Condition</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

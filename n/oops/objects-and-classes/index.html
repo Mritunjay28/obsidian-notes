@@ -51,7 +51,7 @@
 </li>
 </ul>
 <p><img src="/content/01%20OOPs/99%20images/Pasted%20image%2020260114192850.png" alt="Pasted image 20260114192850.png" loading="lazy"></p>
-<p>example -<br />
+<p>example -</p>
 <pre><code>public class java {
   public static void main(String[] args) {  
     // public is an access specifier
@@ -75,7 +75,8 @@ class pen{
 // Getter methods
     public int getId() { return id; }
     public String getName() { return name; }
-}</code></pre></p>
+}</code></pre>
+
 <p>An object mainly consists of: </p>
 <ul>
 <li><strong>State</strong>: It is represented by the attributes of an object. It also reflects the properties of an object.</li>
@@ -83,11 +84,11 @@ class pen{
 <li><strong>Identity</strong>: It is a unique name given to an object that enables it to interact with other objects.<br />
 <img src="/content/01%20OOPs/99%20images/image.png" alt="image.png" loading="lazy"></li>
 </ul>
-<h2 id="fundamental-characteristics-of-the-b1-class">Fundamental Characteristics of the <code>Object</code> Class</h2>
+<h2 id="fundamental-characteristics-of-the-object-class">Fundamental Characteristics of the <code>Object</code> Class</h2>
 <p><strong>Why a Root Class Exists</strong>:<br />
 1. <strong>Common Behavior</strong>: Provides core methods required by all objects in Java.<br />
 2. <strong>Polymorphic Reference Holding</strong>: An <code>Object</code> reference variable can point to an instance of any class in Java (e.g., <code>Object obj = new Student()</code>).</p>
-<h3 id="a-b4-method"><strong>A. <code>toString()</code> Method</strong></h3>
+<h3 id="a-tostring-method"><strong>A. <code>toString()</code> Method</strong></h3>
 <ul>
 <li><strong>Signature</strong>: <code>public String toString()</code></li>
 <li><strong>Purpose</strong>: Returns a string representation of an object[.</li>
@@ -95,7 +96,7 @@ class pen{
 <li><strong>Overriding</strong>: Can be overridden to return meaningful object details (e.g., returning name and age).</li>
 <li><strong>Implicit Invocations</strong>: <code>System.out.println(obj)</code> automatically calls <code>obj.toString()</code> internally.</li>
 </ul>
-<h3 id="b-b10-method"><strong>B. <code>equals(Object obj)</code> Method</strong></h3>
+<h3 id="b-equalsobject-obj-method"><strong>B. <code>equals(Object obj)</code> Method</strong></h3>
 <ul>
 <li><strong>Signature</strong>: <code>public boolean equals(Object obj)</code>[</li>
 <li><strong>Purpose</strong>: Compares two objects for equality.</li>
@@ -109,7 +110,7 @@ class pen{
 </ol>
 </li>
 </ul>
-<h3 id="c-b24-method"><strong>C. <code>hashCode()</code> Method</strong></h3>
+<h3 id="c-hashcode-method"><strong>C. <code>hashCode()</code> Method</strong></h3>
 <ul>
 <li><strong>Signature</strong>: <code>public int hashCode()</code></li>
 <li><strong>Purpose</strong>: Generates an integer value (hash code) representing an object. It is used heavily in hash-based collections (<code>HashMap</code>, <code>HashSet</code>, <code>Hashtable</code>).</li>
@@ -120,12 +121,12 @@ class pen{
 </li>
 <li><strong>Requirement to Override Both</strong>: Overriding <code>equals()</code> without overriding <code>hashCode()</code> breaks the contract and causes subtle bugs in hash-based collections.</li>
 <li><strong>Standard Overriding Options</strong>:<ul>
-<li>Using `java.util.Objects.hash(field1, field2).</li>
+<li>Using java.util.Objects.hash(field1, field2).</li>
 <li>Manual calculation using non-zero initial prime multipliers (such as <code>17</code> and <code>31</code>) to ensure unique distribution[.</li>
 </ul>
 </li>
 </ul>
-<h3 id="d-b33-method"><strong>D. <code>getClass()</code> Method</strong></h3>
+<h3 id="d-getclass-method"><strong>D. <code>getClass()</code> Method</strong></h3>
 <ul>
 <li><strong>Signature</strong>: <code>public final Class getClass()</code></li>
 <li><strong>Key Constraint</strong>: Declared as <code>final</code>, meaning it <strong>cannot</strong> be overridden by child classes</li>
@@ -136,7 +137,7 @@ class pen{
 </ul>
 </li>
 </ul>
-<h2 id="e-object-cloning-b40-method"><strong>E. Object Cloning: <code>clone()</code> Method</strong></h2>
+<h2 id="e-object-cloning-clone-method"><strong>E. Object Cloning: <code>clone()</code> Method</strong></h2>
 <ul>
 <li><strong>Signature</strong>: <code>protected Object clone() throws CloneNotSupportedException</code></li>
 <li><strong>Purpose</strong>: Creates and returns a copy of an existing object in heap memory.</li>
@@ -148,7 +149,7 @@ class pen{
 <li><strong>Marker Interface Concept</strong>: <code>Cloneable</code> is an empty interface containing no methods. It acts as a <strong>marker interface</strong> to flag permission for Java's runtime to allow cloning</li>
 <li><strong>Copy Type</strong>: The default implementation in <code>Object</code> performs a <strong>shallow copy</strong>. For a deep copy, <code>clone()</code> must be custom-overridden</li>
 </ul>
-<nav class="note-nav"><a class="prev" href="/n/oops/primitive-types-vs-wrapper-classes/"><span>Previous</span>Primitive types vs Wrapper classes</a><a class="next" href="/n/oops/constructors/"><span>Next</span>Constructors</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#fundamental-characteristics-of-the-b1-class">Fundamental Characteristics of the  B1  Class</a><a class="note-link toc-h3" href="#a-b4-method">A.  B4  Method</a><a class="note-link toc-h3" href="#b-b10-method">B.  B10  Method</a><a class="note-link toc-h3" href="#c-b24-method">C.  B24  Method</a><a class="note-link toc-h3" href="#d-b33-method">D.  B33  Method</a><a class="note-link toc-h2" href="#e-object-cloning-b40-method">E. Object Cloning:  B40  Method</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/primitive-types-vs-wrapper-classes/"><span>Previous</span>Primitive types vs Wrapper classes</a><a class="next" href="/n/oops/constructors/"><span>Next</span>Constructors</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#fundamental-characteristics-of-the-object-class">Fundamental Characteristics of the Object Class</a><a class="note-link toc-h3" href="#a-tostring-method">A. toString() Method</a><a class="note-link toc-h3" href="#b-equalsobject-obj-method">B. equals(Object obj) Method</a><a class="note-link toc-h3" href="#c-hashcode-method">C. hashCode() Method</a><a class="note-link toc-h3" href="#d-getclass-method">D. getClass() Method</a><a class="note-link toc-h2" href="#e-object-cloning-clone-method">E. Object Cloning: clone() Method</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

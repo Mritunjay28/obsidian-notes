@@ -112,7 +112,7 @@
 <ol>
 <li><a href="https://leetcode.com/problems/burst-balloons/">Burst Balloons (LC 312)</a> — Reverse interval thinking: iterate over the last item processed in range [L...R].</li>
 <li><a href="https://leetcode.com/problems/minimum-cost-to-cut-a-stick/">Minimum Cost to Cut a Stick (LC 1547)</a> — Interval boundary sorting + O(M^3) partition DP.</li>
-<li><a href="https://leetcode.com/problems/strange-printer/">Strange Printer (LC 664)</a> — Character-merging interval DP (s[i] == s[k] optimization).</li>
+<li><a href="https://leetcode.com/problems/strange-printer/">Strange Printer (LC 664)</a> — Character-merging interval DP (s[i]  s[k] optimization).</li>
 <li><a href="https://leetcode.com/problems/minimum-cost-to-merge-stones/">Minimum Cost to Merge Stones (LC 1000)</a> — K-way pile merging with prefix sums and modulo length feasibility checks.</li>
 <li><a href="https://leetcode.com/problems/split-array-largest-sum/">Split Array Largest Sum (LC 410)</a> — Compare O(N^2 * K) Partition DP against O(N log(∑)) Binary Search on Answer.</li>
 <li><a href="https://leetcode.com/problems/number-of-ways-to-rearrange-sticks-with-k-sticks-visible/">Number of Ways to Rearrange Sticks With K Sticks Visible (LC 1866)</a> — Insertion DP (placing the shortest stick first into growing permutations).</li>
@@ -125,7 +125,7 @@
 <li><a href="https://leetcode.com/problems/minimum-cost-to-connect-two-groups-of-points/">Minimum Cost to Connect Two Groups of Points (LC 1595)</a> — Bipartite matching with bitmask state.</li>
 <li><a href="https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/">Number of Ways to Wear Different Hats to Each Other (LC 1434)</a> — Axis Swapping: Iterate over 40 hats and bitmask the 10 people (2^10 vs. 2^40).</li>
 <li><a href="https://cses.fi/problemset/task/1653">Elevator Rides (CSES)</a> — Storing a tuple (min_rides, min_last_weight) inside dp[mask] to eliminate a state dimension.</li>
-<li><a href="https://leetcode.com/problems/maximum-students-taking-exam/">Maximum Students Taking Exam (LC 1349)</a> — Broken profile / row-by-row bitmask validation ((mask &amp; (mask &gt;&gt; 1)) == 0).</li>
+<li><a href="https://leetcode.com/problems/maximum-students-taking-exam/">Maximum Students Taking Exam (LC 1349)</a> — Broken profile / row-by-row bitmask validation ((mask &amp; (mask &gt;&gt; 1))  0).</li>
 <li><a href="https://leetcode.com/problems/fair-distribution-of-cookies/">Fair Distribution of Cookies (LC 2305)</a> — O(3^N) Submask Enumeration: <code>for (int sub = mask; sub &gt; 0; sub = (sub - 1) &amp; mask)</code>.</li>
 <li><a href="https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-subsequences/">Maximum Product of the Length of Two Palindromic Subsequences (LC 2002)</a> — Disjoint bitmask enumeration (mask and ((1 &lt;&lt; N) - 1) ^ mask).</li>
 <li><a href="https://codeforces.com/problemset/problem/165/E">Compatible Numbers (Codeforces 165E)</a> — SOS (Sum Over Subsets) DP in O(N · 2^N) when N=20 and O(3^N) TLEs.</li>

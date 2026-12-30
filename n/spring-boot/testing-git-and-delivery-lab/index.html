@@ -32,10 +32,11 @@
 </header>
 <div class="workspace"><main class="document"><h1 class="note-title">Testing Git and delivery lab</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a></nav>
-<p><div class="callout callout-note"><p class="callout-title"><mark>Added</mark> · Fresher review 2026</p><p><a href="/study-orders/">Learning path</a> · <a href="/coverage/">Review</a></p></div></p>
+<div class="callout callout-note"><p class="callout-title"><mark>Added</mark> · Fresher review 2026</p><p><a href="/study-orders/">Learning path</a> · <a href="/coverage/">Review</a></p></div>
+
 <h2 id="test-the-same-feature-at-four-levels">Test the same feature at four levels</h2>
 <p>Use <a href="/n/spring-boot/api-contract-and-persistence-lab/">API contract and persistence lab</a> as the specification. The following JUnit Jupiter and Mockito example assumes an injected SlotRepository and ReservationService. Adapt the names to the practice application.</p>
-<p><pre><code>@ExtendWith(MockitoExtension.class)
+<pre><code>@ExtendWith(MockitoExtension.class)
 class ReservationServiceTest {
     @Mock SlotRepository slots;
     @Mock ReservationRepository reservations;
@@ -46,7 +47,8 @@ class ReservationServiceTest {
         assertThrows(SoldOut.class, () -&gt; service.reserve(42L, 7L, &quot;req-1&quot;));
         verify(reservations, never()).save(any());
     }
-}</code></pre></p>
+}</code></pre>
+
 <ol>
 <li>Unit test the successful reservation, missing slot, sold out and retry separately. A mocked decrement checks branching only. Prefer state assertions over verifying incidental internal calls.</li>
 <li>MVC slice with MockMvc and the actual security rules. Send malformed JSON and missing fields with a valid identity and CSRF token if required. Expect 400. Repeat without authentication, with another user's ID and with the owner. Test the response omits internal fields. A 403 from the filter chain can mask a validation test.</li>

@@ -33,16 +33,19 @@
 <div class="workspace"><main class="document"><h1 class="note-title">ROLE-Based Access Controller</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 3 Security &amp; Authentication › JWT</nav>
 <p>No need to send</p>
-<p><pre><code>GET /users/5</code></pre></p>
+<pre><code>GET /users/5</code></pre>
+
 <p>Instead</p>
-<p><pre><code>GET /users/me</code></pre></p>
+<pre><code>GET /users/me</code></pre>
+
 <h2 id="step-1">Step 1</h2>
 <p>JWT Filter already does</p>
-<p><pre><code>SecurityContextHolder.getContext().setAuthentication(authenticationToken);</code></pre></p>
+<pre><code>SecurityContextHolder.getContext().setAuthentication(authenticationToken);</code></pre>
+
 <p>After this line, Spring already knows who the user is.</p>
 <h2 id="step-2">Step 2</h2>
 <p>Create a helper method</p>
-<p><pre><code>@Service
+<pre><code>@Service
 @RequiredArgsConstructor
 public class UserService {    
 private final UserRepository userRepository;    
@@ -50,12 +53,13 @@ private final UserRepository userRepository;
 public User getLoggedInUser() {        
 String email = SecurityContextHolder.getContext().getAuthentication().getName();       
  return userRepository.findByEmail(email)
-		 .orElseThrow(() -&gt; new RuntimeException(&quot;User not found&quot;));
+         .orElseThrow(() -&gt; new RuntimeException(&quot;User not found&quot;));
 }
-}</code></pre></p>
+}</code></pre>
+
 <h2 id="step-3">Step 3</h2>
 <p>Use it</p>
-<p><pre><code>@RestController
+<pre><code>@RestController
 @RequiredArgsConstructor
 public class UserController {    
 private final UserService userService;    
@@ -65,9 +69,11 @@ public User profile() {
 return userService.getLoggedInUser();    
 }
 
-}</code></pre></p>
+}</code></pre>
+
 <p>Now</p>
-<p><pre><code>GET /profile</code></pre></p>
+<pre><code>GET /profile</code></pre>
+
 <p>returns only the logged-in user's data.</p>
 <nav class="note-nav"><a class="prev" href="/n/spring-boot/jwt-implementation/"><span>Previous</span>JWT Implementation</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#step-1">Step 1</a><a class="note-link toc-h1" href="#step-2">Step 2</a><a class="note-link toc-h1" href="#step-3">Step 3</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"

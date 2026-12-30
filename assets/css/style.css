@@ -444,3 +444,10 @@ details.callout[open] > summary::before { content: "\25be "; }
 .register-list li { display: block; }
 .register-progress { text-align: center; }
 .coverage-table th, .coverage-table td { font-size: 14px; }
+
+/* Notes with no headings: no panel, same centred column */
+.workspace.no-toc { grid-template-columns: minmax(0, var(--doc-w, 820px)); }
+.workspace.no-toc .document { padding-top: 44px; }
+
+/* card blurb */
+a.card .blurb { display: block; margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #8f8f8f; }

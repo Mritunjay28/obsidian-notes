@@ -30,22 +30,24 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Single Server Setup</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Single Server Setup</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Basics</nav>
 <p>When we search for a website we type their domain in Browser</p>
 <p><strong>Domain</strong> : www.leetcode.com </p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Hostname and address</p><p>DNS can return multiple addresses. Routing uses addresses while the hostname still matters for certificate checks and HTTP host selection.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Hostname and address</p><p>DNS can return multiple addresses. Routing uses addresses while the hostname still matters for certificate checks and HTTP host selection.</p></div>
+
 <p>^review-fix</p>
 <p>Routing uses addresses. A client can resolve a hostname to one or more IPv4 or IPv6 addresses. The hostname remains important for TLS and HTTP routing.</p>
 <p>To convert Domain to IP Address We need <strong>DNS(Domain Name System)</strong> Generally Provided 3rd Party Service Provider </p>
 <p><img src="/content/06%20System%20Design/01%20System%20Design/02%20System%20Design%20Basics/99%20images/Pasted%20image%2020260706160112.png" alt="Pasted image 20260706160112.png" loading="lazy"></p>
 <p>Traffic : No of Request made to Website ,  Occur from Web applications , Mobile apps</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Web application components</p><p>A web page can be served statically or produced by several client and server technologies. There is no fixed two-language requirement.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Web application components</p><p>A web page can be served statically or produced by several client and server technologies. There is no fixed two-language requirement.</p></div>
+
 <p>Web applications may combine server code such as Java with client HTML, CSS and JavaScript. Static content can also be served directly.</p>
 <p>Mobile Apps : HTTP Protocol is used to call Server and get API response in JSON </p>
 <p><mark>BUT WITH GROWTH OF TRAFFIC , 1 SERVER IS NOT ENOUGH</mark></p>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/notes/"><span>Previous</span>Notes</a><a class="next" href="/n/system-design/database-multiple-servers/"><span>Next</span>Database &amp; Multiple Servers</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/notes/"><span>Previous</span>Notes</a><a class="next" href="/n/system-design/database-multiple-servers/"><span>Next</span>Database &amp; Multiple Servers</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

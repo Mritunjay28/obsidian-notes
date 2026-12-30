@@ -35,7 +35,7 @@
 <h3 id="functional-interface-fundamentals-lambda-mechanics"><strong>Functional Interface Fundamentals &amp; Lambda Mechanics</strong></h3>
 <h4 id="a-definition-constraints"><strong>A. Definition &amp; Constraints</strong></h4>
 <ul>
-<li>A <strong>Functional Interface</strong> is an interface that contains **exactly one abstract method (SAM - Single Abstract Method)</li>
+<li>A <strong>Functional Interface</strong> is an interface that contains exactly one abstract method (SAM - Single Abstract Method)</li>
 <li>It may contain any number of <code>default</code> or <code>static</code> methods because those provide concrete implementations[</li>
 <li><strong>The</strong> <strong>@FunctionalInterface</strong> <strong>Annotation</strong>: An optional compiler-level annotation that ensures compile-time safety by throwing an error if a developer attempts to add a second abstract method</li>
 </ul>
@@ -45,19 +45,19 @@
 </ul>
 <h4 id="c-lambda-expression-syntax-variants"><strong>C. Lambda Expression Syntax Variants</strong></h4>
 <p>The general form is <code>(parameters) -&gt;; expression</code> (where <code>-&gt;;</code> represents "maps to" or "gives"):<br />
-1. <strong>Multiple Parameters</strong>: `(a, b) -&gt;; a + b<br />
+1. <strong>Multiple Parameters</strong>: (a, b) -&gt;; a + b<br />
 2. <strong>Single Parameter</strong>: <code>x -&gt;; x * x</code> (parentheses around the parameter are optional)<br />
 3. <strong>Zero Parameters</strong>: <code>() -&gt;; System.out.println(&quot;Hello&quot;)</code> (empty parentheses required)<br />
 4. <strong>Multi-line Block</strong>: <code>(a, b) -&gt;; { int sum = a + b; return sum; }</code> (curly braces and an explicit <code>return</code> keyword are mandatory when spanning multiple lines)</p>
 <h4 id="d-target-typing-context-deduction"><strong>D. Target Typing &amp; Context Deduction</strong></h4>
 <ul>
-<li>The Java compiler resolves variable types in lambdas automatically through <strong>target typing</strong> By inspecting the context (e.g., recognizing that <code>Collections.sort</code> on a `List.</li>
+<li>The Java compiler resolves variable types in lambdas automatically through <strong>target typing</strong> By inspecting the context (e.g., recognizing that <code>Collections.sort</code> on a List.</li>
 </ul>
-<h2 id="method-references-b14"># Method References (<code>::</code>)</h2>
+<h2 id="method-references">Method References (<code>::</code>)</h2>
 <p>A. Core Concept<br />
 - A <strong>Method Reference</strong> is an ultra-compact shorthand for a lambda expression that does nothing other than pass its arguments directly through to an existing method.<br />
 - Instead of writing <code>x -&gt; System.out.println(x)</code>, the pass-through can be written as <code>System.out::println</code>.<br />
-- <em>Constraint</em>: If any modification or custom calculation occurs on the parameter (e.g., <code>x -&gt; x + 5</code> or <code>s -&gt; s.toUpperCase() + &quot;!&quot;</code>), a method reference <strong>cannot</strong> be used<br />
+- _Constraint: If any modification or custom calculation occurs on the parameter (e.g., <code>x -&gt; x + 5</code> or <code>s -&gt; s.toUpperCase() + &quot;!&quot;</code>), a method reference <strong>cannot</strong> be used<br />
 B. The Four Types of Method References</p>
 <div class="table-wrap"><table>
 <thead>
@@ -101,34 +101,36 @@ B. The Four Types of Method References</p>
 <ul>
 <li><strong>andThen</strong> <strong>(Left-to-Right Execution)</strong>:<ul>
 <li>Syntax: <code>f1.andThen(f2)</code> executes <code>f1</code> first, then feeds its result into <code>f2</code> (equivalent to $f_2(f_1(x))$).</li>
-<li><em>Type Matching Rule</em>: The output type of the first function must match the input type of the second function $$\text{Function}\langle T, R\rangle.\text{andThen}(\text{Function}\langle R, V\rangle) \implies \text{Function}\langle T, V\rangle$$</li>
+<li>_Type Matching Rule: The output type of the first function must match the input type of the second function $$\text{Function}\langle T, R\rangle.\text{andThen}(\text{Function}\langle R, V\rangle) \implies \text{Function}\langle T, V\rangle$$</li>
 </ul>
 </li>
 <li><strong>compose</strong> <strong>(Right-to-Left Execution)</strong>:<ul>
 <li>Syntax: <code>f1.compose(f2)</code> executes the argument <code>f2</code> first, then feeds that result into <code>f1</code> (equivalent to $f_1(f_2(x))$)</li>
 </ul>
 </li>
-<li><strong>Practical Pipeline Example</strong>:<br />
+<li><strong>Practical Pipeline Example</strong>:</li>
+</ul>
 <pre><code>Function&lt;String, String&gt; cleanText = ((Function&lt;String, String&gt;) String::trim)
     .andThen(String::toUpperCase);
-String result = cleanText.apply(&quot;   hello world   &quot;); // &quot;HELLO WORLD&quot;</code></pre></li>
-</ul>
+String result = cleanText.apply(&quot;   hello world   &quot;); // &quot;HELLO WORLD&quot;</code></pre>
+
 <p>B. <code>Predicate</code> Composition: Eliminating Nested <code>if-else</code></p>
 <p>Predicates support boolean chaining through default methods that evaluate conditions without procedural branching:<br />
 - <strong>and(Predicate other)</strong>: Evaluates logical AND (<code>&amp;&amp;</code>) across both tests.<br />
 - <strong>or(Predicate other)</strong>: Evaluates logical OR (<code>||</code>) across both tests.<br />
 - <strong>negate()</strong>: Inverts the predicate condition (<code>!</code>).<br />
 - <strong>Domain Example</strong>:</p>
-<p><pre><code>Predicate&lt;Student&gt; isPassed = s -&gt; s.marks &gt;= 40;
+<pre><code>Predicate&lt;Student&gt; isPassed = s -&gt; s.marks &gt;= 40;
 Predicate&lt;Student&gt; isAdult  = s -&gt; s.age &gt;= 18;
-Predicate&lt;Student&gt; isEligible = isPassed.and(isAdult);</code></pre></p>
+Predicate&lt;Student&gt; isEligible = isPassed.and(isAdult);</code></pre>
+
 <p>C. <code>Consumer</code> Composition</p>
 <ul>
 <li><strong>andThen(Consumer after)</strong>: Executes multiple independent actions sequentially on the <strong>same</strong> input without producing an output:</li>
 </ul>
-<p><pre><code>Consumer&lt;String&gt; pipeline = printNormal.andThen(printUpperCase);
-pipeline.accept(&quot;aditya&quot;); // prints &quot;aditya&quot;, then prints &quot;ADITYA&quot;</code></pre></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/collections-internals/"><span>Previous</span>Collections Internals</a><a class="next" href="/n/oops/streams/"><span>Next</span>Streams</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#functional-interface-fundamentals-lambda-mechanics">Functional Interface Fundamentals &amp; Lambda Mechanics</a><a class="note-link toc-h1" href="#method-references-b14"># Method References ( B14 )</a><a class="note-link toc-h2" href="#functional-composition-chaining-pipelines">Functional Composition &amp; Chaining Pipelines</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<pre><code>Consumer&lt;String&gt; pipeline = printNormal.andThen(printUpperCase);
+pipeline.accept(&quot;aditya&quot;); // prints &quot;aditya&quot;, then prints &quot;ADITYA&quot;</code></pre>
+<nav class="note-nav"><a class="prev" href="/n/oops/collections-internals/"><span>Previous</span>Collections Internals</a><a class="next" href="/n/oops/streams/"><span>Next</span>Streams</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#functional-interface-fundamentals-lambda-mechanics">Functional Interface Fundamentals &amp; Lambda Mechanics</a><a class="note-link toc-h1" href="#method-references">Method References (::)</a><a class="note-link toc-h2" href="#functional-composition-chaining-pipelines">Functional Composition &amp; Chaining Pipelines</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

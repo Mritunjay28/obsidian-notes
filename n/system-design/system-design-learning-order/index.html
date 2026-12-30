@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">System Design learning order</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">System Design learning order</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a></nav>
 <p>Start after Java/OOP, basic databases and HTTP. For fresher interviews, aim to explain trade-offs and draw a small design; depth can grow with practice.</p>
 <ol>
@@ -39,7 +39,8 @@
 <li>Continue with vertical versus horizontal scaling, then load balancing and replication. Explain availability, read/write routing and trade-offs.</li>
 <li>Study caching and CDN, then stateful versus stateless services and data centres. Discuss latency, stale data and failure scenarios</li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Revision sequence</p><p>The guide separates fundamentals from intermediate designs. Estimate traffic before choosing a feed or limiter architecture so the scale assumptions can be challenged.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Revision sequence</p><p>The guide separates fundamentals from intermediate designs. Estimate traffic before choosing a feed or limiter architecture so the scale assumptions can be challenged.</p></div>
+
 <p>^review-fix</p>
 <ol start="5">
 <li>Finish Basics 11–14: message queues, logging and metrics, database scaling and sharding, then normalization versus denormalization. Connect each to a concrete need and trade-off.</li>
@@ -47,8 +48,8 @@
 <li>Intermediate: back-of-the-envelope estimation and QPS first; then work through the news feed and rate limiter examples, following their steps and explaining the choices. Revisit these after the basics rather than treating them as prerequisites.</li>
 </ol>
 <p><a href="/review-register/">Review register</a></p>
-<p><div class="callout callout-tip"><p class="callout-title">Folder order</p><p>Read 01 LLD, then 02 System Design Basics. In 03 System Design Intermediate start with the two estimation notes, then 03 Design News Feed System and 04 Design Rate Limiter. Finish with <a href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a>.</p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/system-design/"><span>Previous</span>System design</a><a class="next" href="/n/system-design/booking-design-and-failure-drills/"><span>Next</span>Booking design and failure drills</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-tip"><p class="callout-title">Folder order</p><p>Read 01 LLD, then 02 System Design Basics. In 03 System Design Intermediate start with the two estimation notes, then 03 Design News Feed System and 04 Design Rate Limiter. Finish with <a href="/n/system-design/booking-design-and-failure-drills/">Booking design and failure drills</a>.</p></div>
+<nav class="note-nav"><a class="prev" href="/n/system-design/system-design/"><span>Previous</span>System design</a><a class="next" href="/n/system-design/booking-design-and-failure-drills/"><span>Next</span>Booking design and failure drills</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

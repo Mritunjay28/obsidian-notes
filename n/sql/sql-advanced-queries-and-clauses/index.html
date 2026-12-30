@@ -35,54 +35,58 @@
 <h2 id="sql-wildcard-characters">SQL Wildcard Characters</h2>
 <p>Wildcards are mainly used with the <a href="https://www.geeksforgeeks.org/sql/sql-like/">LIKE</a> and NOT LIKE operators to perform flexible searches.</p>
 <ul>
-<li><strong><em>*% (Percent):</em></strong>* Matches any number of characters.</li>
-<li><strong><em>*_ (Underscore):</em></strong>* Matches one single character.</li>
-<li><strong><em>*LIKE:</em></strong>* Finds values that match a pattern.</li>
-<li><strong><em>*NOT LIKE:</em></strong>* Finds values that do not match a pattern.</li>
+<li><strong>% (Percent):</strong> Matches any number of characters.</li>
+<li><strong>_ (Underscore):</strong> Matches one single character.</li>
+<li><strong>LIKE:</strong> Finds values that match a pattern.</li>
+<li><strong>NOT LIKE:</strong> Finds values that do not match a pattern.</li>
 <li>"[ ]":  Represents a range of characters, used to match any single character within the range.</li>
-<li>"[ ]" with ^ or !:**** Matches any character that is NOT in the specified range.</li>
+<li>"[ ]" with ^ or !: Matches any character that is NOT in the specified range.</li>
 </ul>
 <h3 id="1-using-the-wildcard">1. Using the % Wildcard</h3>
-<p><strong><em>*1:</em></strong>* Records Starting with a Specific Letter</p>
-<p><pre><code>SELECT * 
+<p><strong>1:</strong> Records Starting with a Specific Letter</p>
+<pre><code>SELECT * 
 FROM Customer 
-WHERE CustomerName LIKE &#x27;A%&#x27;;</code></pre><br />
-<strong><em>*2:</em></strong>* Records Ending with a Specific Letter</p>
-<p><pre><code> SELECT * 
+WHERE CustomerName LIKE &#x27;A%&#x27;;</code></pre>
+<p><strong>2:</strong> Records Ending with a Specific Letter</p>
+<pre><code> SELECT * 
 FROM Customer 
-WHERE CustomerName LIKE &#x27;%l&#x27;;</code></pre><br />
-<strong><em>*3:</em></strong>* Records Containing a Specific Letter at Any Position</p>
-<p><pre><code>SELECT * FROM Customer WHERE CustomerName LIKE &#x27;%A%&#x27;;</code></pre><br />
-<strong><em>*4:</em></strong>* Fetching Records with 'ra' in Country Field and Removing Duplicates</p>
-<p><pre><code>SELECT DISTINCT * FROM Customer WHERE Country LIKE &#x27;%ra%&#x27;;</code></pre></p>
+WHERE CustomerName LIKE &#x27;%l&#x27;;</code></pre>
+<p><strong>3:</strong> Records Containing a Specific Letter at Any Position</p>
+<pre><code>SELECT * FROM Customer WHERE CustomerName LIKE &#x27;%A%&#x27;;</code></pre>
+<p><strong>4:</strong> Fetching Records with 'ra' in Country Field and Removing Duplicates</p>
+<pre><code>SELECT DISTINCT * FROM Customer WHERE Country LIKE &#x27;%ra%&#x27;;</code></pre>
+
 <h3 id="2-using-the-wildcard">2. Using the _ Wildcard</h3>
-<p><strong><em>*1:</em></strong>* Records with a Specific Prefix and Any Three Letters</p>
-<p><pre><code> SELECT * FROM Customer WHERE CustomerName LIKE &#x27;Dan___&#x27;;</code></pre><br />
-<strong><em>*2</em></strong>*: Records with a Specific Length</p>
-<p><pre><code>SELECT * FROM Customer WHERE Country LIKE &#x27;_______&#x27;; // 7 length word</code></pre></p>
+<p><strong>1:</strong> Records with a Specific Prefix and Any Three Letters</p>
+<pre><code> SELECT * FROM Customer WHERE CustomerName LIKE &#x27;Dan___&#x27;;</code></pre>
+<p><strong>2</strong>: Records with a Specific Length</p>
+<pre><code>SELECT * FROM Customer WHERE Country LIKE &#x27;_______&#x27;; // 7 length word</code></pre>
+
 <h3 id="3-using-the-wildcard">3. Using the [ ] Wildcard</h3>
-<p><strong><em>*1</em></strong>*: Matching One Character from a Set<br />
+<p><strong>1</strong>: Matching One Character from a Set<br />
 This query fetches customers whose LastName starts with A, B, or C.</p>
-<p><pre><code>SELECT * FROM Customer WHERE LastName REGEXP &#x27;[A-C]&#x27;;</code></pre><br />
-<strong><em>*2:</em></strong>* Matching Characters Outside a Range<br />
+<pre><code>SELECT * FROM Customer WHERE LastName REGEXP &#x27;[A-C]&#x27;;</code></pre>
+<p><strong>2:</strong> Matching Characters Outside a Range<br />
  To fetch records from the Customer table with LastName not containing letters 'y', or 'z'. This query retrieves customers whose last names do not contain the letters Y or Z.</p>
-<p><pre><code> SELECT * FROM Students WHERE LastName NOT LIKE &#x27;%[y-z]%&#x27;;</code></pre></p>
+<pre><code> SELECT * FROM Students WHERE LastName NOT LIKE &#x27;%[y-z]%&#x27;;</code></pre>
+
 <h3 id="4-combining-both-and-wildcard">4. Combining Both % and _ Wildcard</h3>
 <p>Matching Specific Digits in a Phone Number</p>
-<p><pre><code> SELECT * FROM Student WHERE PHONE LIKE &#x27;8__5%&#x27;;</code></pre></p>
+<pre><code> SELECT * FROM Student WHERE PHONE LIKE &#x27;8__5%&#x27;;</code></pre>
+
 <h2 id="sql-with-clause">SQL WITH Clause</h2>
 <p>The SQL WITH clause (Common Table Expression or CTE) defines a temporary result set that can be used within a query. It simplifies complex SQL statements, making them easier to read, manage and reuse.<br />
 <img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260528101912.png" alt="Pasted image 20260528101912.png" loading="lazy"></p>
 <ul>
-<li><strong><em>*WITH:</em></strong>* Starts the CTE definition, creating a temporary result set.</li>
-<li><strong><em>*QueryName:</em></strong>* User-defined name to reference the CTE later.</li>
-<li><strong><em>*AS:</em></strong>* Connects the CTE name with its subquery.</li>
-<li><strong><em>*( ) :</em></strong>* Encloses the subquery (e.g., a SELECT statement).</li>
-<li><strong><em>*Subquery:</em></strong>* Provides data for the CTE, improving readability and reuse.</li>
-<li><strong><em>*Flow:</em></strong><em> Syntax , WITH QueryName AS (Subquery) followed by the main query.<br />
-</em><strong><em>Syntax:</em></strong>*</li>
+<li><strong>WITH:</strong> Starts the CTE definition, creating a temporary result set.</li>
+<li><strong>QueryName:</strong> User-defined name to reference the CTE later.</li>
+<li><strong>AS:</strong> Connects the CTE name with its subquery.</li>
+<li><strong>( ) :</strong> Encloses the subquery (e.g., a SELECT statement).</li>
+<li><strong>Subquery:</strong> Provides data for the CTE, improving readability and reuse.</li>
+<li><strong>Flow:</strong> Syntax , WITH QueryName AS (Subquery) followed by the main query.<br />
+<strong>Syntax:</strong></li>
 </ul>
-<p><pre><code>WITH cte_name (column1, column2, ...)  
+<pre><code>WITH cte_name (column1, column2, ...)  
 AS (  
     SELECT column1, column2, ...  
     FROM table_name  
@@ -95,9 +99,9 @@ FROM cte_name;
 
 // - cte_name is the name of the Common Table Expression.
 // - The query inside parentheses defines the temporary result set.
-// - The main query uses this CTE as if it were a table.</code></pre><br />
-if we do </p>
-<p><pre><code>WITH cte_name AS (  
+// - The main query uses this CTE as if it were a table.</code></pre>
+<p>if we do </p>
+<pre><code>WITH cte_name AS (  
 SELECT a, b  
 FROM table1  
 )
@@ -114,9 +118,9 @@ SELECT id, salary
 FROM employees  
 )  
 
-we can map emp_id with id ....</code></pre><br />
-eg : <img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260528102059.png" alt="Pasted image 20260528102059.png" loading="lazy"></p>
-<p><pre><code>### ****1:**** Finding Employees with Above-Average Salary
+we can map emp_id with id ....</code></pre>
+<p>eg : <img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260528102059.png" alt="Pasted image 20260528102059.png" loading="lazy"></p>
+<pre><code>### ****1:**** Finding Employees with Above-Average Salary
 WITH AvgSalaryCTE (averageValue) AS (  
     SELECT AVG(Salary)  
     FROM Employees  
@@ -129,9 +133,9 @@ FROM
     Employees   
 WHERE   
     Salary &gt; (SELECT averageValue FROM AvgSalaryCTE);
-    
-    
-    
+
+
+
 ### Finding Employees with the Lowest Salary
 WITH MinSalaryCTE (min_salary) AS (  
     -- 1. Calculate the single lowest salary value  
@@ -145,20 +149,21 @@ SELECT
 FROM   
     Employees e  
 WHERE   
-    e.Salary = (SELECT min_salary FROM MinSalaryCTE);</code></pre></p>
+    e.Salary = (SELECT min_salary FROM MinSalaryCTE);</code></pre>
+
 <h2 id="sql-offset-fetch-clause">SQL | OFFSET-FETCH Clause</h2>
 <p>The OFFSET Clause identifies the starting point from which rows are returned in a result set. It essentially skips the specified number of rows before returning the remaining rows. OFFSET can only be used with ORDER BY clause. It cannot be used on its own. OFFSET value must be greater than or equal to zero. It cannot be negative, else return error.</p>
 <p>eg :<br />
 <img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260528103851.png" alt="Pasted image 20260528103851.png" loading="lazy"></p>
-<p><pre><code>### Skip the Employee with the Lowest Salary
+<pre><code>### Skip the Employee with the Lowest Salary
 
 SELECT Fname, Lname  
 FROM Employee  
 ORDER BY Salary  
-OFFSET 1 ROWS ONLY;</code></pre><br />
-<img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260528103919.png" alt="Pasted image 20260528103919.png" loading="lazy"></p>
+OFFSET 1 ROWS ONLY;</code></pre>
+<p><img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260528103919.png" alt="Pasted image 20260528103919.png" loading="lazy"></p>
 <p>The FETCH Clause retrieves a specified number of rows from a result set. It cannot be used independently and must be paired with the OFFSET clause.</p>
-<p><pre><code>### Fetch Rows from 3rd to 6th Position
+<pre><code>### Fetch Rows from 3rd to 6th Position
 
 SELECT Fname, Lname  
 FROM Employee  
@@ -168,7 +173,7 @@ FETCH NEXT 4 ROWS ONLY;
 
 - `OFFSET 2 ROWS` skips the first two rows.  
 - `FETCH NEXT 4 ROWS ONLY` retrieves the next four rows, corresponding to positions 3 through 6.
-  
+
 
 -- Two lowest salaries, assuming a unique EmployeeID and non-null salaries
 SELECT Fname, Lname
@@ -176,7 +181,8 @@ FROM Employee
 ORDER BY Salary ASC, EmployeeID ASC
 FETCH FIRST 2 ROWS ONLY;
 
--- For the two highest use Salary DESC. In SQLite use LIMIT 2.</code></pre></p>
+-- For the two highest use Salary DESC. In SQLite use LIMIT 2.</code></pre>
+
 <p><mark>Fetch With Ties</mark><br />
   eg :  this the table and we want 3 row by salary in desc order<br />
   ID    NAME        SALARY</p>
@@ -187,7 +193,7 @@ FETCH FIRST 2 ROWS ONLY;
 3    Dhoni      16000<br />
 5    Karthik    7000<br />
 6    Watson     10000</p>
-<p><pre><code>**Query:**
+<pre><code>**Query:**
 SELECT * from myTable 
 order by salary desc 
 fetch first 3 rows only;
@@ -199,9 +205,10 @@ ID    NAME    SALARY
 --------------------------
 3    Dhoni    16000
 1    Geeks    10000
-4    Finch    10000</code></pre></p>
+4    Finch    10000</code></pre>
+
 <p>But if we notice we have one more row with same salary i.e, the row with name <strong>Watson</strong> and Salary <strong>10000</strong>, but it didn't came up, because we restricted our output to first three rows only. But this is not optimal, because most of the time in live applications we will be required to display the tied rows also .</p>
-<p><pre><code>**Query:**
+<pre><code>**Query:**
 SELECT * from myTable 
 order by salary desc 
 FETCH FIRST 3 ROWS WITH TIES;
@@ -214,13 +221,14 @@ ID    NAME       SALARY
 3    Dhoni     16000
 1    Geeks     10000
 6    Watson    10000 // We get Tied Row also
-4    Finch     10000</code></pre></p>
+4    Finch     10000</code></pre>
+
 <p>// we must use With Ties with OrderBy or else i will give first 3 records.</p>
 <h2 id="sql-update-statement">SQL UPDATE Statement</h2>
 <p>The SQL UPDATE statement is used to modify existing data in a table by changing the values of one or more columns.<br />
 - The WHERE clause specifies which rows should be updated.<br />
 - Without WHERE, all rows in the table are modified.</p>
-<p><pre><code>###  Update Single Column
+<pre><code>###  Update Single Column
 UPDATE Customer
 SET  Age = 25
 WHERE CustomerName = &#x27;Isabella&#x27;;
@@ -235,15 +243,16 @@ WHERE CustomerID = 1;
 UPDATE Customer
 SET CustomerName = &#x27;Mike&#x27;;
 
-</code></pre></p>
+</code></pre>
+
 <h2 id="sql-alter-table">SQL ALTER TABLE</h2>
 <p>The SQL ALTER TABLE statement is used to modify an existing table’s structure without deleting it. It helps update the design of a database as requirements change.<br />
 - Can add, delete or modify columns in a table.<br />
 - Can also rename a table or change data types and constraints.<br />
 - Useful for adjusting database structure without losing data.</p>
-<p><strong><em>*Syntax:</em></strong>*<br />
+<p><strong>Syntax:</strong><br />
 ALTER TABLE table_name [ADD | DROP | MODIFY] column_name datatype;</p>
-<p><pre><code>### 1. ADD
+<pre><code>### 1. ADD
 ALTER TABLE Staff  
 ADD Email VARCHAR(100);
 
@@ -261,11 +270,12 @@ RENAME COLUMN Name TO EmployeeName;
 
 ### 5. RENAME TO
 ALTER TABLE Staff  
-RENAME TO Employees;</code></pre></p>
+RENAME TO Employees;</code></pre>
+
 <h2 id="sql-like-operator">SQL LIKE Operator</h2>
 <p>LOOK at this https://www.geeksforgeeks.org/sql/30-days-of-sql-from-basic-to-advanced-level/</p>
 <p>for all more info ..</p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
 <nav class="note-nav"><a class="prev" href="/n/sql/sql-operators/"><span>Previous</span>SQL Operators</a><a class="next" href="/n/sql/questions/"><span>Next</span>Questions</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#sql-wildcard-characters">SQL Wildcard Characters</a><a class="note-link toc-h3" href="#1-using-the-wildcard">1. Using the % Wildcard</a><a class="note-link toc-h3" href="#2-using-the-wildcard">2. Using the _ Wildcard</a><a class="note-link toc-h3" href="#3-using-the-wildcard">3. Using the [ ] Wildcard</a><a class="note-link toc-h3" href="#4-combining-both-and-wildcard">4. Combining Both % and _ Wildcard</a><a class="note-link toc-h1" href="#sql-with-clause">SQL WITH Clause</a><a class="note-link toc-h1" href="#sql-offset-fetch-clause">SQL | OFFSET-FETCH Clause</a><a class="note-link toc-h1" href="#sql-update-statement">SQL UPDATE Statement</a><a class="note-link toc-h1" href="#sql-alter-table">SQL ALTER TABLE</a><a class="note-link toc-h1" href="#sql-like-operator">SQL LIKE Operator</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>

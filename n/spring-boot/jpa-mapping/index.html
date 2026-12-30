@@ -37,7 +37,7 @@
     <code>student.getCourses();</code><br />
 - From a <strong>course’s perspective</strong>, we also want:<br />
     <code>course.getStudents();</code></p>
-<p>if we add both <br />
+<p>if we add both </p>
 <pre><code>class Student {
    @ManyToMany
    List&lt;Course&gt; courses;
@@ -46,8 +46,8 @@
 class Course {
    @ManyToMany
    List&lt;Student&gt; students;
-}</code></pre><br />
-Now, Hibernate sees two mappings → it thinks there are two separate relationships and creates two join tables 🤯.</p>
+}</code></pre>
+<p>Now, Hibernate sees two mappings → it thinks there are two separate relationships and creates two join tables 🤯.</p>
 <p>to solve this we have <br />
 -&gt; <strong>Owning Side</strong> (responsible for writing to the database), and the other side as the <strong>Inverse side</strong> (just for reading/mirroring).<br />
 - <strong>Owning side</strong> → the side that actually controls the foreign key column in the database.<br />
@@ -80,7 +80,8 @@ Now, Hibernate sees two mappings → it thinks there are two separate relationsh
 <ul>
 <li>A user may exist without a profile → profile depends on user.</li>
 <li>FK → <code>profile.user_id</code></li>
-<li><strong>Profile = owning side</strong><br />
+<li><strong>Profile = owning side</strong></li>
+</ul>
 <pre><code>@Entity
 class User {
     @Id Long id;
@@ -97,13 +98,12 @@ class Profile {
     @JoinColumn(name = &quot;user_id&quot;) // FK here
     User user;
 }
-</code></pre><br />
- ✅ Example 2: Order ↔ Payment</li>
-<li>Payment cannot exist without an Order.</li>
-<li>FK → <code>payment.order_id</code></li>
-<li><strong>Payment = owning side</strong></li>
-</ul>
-<p>But if business rules say <em>every order MUST have exactly one payment record</em>, you could push FK into <code>order.payment_id</code>. But that’s less common.<br />
+</code></pre>
+<p>✅ Example 2: Order ↔ Payment<br />
+- Payment cannot exist without an Order.<br />
+- FK → <code>payment.order_id</code><br />
+- <strong>Payment = owning side</strong></p>
+<p>But if business rules say _every order MUST have exactly one payment record, you could push FK into <code>order.payment_id</code>. But that’s less common.<br />
 👉 <strong>Rule of Thumb:</strong> In One-to-One, <strong>child/dependent entity = owning side.</strong></p>
 <h2 id="2-one-to-many-many-to-one">🏗 2. <strong>One-to-Many / Many-to-One</strong></h2>
 <p><strong>Real-world examples:</strong><br />
@@ -120,7 +120,7 @@ class Profile {
 </ul>
 <h3 id="example-user-posts">✅ Example: User ↔ Posts</h3>
 <p><code>post table → user_id (FK)</code></p>
-<p><pre><code>@Entity
+<pre><code>@Entity
 class User {
     @Id Long id;
 
@@ -136,10 +136,12 @@ class Post {
     @JoinColumn(name = &quot;user_id&quot;) // FK
     User user;
 }
-</code></pre><br />
-- <code>Post</code> = owning side<br />
-- <code>User</code> = inverse<br />
-👉 Always: <strong>Many side owns.</strong></p>
+</code></pre>
+<ul>
+<li><code>Post</code> = owning side</li>
+<li><code>User</code> = inverse<br />
+👉 Always: <strong>Many side owns.</strong></li>
+</ul>
 <h2 id="3-many-to-many">🏗 3. <strong>Many-to-Many</strong></h2>
 <p><strong>Real-world examples:</strong><br />
 - Student ↔ Course<br />
@@ -157,7 +159,7 @@ class Post {
 <li>The other side just mirrors with <code>mappedBy</code>.</li>
 </ul>
 <h3 id="example-student-course">✅ Example: Student ↔ Course</h3>
-<p><pre><code>@Entity
+<pre><code>@Entity
 class Student {
     @Id Long id;
 
@@ -177,7 +179,8 @@ class Course {
     @ManyToMany(mappedBy = &quot;courses&quot;)
     List&lt;Student&gt; students;
 }
-</code></pre></p>
+</code></pre>
+
 <ul>
 <li><code>Student</code> = owning side (chooses join table structure).</li>
 <li><code>Course</code> = inverse side.</li>
@@ -208,19 +211,16 @@ class Course {
 <td>The one with <code>@JoinTable</code> (business-driven choice)</td>
 </tr>
 <tr>
-<td><strong><em>Consistency</em></strong>:</td>
+<td><strong>Consistency</strong>:</td>
 <td></td>
 </tr>
 <tr>
 <td>- Always set both sides in code (<code>user.setProfile(p)</code> AND <code>p.setUser(user)</code>) to avoid weird states.</td>
 <td></td>
 </tr>
-<tr>
-<td># Cascading in JPA</td>
-<td></td>
-</tr>
 </tbody>
 </table></div>
+<h2 id="cascading-in-jpa">Cascading in JPA</h2>
 <p><strong>Problem without cascade:</strong><br />
 If you want to save a patient and its insurance, you’d need:<br />
 <code>repo.save(insurance); </code><br />
@@ -236,11 +236,11 @@ If you want to save a patient and its insurance, you’d need:<br />
 <li><code>ALL</code> → all of the above.</li>
 </ul>
 <p><strong>Example:</strong></p>
-<p><strong><code>@OneToOne(mappedBy = &quot;patient&quot;, cascade = CascadeType.ALL) </code><br />
-<code>private Insurance insurance;</code></strong></p>
+<p><code>@OneToOne(mappedBy = &quot;patient&quot;, cascade = CascadeType.ALL) </code><br />
+<code>private Insurance insurance;</code></p>
 <p><strong>Now just:</strong></p>
-<p><strong><code>Insurance insurance = new Insurance(); insurance.setPatient(patient); patient.setInsurance(insurance); </code><br />
-<code>repo.save(patient); // insurance auto-saved</code></strong></p>
+<p><code>Insurance insurance = new Insurance(); insurance.setPatient(patient); patient.setInsurance(insurance); </code><br />
+<code>repo.save(patient); // insurance auto-saved</code></p>
 <h2 id="re-assign-appointment-cascading-example">Re-assign Appointment (Cascading Example)</h2>
 <p><strong>Problem:</strong><br />
 What if appointment was linked to <code>patient A</code>, now must move to <code>patient B</code>?<br />
@@ -277,7 +277,7 @@ But what if you just remove a child from the parent’s collection? By default, 
 <p><strong>Example:</strong></p>
 <p><code>@OneToOne(fetch = FetchType.EAGER) private Insurance insurance;</code></p>
 <p>SQL behind the scenes:</p>
-<p><code>SELECT p.*, i.* FROM patient p LEFT JOIN insurance i ON p.id = i.patient_id;</code></p>
+<p><code>SELECT p.<em>, i.</em> FROM patient p LEFT JOIN insurance i ON p.id = i.patient_id;</code></p>
 <p>👉 Advantage: fewer queries if you always need children.<br />
 👉 Disadvantage: heavy joins even if you don’t need them → performance hit, Cartesian explosion if many children.</p>
 <h3 id="2-lazy">2. <strong>LAZY</strong></h3>
@@ -357,7 +357,7 @@ Same result as fetch join, but cleaner with Spring Data JPA.</p>
 </ul>
 <h3 id="4-dto-projection">✅ 4. <strong>DTO Projection</strong></h3>
 <p>Skip fetching entities, directly fetch what you need:</p>
-<p>`@Query("SELECT new com.example.dto.PatientDTO(p.id, p.name, a.date) " +        "FROM Patient p LEFT JOIN p.appointments a") List<PatientDTO> </p>
+<p>@Query("SELECT new com.example.dto.PatientDTO(p.id, p.name, a.date) " +        "FROM Patient p LEFT JOIN p.appointments a") List<PatientDTO> </p>
 <p><code>findPatientWithAppointments();</code></p>
 <p>Loads exactly the fields → <strong>no lazy loading risk</strong>.</p>
 <p>// so basically if we have 2 tables </p>
@@ -368,44 +368,52 @@ depatment - id,name </p>
 <p>and entity with foreign key is the owning which contain @joincolumn . and in other table (department we have specify that to which we are mapping it )</p>
 <p>eg : </p>
 <h2 id="1-one-to-one_1">1. One-to-One</h2>
-<p><strong>Student.java</strong><br />
+<p><strong>Student.java</strong></p>
 <pre><code>@OneToOne
 @JoinColumn(name = &quot;card_id&quot;, unique = true)
-private IdCard card;</code></pre></p>
-<p><strong>IdCard.java</strong><br />
+private IdCard card;</code></pre>
+
+<p><strong>IdCard.java</strong></p>
 <pre><code>@OneToOne(mappedBy = &quot;card&quot;)
 // we mappedBy as &quot;card&quot; because in student.java we have (private IdCard card;)
 
-private Student student;</code></pre><br />
-- Foreign key: <code>card_id</code> in Student.<br />
-- Owning side: Student.</p>
+private Student student;</code></pre>
+<ul>
+<li>Foreign key: <code>card_id</code> in Student.</li>
+<li>Owning side: Student.</li>
+</ul>
 <h2 id="2-one-to-many-and-many-to-one">2. One-to-Many and Many-to-One</h2>
 <p>These are opposite sides of the same relationship.<br />
-<strong>Department.java</strong><br />
+<strong>Department.java</strong></p>
 <pre><code>@OneToMany(mappedBy = &quot;department&quot;)
-private List&lt;Student&gt; students = new ArrayList&lt;&gt;();</code></pre></p>
-<p><strong>Student.java</strong><br />
+private List&lt;Student&gt; students = new ArrayList&lt;&gt;();</code></pre>
+
+<p><strong>Student.java</strong></p>
 <pre><code>@ManyToOne
 @JoinColumn(name = &quot;department_id&quot;)
-private Department department;</code></pre><br />
-- Foreign key: <code>department_id</code> in Student.<br />
-- Owning side: Student (many side).</p>
+private Department department;</code></pre>
+<ul>
+<li>Foreign key: <code>department_id</code> in Student.</li>
+<li>Owning side: Student (many side).</li>
+</ul>
 <h2 id="3-many-to-many_1">3. Many-to-Many</h2>
-<p><strong>Student.java</strong><br />
+<p><strong>Student.java</strong></p>
 <pre><code>@ManyToMany
 @JoinTable( // useful for conjuction 
     name = &quot;student_course&quot;,  // Name of the third table.
-    
+
     joinColumns = @JoinColumn(name = &quot;student_id&quot;), 
     // Foreign key referencing the **current entity** (Student).
-    
+
     inverseJoinColumns = @JoinColumn(name = &quot;course_id&quot;)
     // Foreign key referencing the **other entity** (Course).
 )
-private Set&lt;Course&gt; courses = new HashSet&lt;&gt;();</code></pre></p>
-<p><strong>Course.java</strong><br />
+private Set&lt;Course&gt; courses = new HashSet&lt;&gt;();</code></pre>
+
+<p><strong>Course.java</strong></p>
 <pre><code>@ManyToMany(mappedBy = &quot;courses&quot;) // mappedby=courses (private Set&lt;Course&gt; courses)
-private Set&lt;Student&gt; students= new ArrayList&lt;&gt;();</code></pre></p>
+private Set&lt;Student&gt; students= new ArrayList&lt;&gt;();</code></pre>
+
 <ul>
 <li>Foreign keys: <code>student_id</code> and <code>course_id</code> in the third table.</li>
 <li>Owning side: Student.</li>
@@ -415,8 +423,8 @@ private Set&lt;Student&gt; students= new ArrayList&lt;&gt;();</code></pre></p>
 - <code>inverseJoinColumns</code> → Other entity's ID.<br />
 - <code>mappedBy</code> → Other entity's owning field name.<br />
 - <code>@JoinTable</code> → Third table connecting both entities.</p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/theory-3/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/jpql-and-query-method/"><span>Next</span>JPQL And Query Method</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#1-one-to-one">🏗 1. One-to-One</a><a class="note-link toc-h3" href="#first-principles">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules">🔥 Design Rules</a><a class="note-link toc-h1" href="#2-one-to-many-many-to-one">🏗 2. One-to-Many / Many-to-One</a><a class="note-link toc-h3" href="#first-principles_1">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules_1">🔥 Design Rules</a><a class="note-link toc-h3" href="#example-user-posts">✅ Example: User ↔ Posts</a><a class="note-link toc-h1" href="#3-many-to-many">🏗 3. Many-to-Many</a><a class="note-link toc-h3" href="#first-principles_2">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules_2">🔥 Design Rules</a><a class="note-link toc-h3" href="#example-student-course">✅ Example: Student ↔ Course</a><a class="note-link toc-h1" href="#4-owning-side-vs-inverse-side-big-picture">🏗 4. Owning Side vs Inverse Side (Big Picture)</a><a class="note-link toc-h1" href="#re-assign-appointment-cascading-example">Re-assign Appointment (Cascading Example)</a><a class="note-link toc-h1" href="#orphanremoval-vs-cascade-remove">OrphanRemoval vs Cascade REMOVE</a><a class="note-link toc-h1" href="#fetchtype-eager-vs-lazy">FetchType EAGER vs LAZY</a><a class="note-link toc-h3" href="#1-eager">1. EAGER</a><a class="note-link toc-h3" href="#2-lazy">2. LAZY</a><a class="note-link toc-h2" href="#best-practices">Best Practices</a><a class="note-link toc-h1" href="#n1-query-problem">N+1 Query Problem</a><a class="note-link toc-h2" href="#why-does-this-happen">Why does this happen?</a><a class="note-link toc-h2" href="#why-is-it-bad">Why is it bad?</a><a class="note-link toc-h2" href="#solutions">Solutions</a><a class="note-link toc-h3" href="#1-fetch-join">✅ 1. Fetch Join</a><a class="note-link toc-h3" href="#2-entity-graphs">✅ 2. Entity Graphs</a><a class="note-link toc-h3" href="#3-batch-fetching">✅ 3. Batch Fetching</a><a class="note-link toc-h3" href="#4-dto-projection">✅ 4. DTO Projection</a><a class="note-link toc-h2" href="#1-one-to-one_1">1. One-to-One</a><a class="note-link toc-h2" href="#2-one-to-many-and-many-to-one">2. One-to-Many and Many-to-One</a><a class="note-link toc-h2" href="#3-many-to-many_1">3. Many-to-Many</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/theory-3/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/jpql-and-query-method/"><span>Next</span>JPQL And Query Method</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#1-one-to-one">🏗 1. One-to-One</a><a class="note-link toc-h3" href="#first-principles">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules">🔥 Design Rules</a><a class="note-link toc-h1" href="#2-one-to-many-many-to-one">🏗 2. One-to-Many / Many-to-One</a><a class="note-link toc-h3" href="#first-principles_1">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules_1">🔥 Design Rules</a><a class="note-link toc-h3" href="#example-user-posts">✅ Example: User ↔ Posts</a><a class="note-link toc-h1" href="#3-many-to-many">🏗 3. Many-to-Many</a><a class="note-link toc-h3" href="#first-principles_2">💡 First Principles</a><a class="note-link toc-h3" href="#design-rules_2">🔥 Design Rules</a><a class="note-link toc-h3" href="#example-student-course">✅ Example: Student ↔ Course</a><a class="note-link toc-h1" href="#4-owning-side-vs-inverse-side-big-picture">🏗 4. Owning Side vs Inverse Side (Big Picture)</a><a class="note-link toc-h1" href="#cascading-in-jpa">Cascading in JPA</a><a class="note-link toc-h1" href="#re-assign-appointment-cascading-example">Re-assign Appointment (Cascading Example)</a><a class="note-link toc-h1" href="#orphanremoval-vs-cascade-remove">OrphanRemoval vs Cascade REMOVE</a><a class="note-link toc-h1" href="#fetchtype-eager-vs-lazy">FetchType EAGER vs LAZY</a><a class="note-link toc-h3" href="#1-eager">1. EAGER</a><a class="note-link toc-h3" href="#2-lazy">2. LAZY</a><a class="note-link toc-h2" href="#best-practices">Best Practices</a><a class="note-link toc-h1" href="#n1-query-problem">N+1 Query Problem</a><a class="note-link toc-h2" href="#why-does-this-happen">Why does this happen?</a><a class="note-link toc-h2" href="#why-is-it-bad">Why is it bad?</a><a class="note-link toc-h2" href="#solutions">Solutions</a><a class="note-link toc-h3" href="#1-fetch-join">✅ 1. Fetch Join</a><a class="note-link toc-h3" href="#2-entity-graphs">✅ 2. Entity Graphs</a><a class="note-link toc-h3" href="#3-batch-fetching">✅ 3. Batch Fetching</a><a class="note-link toc-h3" href="#4-dto-projection">✅ 4. DTO Projection</a><a class="note-link toc-h2" href="#1-one-to-one_1">1. One-to-One</a><a class="note-link toc-h2" href="#2-one-to-many-and-many-to-one">2. One-to-Many and Many-to-One</a><a class="note-link toc-h2" href="#3-many-to-many_1">3. Many-to-Many</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

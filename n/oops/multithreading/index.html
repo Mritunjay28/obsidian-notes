@@ -34,27 +34,30 @@
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <h2 id="multithreading-and-concurrent-collections-additional-java-notes">Multithreading and Concurrent Collections — Additional Java Notes</h2>
 <blockquote>
-<p>Java 17/21 baseline. Examples use independent snippets with imports <code>java.util.*</code>, <code>java.util.concurrent.*</code>, <code>java.util.concurrent.atomic.*</code>, <code>java.util.concurrent.locks.*</code> as needed. Methods and statements belong inside suitable classes/methods. Output ordering is not guaranteed unless synchronization establishes it.</p>
+<p>Java 17/21 baseline. Examples use independent snippets with imports <code>java.util.<em></code>, <code>java.util.concurrent.</em></code>, <code>java.util.concurrent.atomic.<em></code>, <code>java.util.concurrent.locks.</em></code> as needed. Methods and statements belong inside suitable classes/methods. Output ordering is not guaranteed unless synchronization establishes it.</p>
 </blockquote>
 <h2 id="41-concurrency-vs-parallelism-daemon-vs-user-threads">4.1 Concurrency vs Parallelism; daemon vs user threads</h2>
 <p>Concurrency means multiple tasks can make progress during overlapping periods; parallelism means tasks execute simultaneously on different execution resources. A single CPU core may time-slice concurrent tasks; multiple cores can execute tasks in parallel. Asynchronous programming means the caller need not wait immediately for completion; it does not necessarily imply parallel execution.</p>
 <p>Platform user threads keep the JVM alive. The JVM may exit once no live non-daemon threads remain. Daemon threads are suitable for background work that need not complete before exit; do not rely on them for essential persistence or cleanup. <code>setDaemon(true)</code> must be called before starting a platform thread. Java 21 virtual threads are always daemon threads; join them or otherwise keep their controlling user thread alive when results matter.</p>
-<p><pre><code>Thread t = new Thread(() -&gt; System.out.println(&quot;background&quot;));
+<pre><code>Thread t = new Thread(() -&gt; System.out.println(&quot;background&quot;));
 t.setDaemon(true);
 t.start();
-t.join(); // ensures this task completes before caller continues</code></pre></p>
+t.join(); // ensures this task completes before caller continues</code></pre>
+
 <h2 id="42-thread-lifecycle-and-state-questions">4.2 Thread lifecycle and state questions</h2>
-<p><pre><code>NEW --start()--&gt; RUNNABLE --terminates--&gt; TERMINATED
+<pre><code>NEW --start()--&gt; RUNNABLE --terminates--&gt; TERMINATED
                     |
                     +-- intrinsic monitor unavailable --&gt; BLOCKED
                     +-- wait()/join()/park() ------------&gt; WAITING
-                    +-- sleep()/timed wait/join/park ----&gt; TIMED_WAITING</code></pre></p>
+                    +-- sleep()/timed wait/join/park ----&gt; TIMED_WAITING</code></pre>
+
 <p>A runnable thread can be executing or ready for CPU time; Java does not expose separate RUNNING state. BLOCKED specifically means waiting to enter/reenter a synchronized monitor, not every kind of waiting. A thread waiting for a ReentrantLock may be WAITING or TIMED_WAITING instead. After <code>Object.wait</code> is notified, it must reacquire the monitor, potentially becoming BLOCKED. <code>sleep</code> does not release monitors; <code>wait</code> releases the monitor of the object waited on. A thread can be started only once.</p>
-<p><pre><code>Thread t = new Thread(() -&gt; {});
+<pre><code>Thread t = new Thread(() -&gt; {});
 System.out.println(t.getState()); // NEW
 t.start();
 t.join();
-System.out.println(t.getState()); // TERMINATED</code></pre></p>
+System.out.println(t.getState()); // TERMINATED</code></pre>
+
 <p>Immediately after start, state is a snapshot and could already be TERMINATED for a short task. Calling run() directly does not start a new thread or transition the target Thread from NEW. <code>getState()</code> is for observation, not a synchronization mechanism.</p>
 <h2 id="43-interrupt-flag-and-cancellation">4.3 Interrupt flag and cancellation</h2>
 <p>Interruption is cooperative: it requests a thread to respond, not forcibly stop it.</p>
@@ -84,11 +87,12 @@ System.out.println(t.getState()); // TERMINATED</code></pre></p>
 </tr>
 </tbody>
 </table></div>
-<p><pre><code>Thread.currentThread().interrupt();
+<pre><code>Thread.currentThread().interrupt();
 System.out.println(Thread.currentThread().isInterrupted()); // true
 System.out.println(Thread.interrupted()); // true, clears flag
-System.out.println(Thread.interrupted()); // false</code></pre></p>
-<p><pre><code>Thread worker = new Thread(() -&gt; {
+System.out.println(Thread.interrupted()); // false</code></pre>
+
+<pre><code>Thread worker = new Thread(() -&gt; {
     for (int i=1;i&lt;=5;i++) {
         if (Thread.currentThread().isInterrupted()) return;
         System.out.println(i);
@@ -100,7 +104,8 @@ System.out.println(Thread.interrupted()); // false</code></pre></p>
     }
 });
 worker.start();
-// worker.interrupt(); // timing determines how many numbers appear</code></pre></p>
+// worker.interrupt(); // timing determines how many numbers appear</code></pre>
+
 <p>If interruption occurs during sleep after printing 4, the catch returns and 5 is not printed. If interrupt arrives after the next check, output may differ. When interrupted while entering an intrinsic monitor, a thread generally cannot cancel that acquisition; use <code>lockInterruptibly()</code> for interruptible explicit lock acquisition. Future.cancel(true) attempts to interrupt the running task if applicable; cancellation is not a guarantee that code stops.</p>
 <h2 id="44-java-memory-model-happens-before-safe-publication">4.4 Java Memory Model, happens-before, safe publication</h2>
 <p>JMM specifies what values threads may observe and which reorderings are permitted. A data race exists when conflicting accesses (at least one write) are not ordered by happens-before. Visibility is seeing writes; atomicity is indivisible execution; ordering constrains observable execution order.</p>
@@ -113,19 +118,20 @@ worker.start();
 <li>Actions in a thread happen-before another thread successfully detecting its termination (e.g. join returns after termination).</li>
 <li>Happens-before is transitive; concurrency utilities provide additional documented guarantees.</li>
 </ul>
-<p><pre><code>class Message {
+<pre><code>class Message {
     int data;
     volatile boolean ready;
     void publish() { data=42; ready=true; }
     void consume() {
         if (ready) System.out.println(data); // 42 if sees publish&#x27;s true, no other writes
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>Writing data before the volatile ready flag and observing that write establishes ordering and visibility of data. Without synchronization, a flag loop may never observe changes; infinite looping is possible, not guaranteed. Volatile does not literally guarantee CPU cache bypass and does not make <code>count++</code> atomic.</p>
 <p>Safe publication = make an object's initialized state visible through a happens-before relationship. Use static initialization, a volatile reference, locks, or safe concurrent handoff. Properly constructed final fields have special visibility guarantees; do not leak <code>this</code> before construction completes. Final references do not make later mutations of referred objects safe.</p>
 <h2 id="45-monitors-reentrancy-mutable-references">4.5 Monitors, reentrancy, mutable references</h2>
 <p>Java synchronized monitors are reentrant: a thread holding a lock may acquire it again, and releases match acquisitions. ReentrantLock is also reentrant. Lock the same monitor for all accesses protecting the same invariant.</p>
-<p><pre><code>class Counter {
+<pre><code>class Counter {
     private final Object lock = new Object();
     private int value;
     void increment() {
@@ -134,17 +140,19 @@ worker.start();
     int read() {
         synchronized(lock) { return value; }
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>Avoid mutable lock references: if <code>lock = new Object()</code> is allowed while other threads synchronize on its old value, two threads may enter supposedly exclusive regions using different monitors. Use a private final lock object, not publicly accessible shared Strings or cached Integer objects. <code>synchronized</code> on this and static synchronized on the class object use different locks. Use <code>try/finally</code> with explicit locks:</p>
-<p><pre><code>Lock lock = new ReentrantLock();
+<pre><code>Lock lock = new ReentrantLock();
 lock.lock();
 try { /* critical section */ }
-finally { lock.unlock(); }</code></pre></p>
+finally { lock.unlock(); }</code></pre>
+
 <p>With tryLock, release only if acquired. With Semaphore, release only a successfully acquired permit (unless deliberately increasing permits as part of its design).</p>
 <h2 id="46-waitnotify-spurious-wakeups-and-lost-notifications">4.6 Wait/notify: spurious wakeups and lost notifications</h2>
 <p><code>wait</code>, <code>notify</code>, and <code>notifyAll</code> require ownership of the same object's monitor, otherwise IllegalMonitorStateException. <code>wait()</code> releases that monitor and reacquires before returning. <code>notify()</code> chooses an arbitrary waiter; not necessarily random or FIFO. A notification when no waiter exists is not retained. Spurious wakeups are legal, and another thread may invalidate the condition before the awakened waiter reacquires the lock.</p>
 <p>Always check the condition in a while loop under the monitor, modify state under that monitor, and signal after changes. Use notifyAll when multiple conditions/waiters may be involved. Sleep is not a replacement for condition waiting.</p>
-<p><pre><code>class Buffer {
+<pre><code>class Buffer {
     private final Queue&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
     private final int capacity = 3;
     synchronized void put(int x) throws InterruptedException {
@@ -158,7 +166,8 @@ finally { lock.unlock(); }</code></pre></p>
         notifyAll();
         return x;
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>This monitor-based bounded buffer handles multiple producers/consumers with one lock; production code often uses BlockingQueue directly. The wait loop is essential for both spurious wakeups and racing consumers.</p>
 <h2 id="47-synchronization-utilities">4.7 Synchronization utilities</h2>
 <div class="table-wrap"><table>
@@ -202,7 +211,7 @@ finally { lock.unlock(); }</code></pre></p>
 </tr>
 </tbody>
 </table></div>
-<p><pre><code>CountDownLatch done = new CountDownLatch(2);
+<pre><code>CountDownLatch done = new CountDownLatch(2);
 Runnable work = () -&gt; {
     try { System.out.println(&quot;working&quot;); }
     finally { done.countDown(); }
@@ -210,17 +219,19 @@ Runnable work = () -&gt; {
 new Thread(work).start();
 new Thread(work).start();
 done.await();
-System.out.println(&quot;both finished&quot;);</code></pre></p>
+System.out.println(&quot;both finished&quot;);</code></pre>
+
 <p>A latch cannot reset. CyclicBarrier blocks participating threads at <code>await()</code>, trips when all arrive, can run a barrier action, and can become broken on failures/interruption.</p>
-<p><pre><code>CyclicBarrier barrier = new CyclicBarrier(2,
+<pre><code>CyclicBarrier barrier = new CyclicBarrier(2,
     () -&gt; System.out.println(&quot;phase done&quot;));
 Runnable task = () -&gt; {
     try { barrier.await(); /* next phase */ }
     catch (InterruptedException e) { Thread.currentThread().interrupt(); }
     catch (BrokenBarrierException e) { throw new IllegalStateException(e); }
 };
-new Thread(task).start(); new Thread(task).start();</code></pre></p>
-<p><pre><code>Phaser phaser = new Phaser(1); // coordinator
+new Thread(task).start(); new Thread(task).start();</code></pre>
+
+<pre><code>Phaser phaser = new Phaser(1); // coordinator
 phaser.register(); // worker
 Thread t = new Thread(() -&gt; {
     try { /* phase 0 work */ phaser.arriveAndAwaitAdvance(); }
@@ -229,36 +240,41 @@ Thread t = new Thread(() -&gt; {
 t.start();
 phaser.arriveAndAwaitAdvance();
 phaser.arriveAndDeregister();
-t.join();</code></pre></p>
+t.join();</code></pre>
+
 <p>Semaphore permits need not have owning threads. Acquire before accessing resource, release in finally after successful acquire:</p>
-<p><pre><code>Semaphore sem = new Semaphore(3);
+<pre><code>Semaphore sem = new Semaphore(3);
 sem.acquire();
 try { /* use limited resource */ }
-finally { sem.release(); }</code></pre></p>
+finally { sem.release(); }</code></pre>
+
 <h2 id="48-lock-free-concurrency-aba-atomicstampedreference-longadder">4.8 Lock-free concurrency: ABA, AtomicStampedReference, LongAdder</h2>
 <p>Compare-and-set (CAS) atomically updates a value only if it matches the expected value. CAS loops retry after contention; lock-free does not mean wait-free (individual threads may starve).</p>
 <p>ABA: a value changes A → B → A while one thread is paused. A later CAS expecting A succeeds, even if the intervening change should matter (e.g. linked structure mutation). Version stamps can distinguish changes.</p>
-<p><pre><code>AtomicStampedReference&lt;String&gt; ref = new AtomicStampedReference&lt;&gt;(&quot;A&quot;,0);
+<pre><code>AtomicStampedReference&lt;String&gt; ref = new AtomicStampedReference&lt;&gt;(&quot;A&quot;,0);
 int[] stamp = new int[1];
 String expected = ref.get(stamp);
 ref.compareAndSet(&quot;A&quot;,&quot;B&quot;,0,1);
 ref.compareAndSet(&quot;B&quot;,&quot;A&quot;,1,2);
 boolean ok = ref.compareAndSet(expected,&quot;C&quot;,stamp[0],stamp[0]+1);
-System.out.println(ok); // false: stamp no longer 0</code></pre></p>
+System.out.println(ok); // false: stamp no longer 0</code></pre>
+
 <p>AtomicReference CAS compares references by identity, not equals. AtomicStampedReference also compares expected stamp. Use an appropriate stamping strategy; finite stamps can wrap.</p>
-<p><pre><code>AtomicInteger count = new AtomicInteger();
+<pre><code>AtomicInteger count = new AtomicInteger();
 count.incrementAndGet(); // returns new value
 LongAdder adder = new LongAdder();
 adder.increment();
-System.out.println(adder.sum());</code></pre></p>
+System.out.println(adder.sum());</code></pre>
+
 <p>AtomicInteger/AtomicLong support linearizable single-value updates and reads. LongAdder spreads updates across internal cells under contention; useful for metrics and counters with many writers. <code>sum()</code> is not an atomic snapshot while updates occur. Do not use LongAdder for enforcing exact quotas or compare-and-set decisions. Atomic classes protect their own operations, not invariants involving multiple values.</p>
 <h2 id="49-executor-framework-advanced">4.9 Executor Framework — advanced</h2>
 <p>Executor separates task submission from thread management. ExecutorService adds Future-returning submission and lifecycle. ThreadPoolExecutor parameters:</p>
-<p><pre><code>ExecutorService pool = new ThreadPoolExecutor(
+<pre><code>ExecutorService pool = new ThreadPoolExecutor(
     2, 4, 30, TimeUnit.SECONDS,
     new ArrayBlockingQueue&lt;&gt;(100),
     Executors.defaultThreadFactory(),
-    new ThreadPoolExecutor.AbortPolicy());</code></pre></p>
+    new ThreadPoolExecutor.AbortPolicy());</code></pre>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -322,7 +338,7 @@ System.out.println(adder.sum());</code></pre></p>
 </table></div>
 <p>Custom ThreadFactory can name worker threads and install uncaught exception handler; submitted tasks normally capture exceptions in Future rather than invoking that handler. <code>execute(Runnable)</code> has no Future; <code>submit</code> returns Future and task failure appears via <code>get()</code>.</p>
 <p>Pool sizing: CPU-bound tasks often use roughly available processors (benchmark); I/O-bound tasks may benefit from more concurrency but respect memory, downstream connection pools and limits. Java 21 virtual-thread-per-task executors suit many blocking I/O tasks, not unlimited downstream requests or faster CPU computation. Avoid unbounded task queues for production services without capacity analysis.</p>
-<p><pre><code>ExecutorService pool = Executors.newFixedThreadPool(2);
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(2);
 try {
     Future&lt;Integer&gt; f = pool.submit(() -&gt; 10+20);
     System.out.println(f.get()); // 30
@@ -337,15 +353,17 @@ try {
         pool.shutdownNow();
         Thread.currentThread().interrupt();
     }
-}</code></pre></p>
+}</code></pre>
+
 <p><code>shutdownNow()</code> is best effort; tasks must cooperate with interruption. For Java 21 ExecutorService also implements AutoCloseable; explicit bounded shutdown gives more control. Future.get blocks; get(timeout,unit) may throw TimeoutException without cancelling task.</p>
 <h2 id="410-completablefuture">4.10 CompletableFuture</h2>
 <p>CompletableFuture supports composition of asynchronous stages. <code>supplyAsync</code> returns value, <code>runAsync</code> returns Void. Async methods use default async execution facility (commonly ForkJoinPool.commonPool) unless explicit Executor supplied. Non-async continuations may run on completion thread or calling thread; not necessarily a new thread.</p>
-<p><pre><code>CompletableFuture&lt;Integer&gt; a = CompletableFuture.supplyAsync(() -&gt; 10);
+<pre><code>CompletableFuture&lt;Integer&gt; a = CompletableFuture.supplyAsync(() -&gt; 10);
 CompletableFuture&lt;String&gt; b = a.thenApply(x -&gt; &quot;value=&quot;+x);
 CompletableFuture&lt;String&gt; c = a.thenCompose(x -&gt;
     CompletableFuture.supplyAsync(() -&gt; &quot;value=&quot;+x));
-System.out.println(c.join()); // value=10</code></pre></p>
+System.out.println(c.join()); // value=10</code></pre>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -396,17 +414,19 @@ System.out.println(c.join()); // value=10</code></pre></p>
 </tr>
 </tbody>
 </table></div>
-<p><pre><code>CompletableFuture&lt;Integer&gt; x = CompletableFuture.supplyAsync(() -&gt; 10);
+<pre><code>CompletableFuture&lt;Integer&gt; x = CompletableFuture.supplyAsync(() -&gt; 10);
 CompletableFuture&lt;Integer&gt; y = CompletableFuture.supplyAsync(() -&gt; 20);
 System.out.println(x.thenCombine(y,Integer::sum).join()); // 30
 CompletableFuture.allOf(x,y).join();
 System.out.println(x.join()+y.join()); // 30
-Object first = CompletableFuture.anyOf(x,y).join(); // either result, not guaranteed faster by value</code></pre></p>
+Object first = CompletableFuture.anyOf(x,y).join(); // either result, not guaranteed faster by value</code></pre>
+
 <p>allOf completes when all have completed; if any fail, allOf completes exceptionally. It does not collect individual values automatically. anyOf may complete exceptionally if first completion fails. It does not cancel other tasks. thenApply with an async-returning function creates nested future; thenCompose avoids nesting.</p>
-<p><pre><code>CompletableFuture&lt;Integer&gt; f = CompletableFuture.&lt;Integer&gt;supplyAsync(() -&gt; {
+<pre><code>CompletableFuture&lt;Integer&gt; f = CompletableFuture.&lt;Integer&gt;supplyAsync(() -&gt; {
     throw new IllegalStateException(&quot;failed&quot;);
 }).exceptionally(ex -&gt; 0);
-System.out.println(f.join()); // 0</code></pre></p>
+System.out.println(f.join()); // 0</code></pre>
+
 <p><code>get()</code> exposes checked InterruptedException/ExecutionException; <code>join()</code> reports exceptional completion via unchecked CompletionException (cancellation may throw CancellationException directly). <code>orTimeout</code> completes exceptionally on timeout; <code>completeOnTimeout</code> supplies fallback. Neither automatically stops the underlying computation. Use dedicated executor for blocking I/O and explicit timeouts, error recovery and cancellation. Do not block a bounded executor's workers waiting for tasks queued to the same executor.</p>
 <h2 id="411-concurrent-collections-new-chapter">4.11 Concurrent Collections (new chapter)</h2>
 <p>Ordinary collections are not made thread-safe by declaring their reference volatile. Synchronized wrappers serialize operations using a monitor; concurrent collections permit more concurrency through specialized algorithms. Individual thread-safe operations do not make compound operations automatically atomic.</p>
@@ -471,13 +491,15 @@ System.out.println(f.join()); // 0</code></pre></p>
 </tbody>
 </table></div>
 <p>ConcurrentHashMap and ConcurrentSkipListMap reject null keys/values. BlockingQueue implementations reject null; ConcurrentLinkedQueue rejects null. CopyOnWriteArrayList allows null. Ordinary concurrent iterators are often weakly consistent; CopyOnWriteArrayList iterator is snapshot-based and does not reflect later writes or support iterator mutation. ConcurrentHashMap's size under active updates may be transient, not a synchronization signal.</p>
-<p><pre><code>ConcurrentHashMap&lt;String,LongAdder&gt; freq = new ConcurrentHashMap&lt;&gt;();
-freq.computeIfAbsent(&quot;java&quot;,k -&gt; new LongAdder()).increment();</code></pre></p>
+<pre><code>ConcurrentHashMap&lt;String,LongAdder&gt; freq = new ConcurrentHashMap&lt;&gt;();
+freq.computeIfAbsent(&quot;java&quot;,k -&gt; new LongAdder()).increment();</code></pre>
+
 <p>Per-key compute/merge operations can be atomic; keep mapping functions short and avoid recursive/conflicting updates. The combination above is good for frequency counters where entries are not concurrently removed and exact instantaneous snapshots are not required.</p>
-<p><pre><code>CopyOnWriteArrayList&lt;String&gt; xs = new CopyOnWriteArrayList&lt;&gt;(List.of(&quot;A&quot;));
+<pre><code>CopyOnWriteArrayList&lt;String&gt; xs = new CopyOnWriteArrayList&lt;&gt;(List.of(&quot;A&quot;));
 Iterator&lt;String&gt; it = xs.iterator();
 xs.add(&quot;B&quot;);
-while (it.hasNext()) System.out.println(it.next()); // A only</code></pre></p>
+while (it.hasNext()) System.out.println(it.next()); // A only</code></pre>
+
 <p>Copying each write is O(n) and allocates new backing array; unsuitable for high-write workloads. Snapshot iteration is stable.</p>
 <h3 id="blockingqueue-method-families">BlockingQueue method families</h3>
 <div class="table-wrap"><table>
@@ -516,14 +538,15 @@ while (it.hasNext()) System.out.println(it.next()); // A only</code></pre></p>
 </table></div>
 <p>PriorityBlockingQueue is logically unbounded; put generally does not wait for capacity. Its iterator isn't sorted. LinkedBlockingQueue default capacity is Integer.MAX_VALUE, so set a meaningful limit. SynchronousQueue put and take rendezvous without buffering. ConcurrentLinkedQueue poll returns null immediately if empty; no blocking wait. ConcurrentSkipListMap offers expected O(log n) key operations and sorted navigation.</p>
 <h3 id="synchronized-vs-concurrent-collections">Synchronized vs concurrent collections</h3>
-<p><pre><code>List&lt;Integer&gt; xs = Collections.synchronizedList(new ArrayList&lt;&gt;());
+<pre><code>List&lt;Integer&gt; xs = Collections.synchronizedList(new ArrayList&lt;&gt;());
 synchronized(xs) { // manual lock for traversal/compound actions
     for (Integer n : xs) System.out.println(n);
-}</code></pre></p>
+}</code></pre>
+
 <p>Use synchronized wrapper when simple coarse-grained locking is adequate. Use ConcurrentHashMap for highly concurrent maps, CopyOnWriteArrayList for read-heavy snapshots, BlockingQueue for producer-consumer coordination. Collections.unmodifiableList is not thread safety.</p>
 <h2 id="412-eight-implementation-questions-with-solutions">4.12 Eight implementation questions (with solutions)</h2>
 <h3 id="1-thread-safe-singleton-implementation-only-pattern-trade-offs-in-lld">1. Thread-safe Singleton (implementation only; pattern trade-offs in LLD)</h3>
-<p><pre><code>final class Singleton {
+<pre><code>final class Singleton {
     private static volatile Singleton instance;
     private Singleton() {}
     static Singleton getInstance() {
@@ -536,10 +559,11 @@ synchronized(xs) { // manual lock for traversal/compound actions
         }
         return s;
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>Double-checked locking requires volatile for safe publication; inner check prevents second creation after waiting for lock. Simpler alternative: initialization-on-demand holder <code>private static class Holder { static final Singleton INSTANCE = new Singleton(); }</code> and return Holder.INSTANCE. Enum singleton also uses class initialization. Singleton scope is per defining classloader, not necessarily entire distributed system.</p>
 <h3 id="2-producer-consumer-using-blockingqueue">2. Producer-consumer using BlockingQueue</h3>
-<p><pre><code>class ProducerConsumer {
+<pre><code>class ProducerConsumer {
     public static void main(String[] args) throws InterruptedException {
         BlockingQueue&lt;Integer&gt; q = new ArrayBlockingQueue&lt;&gt;(3);
         Thread producer = new Thread(() -&gt; {
@@ -557,10 +581,11 @@ synchronized(xs) { // manual lock for traversal/compound actions
         producer.start(); consumer.start();
         producer.join(); consumer.join();
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>Normal uninterrupted output: 1 through 5 in order. This demo has one producer/consumer and a reserved sentinel; real cancellation/failure handling must ensure the peer is also stopped (otherwise it can remain blocked). With multiple consumers use suitable termination signalling for all.</p>
 <h3 id="3-two-threads-print-odd-and-even-in-sequence">3. Two threads print odd and even in sequence</h3>
-<p><pre><code>class OddEven {
+<pre><code>class OddEven {
     private int n=1;
     synchronized void print(int parity) throws InterruptedException {
         while (n&lt;=10) {
@@ -582,10 +607,11 @@ synchronized(xs) { // manual lock for traversal/compound actions
         });
         odd.start(); even.start(); odd.join(); even.join();
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>Output 1..10 under normal execution. Same monitor protects counter; while waits for parity, notifyAll wakes peers after progress. For externally interruptible production use a shared cancellation flag and notifyAll when a worker exits early.</p>
 <h3 id="4-three-threads-print-numbers-in-sequence">4. Three threads print numbers in sequence</h3>
-<p><pre><code>class OrderedPrint {
+<pre><code>class OrderedPrint {
     private int next=1;
     synchronized void print(int id) throws InterruptedException {
         while (next&lt;=12) {
@@ -608,10 +634,11 @@ synchronized(xs) { // manual lock for traversal/compound actions
         }
         for(Thread t:ts) t.join();
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>T0 prints 1,4,7,10; T1 prints 2,5,8,11; T2 prints 3,6,9,12. Global order is 1..12 in uninterrupted execution. The same cancellation caveat as odd/even applies.</p>
 <h3 id="5-thread-safe-bank-account">5. Thread-safe bank account</h3>
-<p><pre><code>class BankAccount {
+<pre><code>class BankAccount {
     private long balance; // smallest currency units, e.g. paise
     BankAccount(long initial) {
         if(initial&lt;0) throw new IllegalArgumentException();
@@ -628,25 +655,28 @@ synchronized(xs) { // manual lock for traversal/compound actions
         return true;
     }
     synchronized long getBalance() { return balance; }
-}</code></pre></p>
+}</code></pre>
+
 <p>Both deposit and withdraw use same monitor. Check and subtraction are atomic relative to other account operations. Separate locks for both would allow lost updates. For transfers between accounts, also establish global lock ordering or another atomic transaction strategy. This is an in-memory demo, not a durable banking transaction system.</p>
 <h3 id="6-deadlock-demonstration-and-prevention">6. Deadlock demonstration and prevention</h3>
 <p>Deadlock requires mutual exclusion, hold-and-wait, no forced preemption and circular wait (Coffman conditions). The following inconsistent order can deadlock (run only as a demonstration, not inside your main suite):</p>
-<p><pre><code>Object a=new Object(), b=new Object();
+<pre><code>Object a=new Object(), b=new Object();
 Thread t1=new Thread(() -&gt; { synchronized(a) { synchronized(b) {} } });
 Thread t2=new Thread(() -&gt; { synchronized(b) { synchronized(a) {} } });
-// t1.start(); t2.start(); // possible deadlock, scheduling dependent</code></pre></p>
+// t1.start(); t2.start(); // possible deadlock, scheduling dependent</code></pre>
+
 <p>Fix: acquire resources in a consistent global order.</p>
-<p><pre><code>Runnable safe = () -&gt; {
+<pre><code>Runnable safe = () -&gt; {
     synchronized(a) {
         synchronized(b) { /* work */ }
     }
 };
 Thread x=new Thread(safe), y=new Thread(safe);
-x.start(); y.start(); x.join(); y.join();</code></pre></p>
+x.start(); y.start(); x.join(); y.join();</code></pre>
+
 <p>Both acquire a then b, removing circular wait for these locks. Other approaches: avoid holding multiple locks, timed tryLock with release/retry, or higher-level concurrency constructs. Use thread dumps to diagnose. Starvation = indefinite lack of access; livelock = active retries without progress; deadlock = threads waiting on each other.</p>
 <h3 id="7-thread-safe-counter">7. Thread-safe counter</h3>
-<p><pre><code>class SafeCounter {
+<pre><code>class SafeCounter {
     private final AtomicInteger n=new AtomicInteger();
     void increment() { n.incrementAndGet(); }
     int get() { return n.get(); }
@@ -655,10 +685,11 @@ SafeCounter c=new SafeCounter();
 Runnable work=()-&gt;{ for(int i=0;i&lt;10000;i++) c.increment(); };
 Thread a=new Thread(work), b=new Thread(work);
 a.start(); b.start(); a.join(); b.join();
-System.out.println(c.get()); // 20000</code></pre></p>
+System.out.println(c.get()); // 20000</code></pre>
+
 <p>Atomic increments prevent lost updates and join ensures both workers complete. Volatile alone would not suffice for ++. A synchronized increment/read pair also works. LongAdder is good for high-contention metrics where exact concurrent snapshots aren't required.</p>
 <h3 id="8-asynchronous-api-calls-with-completablefuture">8. Asynchronous API calls with CompletableFuture</h3>
-<p><pre><code>// Local demonstration functions; replace with real HTTP calls in your project.
+<pre><code>// Local demonstration functions; replace with real HTTP calls in your project.
 ExecutorService io=Executors.newFixedThreadPool(4);
 try {
     CompletableFuture&lt;String&gt; user=CompletableFuture.supplyAsync(()-&gt;&quot;User: Ravi&quot;,io);
@@ -668,7 +699,8 @@ try {
         .orTimeout(2,TimeUnit.SECONDS)
         .exceptionally(ex-&gt;&quot;Report unavailable&quot;);
     System.out.println(report.join()); // normally User: Ravi, risk score: 87
-} finally { io.shutdown(); }</code></pre></p>
+} finally { io.shutdown(); }</code></pre>
+
 <p>The two independent operations can overlap; combine when both complete. Timeout/failure yields fallback, not automatic cancellation. In a backend application, Java HttpClient.sendAsync returns CompletableFuture and can be composed without wrapping blocking calls. Configure network timeouts, downstream concurrency limits, logging and an appropriate executor lifecycle.</p>
 <h2 id="rapid-interview-revision">Rapid interview revision</h2>
 <div class="table-wrap"><table>

@@ -104,7 +104,7 @@
 </ul>
 <h3 id="1-synchronized-method-fixing-race-conditions"><strong>1. Synchronized Method (Fixing Race Conditions)</strong></h3>
 <p>Adding <code>synchronized</code> to an instance method acquires the <strong>intrinsic monitor lock of the calling object (</strong> <strong>this</strong> <strong>)</strong>, making multi-step operations atomic.</p>
-<p><pre><code>class Counter {
+<pre><code>class Counter {
     private int count = 0;
 
     // Synchronized method guarantees mutual exclusion and atomicity
@@ -138,10 +138,11 @@ public class Main {
         // Always 20,000 
     }
 }
-</code></pre></p>
-<h3 id="2-synchronized-block-b37"><strong>2. Synchronized Block (<code>this</code>)</strong></h3>
+</code></pre>
+
+<h3 id="2-synchronized-block-this"><strong>2. Synchronized Block (<code>this</code>)</strong></h3>
 <p>Synchronizing only the critical section instead of the entire method body avoids unnecessary performance overhead.</p>
-<p><pre><code>class Counter {
+<pre><code>class Counter {
     private int count = 0;
 
     public void increment() {
@@ -154,9 +155,10 @@ public class Main {
         // Non-critical operations run concurrently here
     }
 }
-</code></pre></p>
-<h3 id="3-object-level-lock-behavior-b38-and-b39"><strong>3. Object-Level Lock Behavior (<code>m1()</code> and <code>m2()</code>)</strong></h3>
-<p>All synchronized instance methods in a class share the <strong>same single object monitor lock</strong>.<br />
+</code></pre>
+
+<h3 id="3-object-level-lock-behavior-m1-and-m2"><strong>3. Object-Level Lock Behavior (<code>m1()</code> and <code>m2()</code>)</strong></h3>
+<p>All synchronized instance methods in a class share the <strong>same single object monitor lock</strong>.</p>
 <pre><code>class Test {
     public synchronized void m1() {
         System.out.println(&quot;M1 entered by &quot; + Thread.currentThread().getName());
@@ -176,9 +178,10 @@ public class Main {
 // Thread 1 calls obj.m1() -&gt; Acquires obj&#x27;s lock
 // Thread 2 calls obj.m2() -&gt; BLOCKED until obj.m1() completes 
 // If obj1 and obj2 are distinct instances, t1.obj1.m1() and t2.obj2.m2() run concurrently .
-</code></pre></p>
+</code></pre>
+
 <h3 id="4-custom-lock-objects-decoupling-operations"><strong>4. Custom Lock Objects (Decoupling Operations)</strong></h3>
-<p>Instantiating distinct <code>Object</code> instances allows unrelated critical sections to execute concurrently without blocking each other.<br />
+<p>Instantiating distinct <code>Object</code> instances allows unrelated critical sections to execute concurrently without blocking each other.</p>
 <pre><code>class Bank {
     // Dedicated lock tokens 
     private final Object balanceLock = new Object();
@@ -207,10 +210,11 @@ public void badMethod() {
         // NO mutual exclusion occurs because every thread gets its own lock
     }
 }
-</code></pre></p>
+</code></pre>
+
 <h3 id="5-static-synchronization-class-level-locks"><strong>5. Static Synchronization (Class-Level Locks)</strong></h3>
 <p>Static synchronized methods acquire the lock on the <strong>Class</strong> <strong>object (</strong> <strong>Counter.class</strong> <strong>)</strong>, which is completely independent of instance locks.</p>
-<p><pre><code>class Counter {
+<pre><code>class Counter {
     private static int count = 0;
 
     // Option A: Method-level static sync
@@ -224,9 +228,10 @@ public void badMethod() {
             count++;
         }
     }
-}</code></pre></p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/problem-with-multithreading/"><span>Previous</span>Problem with Multithreading</a><a class="next" href="/n/oops/inter-thread-communication/"><span>Next</span>Inter Thread Communication</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-motivation-core-guarantees">1. Motivation &amp; Core Guarantees</a><a class="note-link toc-h3" href="#2-lock-acquisition-mechanics-thread-states">2. Lock Acquisition Mechanics &amp; Thread States</a><a class="note-link toc-h3" href="#3-object-level-locks-monitor-locks">3. Object-Level Locks (Monitor Locks)</a><a class="note-link toc-h3" href="#4-synchronized-methods-vs-synchronized-blocks">4. Synchronized Methods vs. Synchronized Blocks</a><a class="note-link toc-h3" href="#5-custom-lock-objects">5. Custom Lock Objects</a><a class="note-link toc-h3" href="#6-static-synchronization-class-level-locks">6. Static Synchronization (Class-Level Locks)</a><a class="note-link toc-h3" href="#7-internal-conceptual-mechanics-cas">7. Internal Conceptual Mechanics &amp; CAS</a><a class="note-link toc-h3" href="#8-overheads-limitations">8. Overheads &amp; Limitations</a><a class="note-link toc-h3" href="#1-synchronized-method-fixing-race-conditions">1. Synchronized Method (Fixing Race Conditions)</a><a class="note-link toc-h3" href="#2-synchronized-block-b37">2. Synchronized Block ( B37 )</a><a class="note-link toc-h3" href="#3-object-level-lock-behavior-b38-and-b39">3. Object-Level Lock Behavior ( B38  and  B39 )</a><a class="note-link toc-h3" href="#4-custom-lock-objects-decoupling-operations">4. Custom Lock Objects (Decoupling Operations)</a><a class="note-link toc-h3" href="#5-static-synchronization-class-level-locks">5. Static Synchronization (Class-Level Locks)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+}</code></pre>
+
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/oops/problem-with-multithreading/"><span>Previous</span>Problem with Multithreading</a><a class="next" href="/n/oops/inter-thread-communication/"><span>Next</span>Inter Thread Communication</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#1-motivation-core-guarantees">1. Motivation &amp; Core Guarantees</a><a class="note-link toc-h3" href="#2-lock-acquisition-mechanics-thread-states">2. Lock Acquisition Mechanics &amp; Thread States</a><a class="note-link toc-h3" href="#3-object-level-locks-monitor-locks">3. Object-Level Locks (Monitor Locks)</a><a class="note-link toc-h3" href="#4-synchronized-methods-vs-synchronized-blocks">4. Synchronized Methods vs. Synchronized Blocks</a><a class="note-link toc-h3" href="#5-custom-lock-objects">5. Custom Lock Objects</a><a class="note-link toc-h3" href="#6-static-synchronization-class-level-locks">6. Static Synchronization (Class-Level Locks)</a><a class="note-link toc-h3" href="#7-internal-conceptual-mechanics-cas">7. Internal Conceptual Mechanics &amp; CAS</a><a class="note-link toc-h3" href="#8-overheads-limitations">8. Overheads &amp; Limitations</a><a class="note-link toc-h3" href="#1-synchronized-method-fixing-race-conditions">1. Synchronized Method (Fixing Race Conditions)</a><a class="note-link toc-h3" href="#2-synchronized-block-this">2. Synchronized Block (this)</a><a class="note-link toc-h3" href="#3-object-level-lock-behavior-m1-and-m2">3. Object-Level Lock Behavior (m1() and m2())</a><a class="note-link toc-h3" href="#4-custom-lock-objects-decoupling-operations">4. Custom Lock Objects (Decoupling Operations)</a><a class="note-link toc-h3" href="#5-static-synchronization-class-level-locks">5. Static Synchronization (Class-Level Locks)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

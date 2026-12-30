@@ -30,11 +30,12 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Message Queue</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Message Queue</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Basics</nav>
 <p>Nowadays Modern Architecture  is made up connection of small independent building blocks .</p>
 <p>Now these de-coupled blocks we can easily develop , deploy, maintain .</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Queue semantics</p><p>Queues support asynchronous work. Direct calls remain useful for immediate results. Persistence and acknowledgment settings determine delivery behavior.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Queue semantics</p><p>Queues support asynchronous work. Direct calls remain useful for immediate results. Persistence and acknowledgment settings determine delivery behavior.</p></div>
+
 <p>Use queues for asynchronous handoff. Synchronous calls also work when an immediate response is required. Durability depends on persistence and acknowledgment policy.</p>
 <p><mark>Message Queue provides communication and co-ordination for independent blocks .</mark></p>
 <p>Message Queue :-<br />
@@ -49,7 +50,7 @@
 - if queue size large then add more consumers <br />
 - if Queue is almost empty reduce consumers</p>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/data-centre/"><span>Previous</span>Data Centre</a><a class="next" href="/n/system-design/logging-metric-automation/"><span>Next</span>Logging, Metric, Automation</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/data-centre/"><span>Previous</span>Data Centre</a><a class="next" href="/n/system-design/logging-metric-automation/"><span>Next</span>Logging, Metric, Automation</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

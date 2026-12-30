@@ -32,12 +32,13 @@
 </header>
 <div class="workspace"><main class="document"><h1 class="note-title">Strings</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
-<p>two distinct mechanisms for creating string instances:<br />
+<p>two distinct mechanisms for creating string instances:</p>
 <pre><code>// 1. Literal approach
 String s1 = &quot;Hello&quot;; 
 
 // 2. new operator approach
-String s2 = new String(&quot;Hello&quot;); </code></pre></p>
+String s2 = new String(&quot;Hello&quot;); </code></pre>
+
 <h3 id="why-java-strings-are-immutable"><strong>Why Java Strings are Immutable</strong></h3>
 <ol>
 <li><strong>Security:</strong> Strings store sensitive parameters such as usernames, passwords, file paths, and database URLs. Immutability ensures these values cannot be modified maliciously or accidentally across callers</li>
@@ -51,29 +52,27 @@ String s2 = new String(&quot;Hello&quot;); </code></pre></p>
 <p><strong>Only compile-time constants are placed in the String Pool. Strings constructed or evaluated dynamically at runtime are allocated in standard Heap memory.</strong></p>
 </blockquote>
 <ul>
-<li>
-<p><strong>Case 1 (Compile-Time Resolution):</strong><br />
+<li><strong>Case 1 (Compile-Time Resolution):</strong></li>
+</ul>
 <pre><code>String s1 = &quot;JA&quot; + &quot;VA&quot;; // Resolved by the compiler directly into &quot;JAVA&quot;
 String s2 = &quot;JAVA&quot;;
-System.out.println(s1 == s2); // true (both refer to the pooled &quot;JAVA&quot;)</code></pre><br />
-Because both components are string literals, the compiler concatenates them during compilation into a single pooled literal.</p>
-</li>
-<li>
-<p><strong>Case 2 (Runtime Dynamic Evaluation):</strong><br />
+System.out.println(s1 == s2); // true (both refer to the pooled &quot;JAVA&quot;)</code></pre>
+<p>Because both components are string literals, the compiler concatenates them during compilation into a single pooled literal.</p>
+<ul>
+<li><strong>Case 2 (Runtime Dynamic Evaluation):</strong></li>
+</ul>
 <pre><code>String s1 = &quot;JA&quot;;
 String s2 = s1 + &quot;VA&quot;; // s1 is a variable; evaluated at runtime
 String s3 = &quot;JAVA&quot;;
-System.out.println(s2 == s3); // false</code></pre><br />
-Because <code>s1</code> is a reference variable, concatenation cannot be resolved at compile time. It evaluates at runtime, allocating a new object in standard heap memory.</p>
-</li>
-<li>
-<p><strong>Case 3 (Direct Assignment):</strong><br />
+System.out.println(s2 == s3); // false</code></pre>
+<p>Because <code>s1</code> is a reference variable, concatenation cannot be resolved at compile time. It evaluates at runtime, allocating a new object in standard heap memory.</p>
+<ul>
+<li><strong>Case 3 (Direct Assignment):</strong></li>
+</ul>
 <pre><code>String s1 = &quot;JAVA&quot;;
 String s2 = s1;
-System.out.println(s1 == s2); // true (simple assignment resolves at compile-time)</code></pre><br />
-Both reference variables point to the exact same pooled literal</p>
-</li>
-</ul>
+System.out.println(s1 == s2); // true (simple assignment resolves at compile-time)</code></pre>
+<p>Both reference variables point to the exact same pooled literal</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

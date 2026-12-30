@@ -41,7 +41,8 @@
    <code>this</code> is a reserved keyword in Java that stores a reference pointing to the <strong>current object</strong> being created or executed</p>
 <p>4) <strong>The</strong> <strong>final</strong> <strong>Keyword (Constants &amp; Immutability)</strong>:<br />
    Marking a variable as <code>final</code> locks its value, making it an unmodifiable <strong>Constant</strong></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Class initialization</p><p>A static initializer runs when the class is initialized. Loading its bytecode alone need not execute the block.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Class initialization</p><p>A static initializer runs when the class is initialized. Loading its bytecode alone need not execute the block.</p></div>
+
 <p>^review-fix</p>
 <div class="table-wrap"><table>
 <thead>
@@ -70,7 +71,7 @@
 </tbody>
 </table></div>
 <p>eg:</p>
-<p><pre><code>Static Variables (Fields) :
+<pre><code>Static Variables (Fields) :
 class Student {
     static String college = &quot;IIIT&quot;;  // shared by all // static (class-level)
     String name; // instance (object-level)
@@ -111,8 +112,8 @@ public class Main {
 ### Rules:
 - Can’t access **non-static fields(Variable)** directly
 - Can be called **without an object**
-  
-  
+
+
   Static Blocks:- Used for **initializing static variables** or one-time setup (e.g., DB connection loading)
   class App {
     static {
@@ -141,8 +142,10 @@ public class Main {
 }
 
 
-</code></pre></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Static block example</p><p>The message now describes initialization so the printed output reflects the actual trigger.</p></div></p>
+</code></pre>
+
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Static block example</p><p>The message now describes initialization so the printed output reflects the actual trigger.</p></div>
+
 <h3 id="things-to-watch">Things to Watch :</h3>
 <ul>
 <li><code>static</code> methods <strong>can’t use</strong> <code>this</code> <strong>or</strong> <code>super</code></li>
@@ -150,7 +153,7 @@ public class Main {
 <li>Don’t overuse static — it <strong>breaks OOP if abused</strong> (e.g., global state)</li>
 </ul>
 <h2 id="why-main-is-static-in-java"><strong>Why</strong> <strong>main</strong> <strong>is Static in Java</strong></h2>
-<h4 id="method-signature-b13"><strong>Method Signature</strong>: <code>public static void main(String[] args)</code></h4>
+<h4 id="method-signature-public-static-void-mainstring-args"><strong>Method Signature</strong>: <code>public static void main(String[] args)</code></h4>
 <ul>
 <li><strong>The Problem Without</strong> <strong>static</strong>: If <code>main</code> were a non-static instance method, the JVM would have to instantiate an object of the execution class (<code>new Demo4()</code>) before invoking <code>main()</code>.</li>
 <li><strong>The Solution</strong>: Marking <code>main</code> as <code>static</code> allows the JVM to execute <code>ClassName.main()</code> directly upon launching, without requiring prior object creation.</li>

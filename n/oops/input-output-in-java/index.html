@@ -38,10 +38,11 @@
 <li><strong>Network I/O:</strong> Exchanging data across the internet via API calls, client-server requests, and sockets </li>
 <li><strong>Memory I/O:</strong> Reading from and writing to internal memory buffers</li>
 </ul>
-<p>Classic statement <code>System.out.println(&quot;Hello&quot;);</code> relies on three distinct Java components:<br />
+<p>Classic statement <code>System.out.println(&quot;Hello&quot;);</code> relies on three distinct Java components:</p>
 <pre><code>   System       .         out          .      println(&quot;Hello&quot;);
 [Class Name]      [Static Variable]          [Method Invocation]
-</code></pre></p>
+</code></pre>
+
 <h3 id="component-breakdown"><strong>Component Breakdown</strong></h3>
 <ol>
 <li><strong>System</strong> <strong>Class:</strong><br />
@@ -51,7 +52,7 @@
 - Declared inside <code>System</code> as: <code>public static final PrintStream out;</code><br />
 - Because it is declared <strong>static</strong>, it belongs to the <code>System</code> class and is accessed directly via <code>System.out</code> without needing to instantiate a <code>System</code> object (<code>new System()</code>)<br />
 - Marked <strong>final</strong> so its reference cannot be reassigned<br />
-- The runtime object referred to by <code>out</code> is an instance of **PrintStream</li>
+- The runtime object referred to by <code>out</code> is an instance of PrintStream</li>
 <li><strong>println()</strong> <strong>Method:</strong><br />
 - A method belonging to the <strong>PrintStream</strong> class.<br />
 - Accepts arguments (such as a <code>String</code>), prints them to the console, and terminates the line with a newline character (<code>\n</code>)</li>
@@ -71,40 +72,40 @@
 </li>
 </ul>
 <h3 id="the-abstract-stream-hierarchy"><strong>The Abstract Stream Hierarchy</strong></h3>
-<p>Both <code>InputStream</code> and <code>OutputStream</code> are <strong>abstract classes</strong> defined in `java.io</p>
+<p>Both <code>InputStream</code> and <code>OutputStream</code> are <strong>abstract classes</strong> defined in java.io</p>
 <ul>
 <li><strong>InputStream</strong> declares an abstract <code>read()</code> method. Concrete subclasses include:<ul>
 <li><code>BufferedInputStream</code> (which backs <code>System.in</code>)[</li>
 <li><code>FileInputStream</code></li>
 <li><code>ByteArrayInputStream</code></li>
-<li>`DataInputStream</li>
+<li>DataInputStream</li>
 </ul>
 </li>
 <li><strong>OutputStream</strong> declares an abstract <code>write()</code> method Concrete subclasses include:<ul>
 <li><code>PrintStream</code> (used by <code>System.out</code> and <code>System.err</code>)</li>
 <li><code>FileOutputStream</code></li>
 <li><code>ByteArrayOutputStream</code></li>
-<li>`BufferedOutputStream</li>
+<li>BufferedOutputStream</li>
 </ul>
 </li>
 </ul>
-<h2 id="4reading-input-via-b32-and-b33"><strong>4.Reading Input via <code>System.in</code> and <code>read()</code></strong></h2>
-<h3 id="what-is-b34"><strong>What is <code>System.in</code>?</strong></h3>
+<h2 id="4reading-input-via-systemin-and-read"><strong>4.Reading Input via <code>System.in</code> and <code>read()</code></strong></h2>
+<h3 id="what-is-systemin"><strong>What is <code>System.in</code>?</strong></h3>
 <ul>
-<li>Declared inside the <code>System</code> class as: `public static final InputStream in</li>
+<li>Declared inside the <code>System</code> class as: public static final InputStream in</li>
 <li>By default, <code>System.in</code> is tied to standard input—the <strong>keyboard</strong></li>
 </ul>
-<h3 id="using-b37"><strong>Using <code>System.in.read()</code></strong></h3>
+<h3 id="using-systeminread"><strong>Using <code>System.in.read()</code></strong></h3>
 <ul>
 <li>The <code>read()</code> method reads raw data from the input stream</li>
 <li><strong>Return Type:</strong> Returns an <strong>int</strong> representing the <strong>ASCII value</strong> of the byte read<ul>
-<li>Example: Pressing the key <code>&#x27;A&#x27;</code> returns the integer `65</li>
+<li>Example: Pressing the key <code>&#x27;A&#x27;</code> returns the integer 65</li>
 </ul>
 </li>
-<li><strong>Checked Exception:</strong> Requires handling or declaring <strong>throws IOException</strong> from `java.io</li>
-<li><strong>Typecasting:</strong> To retrieve the character rather than its numeric ASCII code, explicit typecasting is required: `(char) System.in.read()</li>
+<li><strong>Checked Exception:</strong> Requires handling or declaring <strong>throws IOException</strong> from java.io</li>
+<li><strong>Typecasting:</strong> To retrieve the character rather than its numeric ASCII code, explicit typecasting is required: (char) System.in.read()</li>
 </ul>
-<h3 id="major-limitations-of-b40"><strong>Major Limitations of <code>System.in.read()</code></strong></h3>
+<h3 id="major-limitations-of-systeminread"><strong>Major Limitations of <code>System.in.read()</code></strong></h3>
 <ol>
 <li><strong>Reads Exactly One Byte at a Time:</strong><br />
 - It only consumes a single byte from the OS input buffe</li>
@@ -114,24 +115,25 @@
 - Each single-byte read triggers an <strong>Operating System (OS) system call</strong> to pull data from the OS buffer<br />
 - Reading a 1,000-character input requires 1,000 separate OS calls, creating massive overhead</li>
 </ol>
-<h2 id="5-the-b43-hierarchy-and-b44"><strong>5. The <code>Reader</code> Hierarchy and <code>BufferedReader</code></strong></h2>
+<h2 id="5-the-reader-hierarchy-and-bufferedreader"><strong>5. The <code>Reader</code> Hierarchy and <code>BufferedReader</code></strong></h2>
 <p>To overcome byte-level reading bottlenecks and character encoding complexities, Java introduced the abstract <strong>Reader</strong> <strong>class</strong> in <code>java.io</code>, which works directly with <strong>streams of characters</strong> rather than streams of byte</p>
-<p><pre><code>               Reader (Abstract Class)
+<pre><code>               Reader (Abstract Class)
               /           |           \
      BufferedReader  InputStreamReader  FileReader
-</code></pre></p>
-<h3 id="b46"><strong><code>BufferedReader</code></strong></h3>
+</code></pre>
+
+<h3 id="bufferedreader"><strong><code>BufferedReader</code></strong></h3>
 <ul>
 <li><strong>Internal Memory Buffer:</strong> Maintains an internal buffer in <strong>program memory (Java heap)</strong>].</li>
 <li><strong>Bulk Chunk Fetching:</strong> Instead of requesting one character per OS call, it reads a large chunk of data in a single OS operation into its Java buffer. Subsequent character reads pull directly from fast application memory without OS context switches</li>
 </ul>
-<h3 id="b47-the-bridge-class"><strong><code>InputStreamReader</code>: The Bridge Class</strong></h3>
+<h3 id="inputstreamreader-the-bridge-class"><strong><code>InputStreamReader</code>: The Bridge Class</strong></h3>
 <ul>
 <li><strong>Incompatibility Problem:</strong> <code>System.in</code> is an <code>InputStream</code> (<strong>byte stream</strong>), but <code>BufferedReader</code> requires a <code>Reader</code> (<strong>character stream</strong></li>
 <li><strong>Adapter Pattern:</strong> <strong>InputStreamReader</strong> acts as an adapter/bridge that converts a stream of bytes into a stream of characters.</li>
 </ul>
-<h3 id="wiring-b52-and-b53"><strong>Wiring <code>BufferedReader</code> and <code>InputStreamReader</code></strong></h3>
-<p><pre><code>// Step-by-step instantiation:
+<h3 id="wiring-bufferedreader-and-inputstreamreader"><strong>Wiring <code>BufferedReader</code> and <code>InputStreamReader</code></strong></h3>
+<pre><code>// Step-by-step instantiation:
 InputStreamReader isr = new InputStreamReader(System.in);
  // Byte stream -&gt;; Character stream
 BufferedReader br = new BufferedReader(isr);             
@@ -139,24 +141,25 @@ BufferedReader br = new BufferedReader(isr);
 
 // Standard inline pattern:
 BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // [44]
-</code></pre></p>
+</code></pre>
+
 <h3 id="reading-lines"><strong>Reading Lines</strong></h3>
 <ul>
-<li>Calling <strong>br.readLine()</strong> reads an entire line of text as a `String</li>
+<li>Calling <strong>br.readLine()</strong> reads an entire line of text as a String</li>
 </ul>
-<h3 id="limitations-of-b54"><strong>Limitations of <code>BufferedReader</code></strong></h3>
+<h3 id="limitations-of-bufferedreader"><strong>Limitations of <code>BufferedReader</code></strong></h3>
 <ul>
 <li><strong>String-Only Output:</strong> <code>readLine()</code> can only return a <code>String</code></li>
 <li><strong>Manual Parsing Required:</strong> To read primitive data types (e.g., integers or floats), strings must be manually parsed (e.g., <code>Integer.parseInt(br.readLine())</code>).</li>
-<li><strong>Checked Exceptions:</strong> Requires handling or propagating `IOException.</li>
+<li><strong>Checked Exceptions:</strong> Requires handling or propagating IOException.</li>
 </ul>
-<h2 id="6-the-modern-alternative-b58-class"><strong>6. The Modern Alternative: <code>Scanner</code> Class</strong></h2>
+<h2 id="6-the-modern-alternative-scanner-class"><strong>6. The Modern Alternative: <code>Scanner</code> Class</strong></h2>
 <p>Introduced in <strong>Java 1.5</strong>, the <strong>Scanner</strong> class was designed to simplify user input and eliminate verbose boilerplate].</p>
 <h3 id="key-characteristics"><strong>Key Characteristics</strong></h3>
 <ul>
 <li><strong>Package:</strong> Resides in <strong>java.util</strong>, not <code>java.io. It is a utility class that acts as a high-level wrapper over sources like </code>InputStream<code>, </code>File<code>, or </code>String</li>
 <li><strong>No Checked Exceptions:</strong> Does not force <code>throws IOException</code> for standard console reading</li>
-<li><strong>Constructor:</strong> Takes an input source, typically standard input: `new Scanner(System.in)</li>
+<li><strong>Constructor:</strong> Takes an input source, typically standard input: new Scanner(System.in)</li>
 </ul>
 <h3 id="tokenization-delimiters"><strong>Tokenization &amp; Delimiters</strong></h3>
 <ul>
@@ -164,7 +167,7 @@ BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // [44
 <li>By default, it uses <strong>whitespace</strong> (spaces, tabs, newlines) as the delimiter.</li>
 <li>Example: The string <code>&quot;Hello I am Aditya&quot;</code> is parsed into four separate tokens.</li>
 </ul>
-<h3 id="common-b65-methods"><strong>Common <code>Scanner</code> Methods</strong></h3>
+<h3 id="common-scanner-methods"><strong>Common <code>Scanner</code> Methods</strong></h3>
 <ul>
 <li><strong>next()</strong> <strong>:</strong> Reads and returns the next single word/token (stops at whitespace</li>
 <li><strong>nextLine()</strong> <strong>:</strong> Reads the complete line up until the Enter key / newline</li>
@@ -178,7 +181,7 @@ BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // [44
 </ul>
 </li>
 </ul>
-<h2 id="7-comparison-b73-vs-b74"><strong>7. Comparison: <code>Scanner</code> vs. <code>BufferedReader</code></strong></h2>
+<h2 id="7-comparison-scanner-vs-bufferedreader"><strong>7. Comparison: <code>Scanner</code> vs. <code>BufferedReader</code></strong></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -190,8 +193,8 @@ BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // [44
 <tbody>
 <tr>
 <td><strong>Package</strong></td>
-<td><code>java.io                                                            | </code>java.util</td>
-<td></td>
+<td><code>java.io</td>
+<td></code>java.util</td>
 </tr>
 <tr>
 <td><strong>Stream Type</strong></td>
@@ -210,7 +213,7 @@ BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // [44
 </tr>
 <tr>
 <td><strong>Speed &amp; Performance</strong></td>
-<td>**Fast &amp; highly optimized</td>
+<td>Fast &amp; highly optimized</td>
 <td><strong>Slower</strong> due to parsing and tokenization overhead</td>
 </tr>
 <tr>
@@ -225,7 +228,7 @@ BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // [44
 </tr>
 </tbody>
 </table></div>
-<nav class="note-nav"><a class="prev" href="/n/oops/streams/"><span>Previous</span>Streams</a><a class="next" href="/n/oops/intro/"><span>Next</span>Intro</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#component-breakdown">Component Breakdown</a><a class="note-link toc-h3" href="#the-abstract-stream-hierarchy">The Abstract Stream Hierarchy</a><a class="note-link toc-h2" href="#4reading-input-via-b32-and-b33">4.Reading Input via  B32  and  B33 </a><a class="note-link toc-h3" href="#what-is-b34">What is  B34 ?</a><a class="note-link toc-h3" href="#using-b37">Using  B37 </a><a class="note-link toc-h3" href="#major-limitations-of-b40">Major Limitations of  B40 </a><a class="note-link toc-h2" href="#5-the-b43-hierarchy-and-b44">5. The  B43  Hierarchy and  B44 </a><a class="note-link toc-h3" href="#b46"> B46 </a><a class="note-link toc-h3" href="#b47-the-bridge-class"> B47 : The Bridge Class</a><a class="note-link toc-h3" href="#wiring-b52-and-b53">Wiring  B52  and  B53 </a><a class="note-link toc-h3" href="#reading-lines">Reading Lines</a><a class="note-link toc-h3" href="#limitations-of-b54">Limitations of  B54 </a><a class="note-link toc-h2" href="#6-the-modern-alternative-b58-class">6. The Modern Alternative:  B58  Class</a><a class="note-link toc-h3" href="#key-characteristics">Key Characteristics</a><a class="note-link toc-h3" href="#tokenization-delimiters">Tokenization &amp; Delimiters</a><a class="note-link toc-h3" href="#common-b65-methods">Common  B65  Methods</a><a class="note-link toc-h2" href="#7-comparison-b73-vs-b74">7. Comparison:  B73  vs.  B74 </a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/streams/"><span>Previous</span>Streams</a><a class="next" href="/n/oops/intro/"><span>Next</span>Intro</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#component-breakdown">Component Breakdown</a><a class="note-link toc-h3" href="#the-abstract-stream-hierarchy">The Abstract Stream Hierarchy</a><a class="note-link toc-h2" href="#4reading-input-via-systemin-and-read">4.Reading Input via System.in and read()</a><a class="note-link toc-h3" href="#what-is-systemin">What is System.in?</a><a class="note-link toc-h3" href="#using-systeminread">Using System.in.read()</a><a class="note-link toc-h3" href="#major-limitations-of-systeminread">Major Limitations of System.in.read()</a><a class="note-link toc-h2" href="#5-the-reader-hierarchy-and-bufferedreader">5. The Reader Hierarchy and BufferedReader</a><a class="note-link toc-h3" href="#bufferedreader">BufferedReader</a><a class="note-link toc-h3" href="#inputstreamreader-the-bridge-class">InputStreamReader: The Bridge Class</a><a class="note-link toc-h3" href="#wiring-bufferedreader-and-inputstreamreader">Wiring BufferedReader and InputStreamReader</a><a class="note-link toc-h3" href="#reading-lines">Reading Lines</a><a class="note-link toc-h3" href="#limitations-of-bufferedreader">Limitations of BufferedReader</a><a class="note-link toc-h2" href="#6-the-modern-alternative-scanner-class">6. The Modern Alternative: Scanner Class</a><a class="note-link toc-h3" href="#key-characteristics">Key Characteristics</a><a class="note-link toc-h3" href="#tokenization-delimiters">Tokenization &amp; Delimiters</a><a class="note-link toc-h3" href="#common-scanner-methods">Common Scanner Methods</a><a class="note-link toc-h2" href="#7-comparison-scanner-vs-bufferedreader">7. Comparison: Scanner vs. BufferedReader</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

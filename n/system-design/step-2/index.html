@@ -39,7 +39,8 @@
 <p>where to put rate limiter ? <br />
 <img src="/content/06%20System%20Design/01%20System%20Design/03%20System%20Design%20Intermediate/99%20images/Pasted%20image%2020261014191815.png" alt="Pasted image 20261014191815.png" loading="lazy"><br />
 <img src="/content/06%20System%20Design/01%20System%20Design/03%20System%20Design%20Intermediate/99%20images/Pasted%20image%2020261014191919.png" alt="Pasted image 20261014191919.png" loading="lazy"></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Gateway deployment</p><p>A gateway may be managed or self-hosted. The deployment choice affects who maintains availability and quota coordination.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Gateway deployment</p><p>A gateway may be managed or self-hosted. The deployment choice affects who maintains availability and quota coordination.</p></div>
+
 <p>we can also use API gateway, managed or self-hosted, that support many more things including rate limiter like ip whitelisting ,authentication , etc...</p>
 <p>so which to use server side or gateway side for rate limiter ?<br />
 depends :<br />
@@ -127,9 +128,10 @@ depends :<br />
 </li>
 </ol>
 <h2 id="high-level-architecture">High-level architecture</h2>
-<p><div class="callout callout-note"><p class="callout-title">Added · Fresher review 2026</p><p>Client → gateway → identify caller and route → atomic quota check → service or HTTP 429 with Retry-After when known. An edge IP limit can run before authentication. Apply a separate user quota after authentication.</p>
+<div class="callout callout-note"><p class="callout-title">Added · Fresher review 2026</p><p>Client → gateway → identify caller and route → atomic quota check → service or HTTP 429 with Retry-After when known. An edge IP limit can run before authentication. Apply a separate user quota after authentication.</p>
 <p>Token bucket of capacity 5 refills at 2/s. Five requests at once pass. The sixth waits 0.5 s for a token. On each request set tokens to min(capacity, old + elapsed × rate), update time and debit one only if available. Use a shared atomic operation across instances and a consistent clock. Expire idle keys after they could fully refill.</p>
-<p>Two independent servers each allowing 5 can admit 10. Test concurrency at the boundary. On store failure, choose a conservative local allowance for low-risk reads or deny expensive operations. Monitor rejection rate, backend latency and false positives for shared IPs.</p></div></p>
+<p>Two independent servers each allowing 5 can admit 10. Test concurrency at the boundary. On store failure, choose a conservative local allowance for low-risk reads or deny expensive operations. Monitor rejection rate, backend latency and false positives for shared IPs.</p></div>
+
 <p><a href="/review-register/">Review register</a></p>
 <nav class="note-nav"><a class="prev" href="/n/system-design/step-1/"><span>Previous</span>Step 1</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#rate-limiting-algos">RATE LIMITING ALGOS :</a><a class="note-link toc-h2" href="#high-level-architecture">High-level architecture</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"

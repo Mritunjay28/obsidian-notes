@@ -38,11 +38,11 @@
 <li>It is known for its user-friendly syntax and powerful capabilities, SQL is widely used across industries.</li>
 </ul>
 <p>SQL query execution.<br />
-- <strong><em>*Input:</em></strong><em> The user sends a SQL query (like SELECT or INSERT).<br />
-- </em><strong><em>Parsing:</em></strong><em> The system checks if the query is written correctly.<br />
-- </em><strong><em>Optimization:</em></strong><em> It chooses the fastest way to run the query.<br />
-- </em><strong><em>Execution:</em></strong><em> The database runs the query.<br />
-- </em><strong><em>Output:</em></strong>* The result or confirmation is sent back to the user.</p>
+- <strong>Input:</strong> The user sends a SQL query (like SELECT or INSERT).<br />
+- <strong>Parsing:</strong> The system checks if the query is written correctly.<br />
+- <strong>Optimization:</strong> It chooses the fastest way to run the query.<br />
+- <strong>Execution:</strong> The database runs the query.<br />
+- <strong>Output:</strong> The result or confirmation is sent back to the user.</p>
 <h3 id="the-exact-order-of-sql-execution">The Exact Order of SQL Execution</h3>
 <p>Never confuse how you <em>write</em> a query with how the SQL engine <em>executes</em> it:</p>
 <ol>
@@ -59,15 +59,15 @@
 </ol>
 <h2 id="rules-for-writing-sql-queries">Rules for Writing SQL Queries</h2>
 <ul>
-<li><strong><em>*Semicolon (;):</em></strong>* Ends an SQL statement.</li>
-<li><strong><em>*Case-Insensitive:</em></strong>* SQL keywords like SELECT and INSERT are not case-sensitive.</li>
-<li><strong><em>*Whitespace:</em></strong>* Spaces and new lines are allowed for better readability.</li>
-<li><strong><em>*Reserved Words:</em></strong>* Do not use SQL keywords as names, or write them in quotes/backticks.</li>
+<li><strong>Semicolon (;):</strong> Ends an SQL statement.</li>
+<li><strong>Case-Insensitive:</strong> SQL keywords like SELECT and INSERT are not case-sensitive.</li>
+<li><strong>Whitespace:</strong> Spaces and new lines are allowed for better readability.</li>
+<li><strong>Reserved Words:</strong> Do not use SQL keywords as names, or write them in quotes/backticks.</li>
 <li>Single-line: -- comment</li>
 <li>Multi-line: /<em> comment  </em>/</li>
-<li><strong><em>*Data Constraints:</em></strong>* Use NOT NULL, UNIQUE, PRIMARY KEY, etc., to ensure data accuracy.</li>
-<li><strong><em>*String Values:</em></strong>* Enclose strings in single quotes ('text').</li>
-<li><strong><em>*Naming Rules:</em></strong>*<ul>
+<li><strong>Data Constraints:</strong> Use NOT NULL, UNIQUE, PRIMARY KEY, etc., to ensure data accuracy.</li>
+<li><strong>String Values:</strong> Enclose strings in single quotes ('text').</li>
+<li><strong>Naming Rules:</strong><ul>
 <li>We Start with a letter</li>
 <li>We can only use Max 30 characters</li>
 <li>We only use letters, numbers and underscores (_)</li>
@@ -175,20 +175,20 @@
 </table></div>
 <h2 id="benefits-of-sql">Benefits of SQL</h2>
 <ul>
-<li><strong><em>*Efficient:</em></strong>* Works fast even with large and complex data.</li>
-<li><strong><em>*Standard:</em></strong>* Works on most database systems.</li>
-<li><strong><em>*Scalable:</em></strong>* Can handle small to very large databases.</li>
-<li><strong><em>*Flexible:</em></strong>* Supports advanced logic using extensions like PL/SQL or T-SQL.</li>
+<li><strong>Efficient:</strong> Works fast even with large and complex data.</li>
+<li><strong>Standard:</strong> Works on most database systems.</li>
+<li><strong>Scalable:</strong> Can handle small to very large databases.</li>
+<li><strong>Flexible:</strong> Supports advanced logic using extensions like PL/SQL or T-SQL.</li>
 </ul>
 <h2 id="limitations-of-sql">Limitations of SQL</h2>
 <ul>
-<li><strong><em>*Complex:</em></strong>* Advanced tuning and optimization can be difficult.</li>
-<li><strong><em>*Scalability Issues:</em></strong>* Not ideal for huge or unstructured data.</li>
-<li><strong><em>*Different Versions:</em></strong>* Some SQL features vary by database.</li>
-<li><strong><em>*Not Real-Time:</em></strong>* Traditional SQL is not built for real-time analytics.</li>
+<li><strong>Complex:</strong> Advanced tuning and optimization can be difficult.</li>
+<li><strong>Scalability Issues:</strong> Not ideal for huge or unstructured data.</li>
+<li><strong>Different Versions:</strong> Some SQL features vary by database.</li>
+<li><strong>Not Real-Time:</strong> Traditional SQL is not built for real-time analytics.</li>
 </ul>
-<p><strong><em>*Syntax:</em></strong>*</p>
-<p><pre><code>CREATE DATABASE database_name;
+<p><strong>Syntax:</strong></p>
+<pre><code>CREATE DATABASE database_name;
 
 
 CREATE DATABASE IF NOT EXISTS GeeksForGeeks;
@@ -197,8 +197,9 @@ SHOW DATABASES;
 
 USE database_name;
 
-DROP DATABASE GeeksForGeeks;</code></pre></p>
-<p><pre><code>CREATE TABLE table_name  
+DROP DATABASE GeeksForGeeks;</code></pre>
+
+<pre><code>CREATE TABLE table_name  
 (  
 Column1 datatype (size),  
 column2 datatype (size),  
@@ -236,9 +237,10 @@ SELECT CustomerID, CustomerName
 FROM customer;
 
 
-</code></pre></p>
+</code></pre>
+
 <h2 id="select-query">SELECT Query</h2>
-<p><pre><code>SELECT column1,column2.... FROM table_name;
+<pre><code>SELECT column1,column2.... FROM table_name;
 
 ### Select Specific Column
 
@@ -277,9 +279,10 @@ HAVING COUNT(*) &gt;= 2;
 
 SELECT * FROM Customer ORDER BY Age DESC;
 
-</code></pre></p>
+</code></pre>
+
 <h2 id="where-clause">WHERE Clause</h2>
-<p><pre><code>### Where Clause with Logical Operators
+<pre><code>### Where Clause with Logical Operators
 
 SELECT * FROM Employees WHERE Age=24;
 
@@ -300,10 +303,10 @@ WHERE Name LIKE &#x27;L%&#x27;;
 ### ****Where Clause with IN**** Operator
 
 SELECT Name FROM Employees  
-WHERE Age IN (21,23);</code></pre><br />
-<img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260522173421.png" alt="Pasted image 20260522173421.png" loading="lazy"></p>
+WHERE Age IN (21,23);</code></pre>
+<p><img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260522173421.png" alt="Pasted image 20260522173421.png" loading="lazy"></p>
 <h2 id="delete-statement">DELETE Statement</h2>
-<p><pre><code>###  Deleting Single Record
+<pre><code>###  Deleting Single Record
 
 DELETE FROM Employees   
 WHERE NAME = &#x27;Ethan&#x27;;
@@ -323,21 +326,23 @@ DELETE FROM Employees;
 BEGIN TRANSACTION;
 DELETE FROM Employees
 WHERE department = &#x27;Development&#x27;;  
-  
+
 -- If needed, you can rollback the deletion  
-ROLLBACK;</code></pre></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Filtered DELETE</p><p>The statement now ends after WHERE. A semicolon after the table name would run an unrestricted DELETE before the filter. The rollback example was tested on two disposable rows.</p></div></p>
+ROLLBACK;</code></pre>
+
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Filtered DELETE</p><p>The statement now ends after WHERE. A semicolon after the table name would run an unrestricted DELETE before the filter. The rollback example was tested on two disposable rows.</p></div>
+
 <p>^review-fix</p>
 <h2 id="insert-into-statement">INSERT INTO Statement</h2>
-<p><pre><code>### Inserting Data into All Columns
+<pre><code>### Inserting Data into All Columns
 
-  
+
 INSERT INTO Student (ROLL_NO, NAME, ADDRESS, PHONE, AGE)   
 VALUES  (1, &#x27;Liam&#x27;, &#x27;New York&#x27;, &#x27;xxxxxxxxxx&#x27;, 18),  
    (2, &#x27;Sophia&#x27;, &#x27;Berlin&#x27;, &#x27;xxxxxxxxxx&#x27;, 18),  
    (3, &#x27;Akira&#x27;, &#x27;Tokyo&#x27;, &#x27;xxxxxxxxxx&#x27;, 20),  
    (4, &#x27;Carlos&#x27;, &#x27;Tokyo&#x27;, &#x27;xxxxxxxxxx&#x27;, 18);
-   
+
 ### Inserting Data into Specific Columns
 
 INSERT INTO Student (ROLL_NO, NAME, AGE)   
@@ -367,13 +372,15 @@ FROM OldStudent;
 INSERT INTO Student  
 SELECT * FROM OldStudent  
 WHERE Age &gt; 20;
-</code></pre></p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Added</mark> · SQL safety</p><p>Examples are independent. Practise in a disposable schema. A DELETE without WHERE affects every row. Check selected rows before changing them. DDL rollback, TRUNCATE behavior and identity reset vary by engine. Logical query order is separate from the optimizer’s physical plan.</p></div></p>
+</code></pre>
+
+<div class="callout callout-warning"><p class="callout-title"><mark>Added</mark> · SQL safety</p><p>Examples are independent. Practise in a disposable schema. A DELETE without WHERE affects every row. Check selected rows before changing them. DDL rollback, TRUNCATE behavior and identity reset vary by engine. Logical query order is separate from the optimizer’s physical plan.</p></div>
+
 <h2 id="drop-and-truncate">DROP and TRUNCATE</h2>
-<p><strong><em>*Syntax:</em></strong>*</p>
+<p><strong>Syntax:</strong></p>
 <p>DROP object object_name ;</p>
 <p>eg : DROP TABLE table_name; , DROP DATABASE database_name;</p>
-<p><strong><em>*Syntax:</em></strong>*</p>
+<p><strong>Syntax:</strong></p>
 <p>TRUNCATE TABLE  table_name;</p>
 <p><img src="/content/02%20DBMS/01%20DBMS/02%20SQL/99%20imagess/Pasted%20image%2020260522174102.png" alt="Pasted image 20260522174102.png" loading="lazy"></p>
 <p><a href="/review-register/">Review register</a></p>

@@ -88,14 +88,14 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="1-b10"><strong>1. <code>Thread.sleep(long millis)</code></strong></h3>
+<h3 id="1-threadsleeplong-millis"><strong>1. <code>Thread.sleep(long millis)</code></strong></h3>
 <ul>
 <li><strong>Function:</strong> Suspends the execution of the currently executing thread for a specified duration in milliseconds</li>
 <li><strong>State Transition:</strong> Moves the thread from <code>RUNNABLE</code> to <code>TIMED_WAITING</code>, returning to <code>RUNNABLE</code> once the time elapses</li>
 <li><strong>Exception:</strong> Throws <code>InterruptedException</code>, a checked exception requiring explicit <code>try-catch</code> handling or declaration via <code>throws</code></li>
 <li><strong>Lock Retention:</strong> Calling <code>sleep()</code> pauses thread execution <strong>without releasing any acquired monitor locks</strong>, forcing competing threads waiting on those locks to remain blocked</li>
 </ul>
-<h3 id="2-b18-b19"><strong>2. <code>join()</code> &amp; <code>join(long millis)</code></strong></h3>
+<h3 id="2-join-joinlong-millis"><strong>2. <code>join()</code> &amp; <code>join(long millis)</code></strong></h3>
 <ul>
 <li><strong>Function:</strong> Forces the calling thread (e.g., <code>main</code>) to pause execution until the target thread finishes its task.</li>
 <li><strong>Parameterless</strong> <strong>join()</strong> <strong>:</strong> Moves the caller to the <code>WAITING</code> state until the target thread reaches <code>TERMINATED</code>.</li>
@@ -103,13 +103,13 @@
 <li><strong>Determinism:</strong> Solves the non-deterministic interleaving of threads by enforcing explicit sequencing dependencies between tasks.</li>
 <li><strong>Exception:</strong> Throws <code>InterruptedException</code> if interrupted while waiting.</li>
 </ul>
-<h3 id="3-b25"><strong>3. <code>Thread.yield()</code></strong></h3>
+<h3 id="3-threadyield"><strong>3. <code>Thread.yield()</code></strong></h3>
 <ul>
 <li><strong>Function:</strong> A static method indicating that the current thread is willing to surrender its current CPU time slice to other ready threads of equal priority.</li>
 <li><strong>State Transition:</strong> Moves the thread to <code>RUNNABLE</code>; it <strong>never</strong> transitions to <code>WAITING</code>, <code>TIMED_WAITING</code>, or <code>BLOCKED</code>.</li>
 <li><strong>OS Scheduler Dependency:</strong> Treated merely as a non-binding suggestion/request to the OS scheduler. The OS can freely ignore it, making its behavior unpredictable and largely unsuitable for production code</li>
 </ul>
-<h3 id="4-thread-interruption-b30-b31-b32"><strong>4. Thread Interruption (<code>interrupt</code>, <code>isInterrupted</code>, <code>interrupted</code>)</strong></h3>
+<h3 id="4-thread-interruption-interrupt-isinterrupted-interrupted"><strong>4. Thread Interruption (<code>interrupt</code>, <code>isInterrupted</code>, <code>interrupted</code>)</strong></h3>
 <p>Java does not support forcibly stopping threads, relying instead on a cooperative signaling mechanism centered around an internal boolean flag (<code>interrupt flag</code>, default: <code>false</code>).<br />
 - <strong>t.interrupt()</strong> <strong>:</strong> Sets the target thread's interrupt flag to <code>true</code>. It does not abruptly stop code execution.<br />
 - <strong>Graceful Thread Cancellation:</strong> A worker thread checks its own status (e.g., inside a loop condition <code>!Thread.currentThread().isInterrupted()</code>) and cleanly exits when flagged.<br />
@@ -117,19 +117,19 @@
     - <strong>t.isInterrupted()</strong> <strong>(Instance):</strong> Inspects and returns the flag's current boolean status without modifying it.<br />
     - <strong>Thread.interrupted()</strong> <strong>(Static):</strong> Returns the current thread's interrupt status and <strong>resets the flag back to</strong> <strong>false</strong>.<br />
 - <strong>Impact on Waiting/Sleeping Threads:</strong> If a thread is in <code>WAITING</code> or <code>TIMED_WAITING</code> (via <code>sleep()</code> or <code>join()</code>) when <code>interrupt()</code> is called, it wakes up prematurely, clears its interrupt status flag, and throws <code>InterruptedException</code>.</p>
-<h3 id="5-b43"><strong>5. <code>isAlive()</code></strong></h3>
+<h3 id="5-isalive"><strong>5. <code>isAlive()</code></strong></h3>
 <ul>
 <li><strong>Function:</strong> Returns <code>true</code> if the thread has been started via <code>.start()</code> and has not yet completed its <code>run()</code> method.</li>
 <li><strong>Lifecycle Boundary:</strong> Returns <code>false</code> in the <code>NEW</code> state (before <code>start()</code>) and in the <code>TERMINATED</code> state (after execution finishes).</li>
 </ul>
-<h3 id="6-identification-inspection-b51-b52-b53"><strong>6. Identification &amp; Inspection (<code>currentThread</code>, <code>setName</code>, <code>getName</code>)</strong></h3>
+<h3 id="6-identification-inspection-currentthread-setname-getname"><strong>6. Identification &amp; Inspection (<code>currentThread</code>, <code>setName</code>, <code>getName</code>)</strong></h3>
 <ul>
 <li><strong>Thread.currentThread()</strong> <strong>:</strong> Static method providing an object reference to the thread currently executing the instruction.</li>
 <li><strong>Naming:</strong> Default naming follows patterns like <code>&quot;main&quot;</code>, <code>&quot;Thread-0&quot;</code>, etc.</li>
 <li><strong>setName(String)</strong> <strong>&amp;</strong> <strong>getName()</strong> <strong>:</strong> Assigns and inspects custom identifiers, which are vital for diagnostics, debugging, and tracing worker threads in logs and thread pools.</li>
 <li><strong>getId()</strong> <strong>Status:</strong> Deprecated in modern Java because IDs do not correlate with thread execution priority or sequence.</li>
 </ul>
-<h3 id="7-thread-priorities-b56-b57"><strong>7. Thread Priorities (<code>setPriority</code>, <code>getPriority</code>)</strong></h3>
+<h3 id="7-thread-priorities-setpriority-getpriority"><strong>7. Thread Priorities (<code>setPriority</code>, <code>getPriority</code>)</strong></h3>
 <p>Every Java thread possesses an integer priority ranging from 1 to 10 that provides a scheduling hint to the OS:</p>
 <ul>
 <li><strong>Thread.MIN_PRIORITY</strong> = <code>1</code></li>
@@ -138,15 +138,17 @@
 <li><strong>Enforcement:</strong> Schedulers are not bound to honor Java priorities; the underlying OS may respect them, partially weigh them, or disregard them completely</li>
 </ul>
 <h3 id="8-user-threads-vs-daemon-threads"><strong>8. User Threads vs. Daemon Threads</strong></h3>
-<p>Java divides all threads into two categories:<br />
+<p>Java divides all threads into two categories:</p>
 <pre><code>Java Threads
  ├── User Threads    ──► High priority / Primary application logic (e.g., main thread)
- └── Daemon Threads  ──► Low priority background service tasks (e.g., Garbage Collector)</code></pre><br />
-- <strong>User Threads:</strong> Crucial tasks that keep the JVM runtime alive; the application process will not terminate as long as at least one user thread remains active, even if <code>main</code> has finished.<br />
-- <strong>Daemon Threads:</strong> Background service providers. As soon as all user threads finish executing, <strong>the JVM halts immediately</strong>, abruptly terminating all daemon threads regardless of their execution state.<br />
-- <strong>Configuration:</strong> Configured using <code>t.setDaemon(true)</code> strictly <strong>before</strong> invoking <code>t.start()</code>.<br />
-- <strong>Primary Real-World Example:</strong> The Java <strong>Garbage Collector (GC)</strong> runs as a daemon thread so it automatically shuts down once user application code ceases</p>
-<nav class="note-nav"><a class="prev" href="/n/oops/thread-lifecycle/"><span>Previous</span>Thread LifeCycle</a><a class="next" href="/n/oops/problem-with-multithreading/"><span>Next</span>Problem with Multithreading</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#quick-reference-summary">Quick Reference Summary</a><a class="note-link toc-h3" href="#1-b10">1.  B10 </a><a class="note-link toc-h3" href="#2-b18-b19">2.  B18  &amp;  B19 </a><a class="note-link toc-h3" href="#3-b25">3.  B25 </a><a class="note-link toc-h3" href="#4-thread-interruption-b30-b31-b32">4. Thread Interruption ( B30 ,  B31 ,  B32 )</a><a class="note-link toc-h3" href="#5-b43">5.  B43 </a><a class="note-link toc-h3" href="#6-identification-inspection-b51-b52-b53">6. Identification &amp; Inspection ( B51 ,  B52 ,  B53 )</a><a class="note-link toc-h3" href="#7-thread-priorities-b56-b57">7. Thread Priorities ( B56 ,  B57 )</a><a class="note-link toc-h3" href="#8-user-threads-vs-daemon-threads">8. User Threads vs. Daemon Threads</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+ └── Daemon Threads  ──► Low priority background service tasks (e.g., Garbage Collector)</code></pre>
+<ul>
+<li><strong>User Threads:</strong> Crucial tasks that keep the JVM runtime alive; the application process will not terminate as long as at least one user thread remains active, even if <code>main</code> has finished.</li>
+<li><strong>Daemon Threads:</strong> Background service providers. As soon as all user threads finish executing, <strong>the JVM halts immediately</strong>, abruptly terminating all daemon threads regardless of their execution state.</li>
+<li><strong>Configuration:</strong> Configured using <code>t.setDaemon(true)</code> strictly <strong>before</strong> invoking <code>t.start()</code>.</li>
+<li><strong>Primary Real-World Example:</strong> The Java <strong>Garbage Collector (GC)</strong> runs as a daemon thread so it automatically shuts down once user application code ceases</li>
+</ul>
+<nav class="note-nav"><a class="prev" href="/n/oops/thread-lifecycle/"><span>Previous</span>Thread LifeCycle</a><a class="next" href="/n/oops/problem-with-multithreading/"><span>Next</span>Problem with Multithreading</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#quick-reference-summary">Quick Reference Summary</a><a class="note-link toc-h3" href="#1-threadsleeplong-millis">1. Thread.sleep(long millis)</a><a class="note-link toc-h3" href="#2-join-joinlong-millis">2. join() &amp; join(long millis)</a><a class="note-link toc-h3" href="#3-threadyield">3. Thread.yield()</a><a class="note-link toc-h3" href="#4-thread-interruption-interrupt-isinterrupted-interrupted">4. Thread Interruption (interrupt, isInterrupted, interrupted)</a><a class="note-link toc-h3" href="#5-isalive">5. isAlive()</a><a class="note-link toc-h3" href="#6-identification-inspection-currentthread-setname-getname">6. Identification &amp; Inspection (currentThread, setName, getName)</a><a class="note-link toc-h3" href="#7-thread-priorities-setpriority-getpriority">7. Thread Priorities (setPriority, getPriority)</a><a class="note-link toc-h3" href="#8-user-threads-vs-daemon-threads">8. User Threads vs. Daemon Threads</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

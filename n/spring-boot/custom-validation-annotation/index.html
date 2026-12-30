@@ -30,10 +30,10 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Custom Validation Annotation</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Custom Validation Annotation</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 1 Introduction And Spring MVC</nav>
 <p>A custom Jakarta Bean Validation constraint is an annotation. Here is a field-level example using the Jakarta validation API. Put public types in separate files with the appropriate imports.</p>
-<p><pre><code>@Target({ElementType.FIELD, ElementType.PARAMETER})
+<pre><code>@Target({ElementType.FIELD, ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = SlotCodeValidator.class)
 public @interface SlotCode {
@@ -46,7 +46,8 @@ public class SlotCodeValidator implements ConstraintValidator&lt;SlotCode, Strin
     public boolean isValid(String value, ConstraintValidatorContext context) {
         return value == null || value.matches(&quot;[A-Z]{2}[0-9]{4}&quot;);
     }
-}</code></pre></p>
+}</code></pre>
+
 <p>Use @NotNull separately when mandatory. With @Valid on the request body, test AB1234, ab1234, missing value and an overlong value. Match annotation targets to the intended placement.</p>
 <p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250928151139.png" alt="Pasted image 20250928151139.png" loading="lazy"></p>
 <p>while implementing constraintValidator first is the validation class and second one is the type of field you are going to accept  when using annotation </p>
@@ -54,8 +55,8 @@ public class SlotCodeValidator implements ConstraintValidator&lt;SlotCode, Strin
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250928150922.png" alt="Pasted image 20250928150922.png" loading="lazy"></p>
 <p>then use validation class name as annotation<br />
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250928151922.png" alt="Pasted image 20250928151922.png" loading="lazy"></p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/custom-response-wrapper/"><span>Previous</span>Custom Response Wrapper</a><a class="next" href="/n/spring-boot/service-layer/"><span>Next</span>Service Layer</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/custom-response-wrapper/"><span>Previous</span>Custom Response Wrapper</a><a class="next" href="/n/spring-boot/service-layer/"><span>Next</span>Service Layer</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

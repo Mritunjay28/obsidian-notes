@@ -42,7 +42,8 @@
 - <code>StringBuilder</code><br />
 - Arrays<br />
 - <code>ArrayList</code>, <code>HashMap</code>, etc.</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Memory cost</p><p>Immutability permits safe sharing. In-place changes can save allocations. Object lifetime and reuse determine the actual memory cost.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Memory cost</p><p>Immutability permits safe sharing. In-place changes can save allocations. Object lifetime and reuse determine the actual memory cost.</p></div>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -80,7 +81,7 @@
 </tbody>
 </table></div>
 <p>example :</p>
-<p><pre><code>## Immutable
+<pre><code>## Immutable
 public class TestImmutable {
     public static void main(String[] args) {
         String s1 = &quot;Java&quot;;
@@ -99,7 +100,8 @@ public class TestMutable {
         sb.append(&quot; World&quot;);
         System.out.println(sb);  // Output: Java World
     }
-}</code></pre></p>
+}</code></pre>
+
 <h3 id="why-make-objects-immutable">Why Make Objects Immutable</h3>
 <p>Benefits:<br />
 - <strong>Thread-safe</strong> without synchronization.<br />
@@ -112,7 +114,7 @@ rules for above : <br />
 - All fields should be <code>private final</code><br />
 - No setters<br />
 - No method should expose mutable references</p>
-<p><pre><code>final class Person { // class final
+<pre><code>final class Person { // class final
     private final String name; // fields final
     private final int age;
 
@@ -124,7 +126,8 @@ rules for above : <br />
     // No setters
     public String getName() { return name; }
     public int getAge() { return age; }
-}</code></pre></p>
+}</code></pre>
+
 <h2 id="interview-pitfall">Interview Pitfall</h2>
 <blockquote>
 <p>❓ "If you store an object as a key in <code>HashMap</code> and then mutate it — what happens?"</p>

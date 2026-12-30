@@ -51,14 +51,15 @@
 <hr />
 <h3 id="2-abstraction-classification-in-java-low-level-vs-high-level"><strong>2. Abstraction Classification in Java: Low-Level vs. High-Level</strong></h3>
 <p>Java implements abstraction across two primary levels:</p>
-<p><pre><code>                     Abstraction in Java
+<pre><code>                     Abstraction in Java
            ┌──────────────────┴──────────────────┐
            ▼                                     ▼
   Low-Level Abstraction                High-Level Abstraction
 (Concrete Classes, Access Modifiers)    (Abstract Classes, Interfaces)
   • Hides method internals             • Separates WHAT from HOW
   • Keeps data encapsulated            • Decouples caller from runtime types
-</code></pre></p>
+</code></pre>
+
 <h4 id="a-low-level-abstraction"><strong>A. Low-Level Abstraction</strong></h4>
 <ul>
 <li><strong>Mechanism</strong>: Implemented via standard <strong>Concrete Classes</strong> and <strong>access modifiers</strong>[.</li>
@@ -73,7 +74,7 @@
 <h3 id="3-abstract-classes-abstract-keyword"><strong>3. Abstract Classes (</strong> <strong>abstract</strong> <strong>Keyword)</strong></h3>
 <h4 id="a-definition-anatomy"><strong>A. Definition &amp; Anatomy</strong></h4>
 <p>An <strong>Abstract Class</strong> is a restricted class declared with the <code>abstract</code> keyword that serves as a generic parent template for a family of related subclasses.</p>
-<p><pre><code>// Abstract Parent Class
+<pre><code>// Abstract Parent Class
 abstract class Car {
     // Concrete Method (Defined)
     void start() {
@@ -84,15 +85,16 @@ abstract class Car {
     abstract void accelerate();
     abstract void applyBreak();
 }
-</code></pre></p>
+</code></pre>
+
 <h4 id="b-rules-governing-abstract-classes"><strong>B. Rules Governing Abstract Classes</strong></h4>
 <ol>
-<li><strong>Abstract Methods</strong>: Declared with the <code>abstract</code> modifier and terminated with a semicolon <code>;</code> without a method body `{}.</li>
-<li><strong>Class-Level Modifier Rule</strong>: If a class contains at least <strong>one abstract method</strong>, the entire class <strong>must be declared</strong> **abstract</li>
+<li><strong>Abstract Methods</strong>: Declared with the <code>abstract</code> modifier and terminated with a semicolon <code>;</code> without a method body {}.</li>
+<li><strong>Class-Level Modifier Rule</strong>: If a class contains at least <strong>one abstract method</strong>, the entire class <strong>must be declared</strong> abstract</li>
 <li><strong>No Direct Instantiation</strong>: Abstract classes <strong>cannot be instantiated</strong> using the <code>new</code> keyword (<code>Car c = new Car();</code> triggers a compile-time error) because undefined abstract methods cannot be executed directly.</li>
-<li><strong>Mandatory Subclass Implementation</strong>: Any concrete subclass extending an abstract class <strong>must override and define all inherited abstract methods</strong>, or else the subclass itself must be marked `abstract.</li>
+<li><strong>Mandatory Subclass Implementation</strong>: Any concrete subclass extending an abstract class <strong>must override and define all inherited abstract methods</strong>, or else the subclass itself must be marked abstract.</li>
 </ol>
-<p><pre><code>class FuelCar extends Car {
+<pre><code>class FuelCar extends Car {
     @Override
     void accelerate() {
         System.out.println(&quot;Fuel Car is accelerating via combustion engine&quot;);
@@ -103,12 +105,13 @@ abstract class Car {
         System.out.println(&quot;Fuel Car stopped via hydraulic breaks&quot;);
     }
 }
-</code></pre></p>
+</code></pre>
+
 <hr />
 <h3 id="4-interfaces-interface-keyword"><strong>4. Interfaces (</strong> <strong>interface</strong> <strong>Keyword)</strong></h3>
 <h4 id="a-definition-mechanics"><strong>A. Definition &amp; Mechanics</strong></h4>
 <p>An <strong>Interface</strong> in Java is a pure abstraction specification that defines a contract of behaviors without containing instance state or standard method implementations.</p>
-<p><pre><code>// Interface Definition
+<pre><code>// Interface Definition
 interface Flyable {
     void fly(); // Implicitly public and abstract
 }
@@ -120,7 +123,8 @@ class Aeroplane implements Flyable {
         System.out.println(&quot;Aeroplane flying using jet engines&quot;);
     }
 }
-</code></pre></p>
+</code></pre>
+
 <h4 id="b-key-rules-properties"><strong>B. Key Rules &amp; Properties</strong></h4>
 <ul>
 <li><strong>Keywords</strong>: Defined using <code>interface</code> and inherited using the <strong>implements</strong> keyword.</li>
@@ -130,7 +134,7 @@ class Aeroplane implements Flyable {
 </ul>
 <hr />
 <h3 id="5-abstract-class-vs-interface-architectural-decision-criteria"><strong>5. Abstract Class vs. Interface: Architectural Decision Criteria</strong></h3>
-<p><pre><code>             Architectural Purpose &amp;amp; Design Intent
+<pre><code>             Architectural Purpose &amp;amp; Design Intent
  ┌──────────────────────────────────┬──────────────────────────────────┐
  │         Abstract Class           │            Interface             │
  ├──────────────────────────────────┼──────────────────────────────────┤
@@ -140,7 +144,8 @@ class Aeroplane implements Flyable {
  │ E.g., `FuelCar` IS-A `Car`       │ E.g., `Bird` and `Aeroplane`     │
  │ Shares parent state and code     │ both implement `Flyable`         │
  └──────────────────────────────────┴──────────────────────────────────┘
-</code></pre></p>
+</code></pre>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -204,21 +209,22 @@ class Aeroplane implements Flyable {
 <h3 id="7-polymorphism-many-forms"><strong>7. Polymorphism ("Many Forms")</strong></h3>
 <p><span class="embed-missing">Missing file: Pasted image 20261210203626.png</span></p>
 <p>Polymorphism allows a single command, method, or object reference to exhibit different behaviors based on inputs or runtime context.</p>
-<p><pre><code>                         Polymorphism
+<pre><code>                         Polymorphism
            ┌──────────────────┴──────────────────┐
            ▼                                     ▼
 Compile-Time Polymorphism               Runtime Polymorphism
   (Static / Method Overloading)         (Dynamic / Method Overriding)
   • Resolved during compilation         • Resolved at runtime via Heap objects
   • Based on argument signature         • Based on dynamic method dispatch
-</code></pre></p>
+</code></pre>
+
 <hr />
 <h4 id="a-compile-time-polymorphism-method-overloading"><strong>A. Compile-Time Polymorphism (Method Overloading)</strong></h4>
 <ul>
 <li><strong>Mechanism</strong>: Multiple methods in the same class share the <strong>same method name</strong> but have <strong>different parameter signatures</strong> (number, type, or order of arguments).</li>
 <li><strong>Resolution</strong>: The Java compiler determines which method to invoke at compile time based on the passed arguments[.</li>
 </ul>
-<p><pre><code>class Human {
+<pre><code>class Human {
     void run() {
         System.out.println(&quot;Running at 2 km/h&quot;); // Default pace
     }
@@ -229,14 +235,15 @@ Compile-Time Polymorphism               Runtime Polymorphism
         }
     }
 }
-</code></pre></p>
+</code></pre>
+
 <hr />
 <h4 id="b-runtime-polymorphism-method-overriding"><strong>B. Runtime Polymorphism (Method Overriding)</strong></h4>
 <ul>
 <li><strong>Mechanism</strong>: A subclass provides its own specific implementation of a method already defined in its parent class or interface</li>
 <li><strong>Resolution</strong>: Resolved dynamically at runtime using <strong>Dynamic Method Dispatch</strong> based on the actual object instantiated in Heap memory (<code>Parent p = new Child()</code>).</li>
 </ul>
-<p><pre><code>abstract class Animal {
+<pre><code>abstract class Animal {
     abstract void run();
 }
 
@@ -253,22 +260,23 @@ class Human extends Animal {
 // Execution
 Animal a = new Dog(); // Parent reference, Child object
 a.run(); // Executes Dog&#x27;s run() at runtime 
-</code></pre></p>
+</code></pre>
+
 <hr />
 <h3 id="8-special-keywords-restrictions-in-method-overriding"><strong>8. Special Keywords &amp; Restrictions in Method Overriding</strong></h3>
 <ol>
-<li><strong>static</strong> <strong>Methods</strong>: **Cannot be overridden. Static methods belong to the class, not individual instance objects. When a static method is called on a reference variable (<code>Parent p = new Child()</code>), the reference type (<code>Parent</code>) determines execution at compile time (known as <em>Method Hiding</em>).</li>
+<li><strong>static</strong> <strong>Methods</strong>: Cannot be overridden. Static methods belong to the class, not individual instance objects. When a static method is called on a reference variable (<code>Parent p = new Child()</code>), the reference type (<code>Parent</code>) determines execution at compile time (known as _Method Hiding).</li>
 <li><strong>private</strong> <strong>Methods</strong>: <strong>Cannot be overridden</strong> because they are encapsulated within the declaring class and invisible to subclasses.</li>
-<li><strong>final</strong> <strong>Methods</strong>: **Cannot be overridden. Marking a method <code>final</code> locks its implementation permanently.</li>
+<li><strong>final</strong> <strong>Methods</strong>: Cannot be overridden. Marking a method <code>final</code> locks its implementation permanently.</li>
 <li><strong>final</strong> <strong>Classes</strong>: <strong>Cannot be extended/subclassed</strong> at all.</li>
-<li><strong>Variables / Fields</strong>: **Variables are NOT Polymorphic in Java. Variable resolution is determined strictly by the reference variable's declared type at compile time, not by the Heap object.</li>
+<li><strong>Variables / Fields</strong>: Variables are NOT Polymorphic in Java. Variable resolution is determined strictly by the reference variable's declared type at compile time, not by the Heap object.</li>
 </ol>
-<p><pre><code>class A { int x = 10; }
+<pre><code>class A { int x = 10; }
 class B extends A { int x = 20; }
 
 A obj = new B();
 System.out.println(obj.x); // Prints 10 (determined by reference type A, NOT object B) 
-</code></pre></p>
+</code></pre>
 <nav class="note-nav"><a class="prev" href="/n/oops/encapsulation-inheritance/"><span>Previous</span>Encapsulation &amp;&amp; Inheritance</a><a class="next" href="/n/oops/java-interfaces/"><span>Next</span>Java Interfaces</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#2-abstraction-classification-in-java-low-level-vs-high-level">2. Abstraction Classification in Java: Low-Level vs. High-Level</a><a class="note-link toc-h3" href="#3-abstract-classes-abstract-keyword">3. Abstract Classes ( abstract Keyword)</a><a class="note-link toc-h3" href="#4-interfaces-interface-keyword">4. Interfaces ( interface Keyword)</a><a class="note-link toc-h3" href="#5-abstract-class-vs-interface-architectural-decision-criteria">5. Abstract Class vs. Interface: Architectural Decision Criteria</a><a class="note-link toc-h3" href="#6-abstraction-vs-encapsulation-technical-interview-comparison">6. Abstraction vs. Encapsulation (Technical Interview Comparison)</a><a class="note-link toc-h3" href="#7-polymorphism-many-forms">7. Polymorphism (&quot;Many Forms&quot;)</a><a class="note-link toc-h3" href="#8-special-keywords-restrictions-in-method-overriding">8. Special Keywords &amp; Restrictions in Method Overriding</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>

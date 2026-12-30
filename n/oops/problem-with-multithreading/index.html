@@ -49,7 +49,7 @@ A statement like <code>count++</code> appears to be a single action, but it actu
 <li><strong>Increment:</strong> Add 1 to the register value.</li>
 <li><strong>Write:</strong> Save the updated value from the register back to memory.</li>
 </ol>
-<p><pre><code>Thread 1 (T1)                      Thread 2 (T2)                      Memory (count)
+<pre><code>Thread 1 (T1)                      Thread 2 (T2)                      Memory (count)
 ------------------------------------------------------------------------------------
 1. Read count (0)                                                     0
        [Context Switch to T2]
@@ -59,7 +59,8 @@ A statement like <code>count++</code> appears to be a single action, but it actu
        [Context Switch to T1]
 2. Increment to 1                                                     1
 3. Write count (1) [OVERWRITES T2]                                    1
-</code></pre></p>
+</code></pre>
+
 <ul>
 <li>Even though both threads incremented <code>count</code>, the final value is <code>1</code> instead of <code>2</code> because T1 overwrote T2's write with a stale read.</li>
 <li>The same lost-update issue occurs on multi-core systems when threads run in true physical parallelism, as both cores read <code>0</code> simultaneously from memory before writing back <code>1</code>.</li>
@@ -88,7 +89,7 @@ A statement like <code>count++</code> appears to be a single action, but it actu
 <li>When Thread 1 updates a variable on Core 1, it writes the update to its local cache and flushes it to main RAM.</li>
 <li>If Thread 2 on Core 2 continues reading that variable, it may repeatedly read the stale value cached locally in its own CPU cache rather than fetching the fresh value from main RAM.</li>
 </ul>
-<p><pre><code>  Core 1 (Thread 1)                    Core 2 (Thread 2)
+<pre><code>  Core 1 (Thread 1)                    Core 2 (Thread 2)
  ┌─────────────────┐                  ┌─────────────────┐
  │ Local CPU Cache │                  │ Local CPU Cache │
  │ (flag = true)   │                  │ (flag = false)  │ ◄── Reads stale cache
@@ -99,9 +100,10 @@ A statement like <code>count++</code> appears to be a single action, but it actu
  │                      MAIN RAM                        │
  │                   (flag = true)                      │
  └──────────────────────────────────────────────────────┘
-</code></pre></p>
+</code></pre>
+
 <h4 id="code-demonstration"><strong>Code Demonstration</strong></h4>
-<p><pre><code>static boolean flag = false;
+<pre><code>static boolean flag = false;
 
 // Thread 2
 new Thread(() -&gt; {
@@ -115,17 +117,19 @@ new Thread(() -&gt; {
 new Thread(() -&gt; {
     Thread.sleep(1000);
     flag = true; // Updated, but T2 never sees it
-}).start();</code></pre><br />
-- <strong>Why</strong> <strong>System.out.println</strong> <strong>masks visibility:</strong> Adding a print statement inside the <code>while</code> loop makes the loop terminate because <code>System.out.println()</code> internally uses synchronization, which forces CPU cache flushes.<br />
-- <strong>The</strong> <strong>volatile</strong> <strong>Solution:</strong> Declaring <code>static volatile boolean flag = false;</code> guarantees visibility by forcing every read and write to bypass CPU caches and interact directly with main RAM.<br />
-- <strong>Important Distinction:</strong> <code>volatile</code> <strong>does not</strong> solve race conditions or atomicity A <code>volatile int count = 0;</code> still suffers from race conditions during <code>count++</code> because it does not prevent interleaved multi-step execution.</p>
+}).start();</code></pre>
+<ul>
+<li><strong>Why</strong> <strong>System.out.println</strong> <strong>masks visibility:</strong> Adding a print statement inside the <code>while</code> loop makes the loop terminate because <code>System.out.println()</code> internally uses synchronization, which forces CPU cache flushes.</li>
+<li><strong>The</strong> <strong>volatile</strong> <strong>Solution:</strong> Declaring <code>static volatile boolean flag = false;</code> guarantees visibility by forcing every read and write to bypass CPU caches and interact directly with main RAM.</li>
+<li><strong>Important Distinction:</strong> <code>volatile</code> <strong>does not</strong> solve race conditions or atomicity A <code>volatile int count = 0;</code> still suffers from race conditions during <code>count++</code> because it does not prevent interleaved multi-step execution.</li>
+</ul>
 <h3 id="3-the-ordering-problem-instruction-reordering"><strong>3. The Ordering Problem (Instruction Reordering)</strong></h3>
 <h4 id="definition-root-cause"><strong>Definition &amp; Root Cause</strong></h4>
 <p><strong>Instruction Reordering</strong> refers to the compiler and CPU reordering program instructions to optimize execution pipelines and performance.<br />
 - <strong>Single-Thread Guarantee (As-If-Serial):</strong> The compiler and CPU only guarantee that reordering will not alter the outcome of a <strong>single-threaded</strong> execution.<br />
 - <strong>Multi-Thread Failure:</strong> The runtime does not evaluate dependencies across threads.</p>
 <h4 id="reordering-failure-scenario"><strong>Reordering Failure Scenario</strong></h4>
-<p><pre><code>// Initial values: x = 0, flag = false
+<pre><code>// Initial values: x = 0, flag = false
 
 // Thread 1:
 x = 10;
@@ -134,7 +138,8 @@ flag = true;
 // Thread 2:
 if (flag) {
     System.out.println(x);
-}</code></pre></p>
+}</code></pre>
+
 <ul>
 <li><strong>Expected Flow:</strong> If <code>flag</code> is <code>true</code>, <code>x</code> must be <code>10</code>.</li>
 <li><strong>Reordered Execution:</strong> Because <code>x = 10</code> and <code>flag = true</code> are independent, the compiler or CPU may execute <code>flag = true</code> first.</li>

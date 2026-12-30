@@ -46,7 +46,7 @@ spring.security.user.password=admin123</p>
 - Which require login (protected)<br />
 - How login happens (Basic, Form, JWT, etc.)<br />
 - Whether CSRF is enabled</p>
-<p>in a config class <br />
+<p>in a config class </p>
 <pre><code>package com.example.demo.config;
 
 import org.springframework.context.annotation.Bean;
@@ -72,7 +72,8 @@ public class SecurityConfig {
         return http.build();
     }
 }
-</code></pre></p>
+</code></pre>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -123,7 +124,7 @@ public class SecurityConfig {
 <p>It’s a Spring interface . Spring calls this <strong>automatically</strong> when someone tries to log in — it expects you to:<br />
 - Find that user (from memory or DB)<br />
 - Return a <code>UserDetails</code> object (which includes username, password, and roles).</p>
-<p><pre><code>package com.example.demo.config;
+<pre><code>package com.example.demo.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -150,7 +151,7 @@ public class CustomUserDetailsConfig {
                 .password(encoder.encode(&quot;admin123&quot;))
                 .roles(&quot;ADMIN&quot;) // 
                 .build();
-                
+
     // `roles(&quot;ADMIN&quot;)` → Adds `ROLE_ADMIN` automatically (Spring prefixes roles with `ROLE_` internally).
 
         return new InMemoryUserDetailsManager(user, admin); 
@@ -164,9 +165,10 @@ we can replace it with a DB-backed one.
         // Hashes passwords using **BCrypt** (a secure algorithm).
     }
 }
-</code></pre></p>
+</code></pre>
+
 <p>now both user and admin can access this</p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div>
 <nav class="note-nav"><a class="prev" href="/n/spring-boot/spring-security-basics/"><span>Previous</span>Spring Security Basics</a><a class="next" href="/n/spring-boot/db-backed-and-role-based-basic-auth/"><span>Next</span>DB Backed and Role Based Basic Auth</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#custom-security-configuration">Custom Security Configuration</a><a class="note-link toc-h3" href="#custom-user-authentication-using-userdetailsservice">Custom User Authentication (Using UserDetailsService)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>

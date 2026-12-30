@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">DTO(Data Transfer Objects) And Custom Response Code of Method</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">DTO(Data Transfer Objects) And Custom Response Code of Method</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 1 Introduction And Spring MVC</nav>
 <p>Right now, our API directly exposes the <code>User</code> <strong>entity</strong>. That’s not ideal because:</p>
 <ol>
@@ -43,12 +43,13 @@
 - If you expose entity → password leaks in response ❌.<br />
 - If you use DTO → only send name, email, age ✅.</p>
 <p>-&gt; make DTO and ModelMapper PACKAGES AND have classes for the same to Covert Entity to DTO and from DTO to Entity</p>
-<p><pre><code>public ResponseEntity&lt;UserDto&gt; createUser(@Valid @RequestBody UserDto userDto){  
+<pre><code>public ResponseEntity&lt;UserDto&gt; createUser(@Valid @RequestBody UserDto userDto){  
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(userDto));  
 }
-</code></pre></p>
+</code></pre>
+
 <p>when want to sent status code according to operation</p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/annotations/"><span>Previous</span>Annotations</a><a class="next" href="/n/spring-boot/custom-response-wrapper/"><span>Next</span>Custom Response Wrapper</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/annotations/"><span>Previous</span>Annotations</a><a class="next" href="/n/spring-boot/custom-response-wrapper/"><span>Next</span>Custom Response Wrapper</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

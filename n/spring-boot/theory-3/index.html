@@ -47,7 +47,7 @@
 <li>This is why you don’t see the implementation class — Spring wires it automatically.<br />
 Under the hood: Repository → EntityManager → Hibernate → Database.</li>
 </ul>
-<h4 id="entity-annotation-in-spring-data-jpa">**Entity Annotation in Spring Data JPA</h4>
+<h4 id="entity-annotation-in-spring-data-jpa">Entity Annotation in Spring Data JPA</h4>
 <ul>
 <li><code>@Entity</code> → marks class as JPA entity.</li>
 <li><code>@Table(name = &quot;users&quot;)</code> → map entity to DB table.</li>
@@ -56,7 +56,7 @@ Under the hood: Repository → EntityManager → Hibernate → Database.</li>
 <h4 id="get-query-using-jparepository">Get Query using JPARepository</h4>
 <ul>
 <li>Built-in methods like <code>findAll()</code>, <code>findById()</code>, <code>save()</code>.</li>
-<li>Custom query methods → `findByName(String name)</li>
+<li>Custom query methods → findByName(String name)</li>
 <li>Queries auto-generated based on method name</li>
 <li>Use Camel case to write queries  like in example we must have name field in entity then only we use FindByName , if suppose age is their then FindByAge .</li>
 </ul>
@@ -77,8 +77,8 @@ Under the hood: Repository → EntityManager → Hibernate → Database.</li>
 </ul>
 <p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929190931.png" alt="Pasted image 20250929190931.png" loading="lazy"></p>
 <p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929190839.png" alt="Pasted image 20250929190839.png" loading="lazy"></p>
-<h3 id="database-initialization-or-data-seeding">**Database Initialization or Data Seeding</h3>
-<pre><code>- make <code>data.sql</code> or <code>schema.sql</code> in resources package and add sql query / dummy data sql query → Spring Boot auto-runs them at startup.
+<h3 id="database-initialization-or-data-seeding">Database Initialization or Data Seeding</h3>
+<pre><code>- make &lt;code&gt;data.sql&lt;/code&gt; or &lt;code&gt;schema.sql&lt;/code&gt; in resources package and add sql query / dummy data sql query → Spring Boot auto-runs them at startup.
 - in application property added these here classpath mean file is in resources folder
 </code></pre>
 <p><img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929191813.png" alt="Pasted image 20250929191813.png" loading="lazy"></p>
@@ -95,7 +95,7 @@ Under the hood: Repository → EntityManager → Hibernate → Database.</li>
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929193512.png" alt="Pasted image 20250929193512.png" loading="lazy"><br />
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929193530.png" alt="Pasted image 20250929193530.png" loading="lazy"><br />
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020250929193546.png" alt="Pasted image 20250929193546.png" loading="lazy"></p>
-<h3 id="dirty-checking-with-transactional-annotation">**Dirty Checking with Transactional Annotation</h3>
+<h3 id="dirty-checking-with-transactional-annotation">Dirty Checking with Transactional Annotation</h3>
 <ul>
 <li>Hibernate tracks changes in persistent entities inside a transaction.</li>
 <li>At commit, it automatically generates SQL <code>UPDATE</code> if something changed.</li>
@@ -120,7 +120,7 @@ ACID guarantees:</p>
 <li>Define <strong>unique columns</strong> or create <strong>DB indexes</strong> from entity itself.</li>
 <li><code>@Column</code> properties :- <code>nullable</code>, <code>unique</code>, <code>length</code>, <code>precision</code>, <code>scale</code>.</li>
 </ul>
-<h2 id="as-dirty-check-is-then-when-should-you-call-b26-then"><strong>As Dirty check is then When should you call <code>save()</code> then?</strong></h2>
+<h2 id="as-dirty-check-is-then-when-should-you-call-save-then"><strong>As Dirty check is then When should you call <code>save()</code> then?</strong></h2>
 <h3 id="when-repository-save-is-useful">When repository save is useful</h3>
 <ol>
 <li>
@@ -141,7 +141,7 @@ ACID guarantees:</p>
 <p><strong>Bulk updates/inserts outside managed scope</strong> → because dirty checking only works on managed entities.</p>
 </li>
 </ol>
-<p><pre><code>@Service
+<pre><code>@Service
 public class UserService {
 
     @Autowired
@@ -162,10 +162,12 @@ public class UserService {
         // You must call repo.save(user) to merge it back
     }
 }
-</code></pre></p>
-<p>Let’s break this down carefully:<br />
+</code></pre>
+
+<p>Let’s break this down carefully:</p>
 <pre><code>@Transactional
-public void update(User incomingUser) {     repo.save(incomingUser); }</code></pre></p>
+public void update(User incomingUser) {     repo.save(incomingUser); }</code></pre>
+
 <h3 id="1-whats-going-on-here">1. What’s going on here?</h3>
 <ul>
 <li><code>incomingUser</code> is coming <strong>from outside the persistence context</strong> (maybe from the controller → JSON request body → deserialized into a <code>User</code> object).</li>
@@ -175,7 +177,7 @@ public void update(User incomingUser) {     repo.save(incomingUser); }</code></p
 </ul>
 <h3 id="2-alternative-approach-preferred">2. Alternative approach (preferred)</h3>
 <p>Instead of blindly calling <code>save(incomingUser)</code>, you usually do this:</p>
-<p><pre><code>@Transactional
+<pre><code>@Transactional
 public void update(User incomingUser) {
     User managedUser = repo.findById(incomingUser.getId())
                            .orElseThrow(...);
@@ -187,8 +189,8 @@ public void update(User incomingUser) {
     // no need to call save(managedUser)!
     // Hibernate will dirty-check and flush update automatically
 }
-</code></pre><br />
-Here:</p>
+</code></pre>
+<p>Here:</p>
 <ul>
 <li><code>managedUser</code> is attached to the persistence context.</li>
 <li>When you change it, dirty checking will detect modifications and auto-<code>UPDATE</code> at commit.</li>
@@ -199,13 +201,13 @@ Here:</p>
 <li><strong>Detached</strong> — merge and use the result, or load and patch a managed instance.</li>
 <li><strong>Case B: Loading entity inside transaction, modifying it → no <code>save()</code> needed (dirty check works).</strong></li>
 </ul>
-<p><strong><em>Managed by Hibernate</em></strong><br />
+<p><strong>Managed by Hibernate</strong><br />
 - A new entity may become managed via persist, repository save or cascading persist.<br />
 - <strong>Once managed in same transaction → no save needed for changes.</strong><br />
 - Detachment depends on the persistence context lifetime. These examples assume a transaction-scoped context that closes on completion.<br />
 <img src="/content/05%20SpringBoot/99%20images/Pasted%20image%2020251222132850.png" alt="Pasted image 20251222132850.png" loading="lazy"></p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/theory/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/jpa-mapping/"><span>Next</span>JPA Mapping</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#database-initialization-or-data-seeding">**Database Initialization or Data Seeding</a><a class="note-link toc-h3" href="#dirty-checking-with-transactional-annotation">**Dirty Checking with Transactional Annotation</a><a class="note-link toc-h2" href="#as-dirty-check-is-then-when-should-you-call-b26-then">As Dirty check is then When should you call  B26  then?</a><a class="note-link toc-h3" href="#when-repository-save-is-useful">When repository save is useful</a><a class="note-link toc-h3" href="#1-whats-going-on-here">1. What’s going on here?</a><a class="note-link toc-h3" href="#2-alternative-approach-preferred">2. Alternative approach (preferred)</a><a class="note-link toc-h3" href="#3-key-takeaway">3. Key takeaway</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/theory/"><span>Previous</span>Theory</a><a class="next" href="/n/spring-boot/jpa-mapping/"><span>Next</span>JPA Mapping</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#database-initialization-or-data-seeding">Database Initialization or Data Seeding</a><a class="note-link toc-h3" href="#dirty-checking-with-transactional-annotation">Dirty Checking with Transactional Annotation</a><a class="note-link toc-h2" href="#as-dirty-check-is-then-when-should-you-call-save-then">As Dirty check is then When should you call save() then?</a><a class="note-link toc-h3" href="#when-repository-save-is-useful">When repository save is useful</a><a class="note-link toc-h3" href="#1-whats-going-on-here">1. What’s going on here?</a><a class="note-link toc-h3" href="#2-alternative-approach-preferred">2. Alternative approach (preferred)</a><a class="note-link toc-h3" href="#3-key-takeaway">3. Key takeaway</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

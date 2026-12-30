@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Twitter QPS (Query&#x27;s per sec )&amp; Storage Estimation</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Intermediate</nav>
 <p>Now to Estimate this we will be using Back of Envelope method .</p>
 <p>Now for this question we have to make assumption :<br />
@@ -40,20 +40,22 @@
 <p>DAU = 50% of 300 million = 150 million <br />
    tweets per day = 150 x 2 = 300 million <br />
    tweets per sec = 300 million / 24 then /3600 approx 3500</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Average versus peak</p><p>Changing the assumed active writers yields another daily average. Estimating a peak requires a time window or an explicit multiplier.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Average versus peak</p><p>Changing the assumed active writers yields another daily average. Estimating a peak requires a time window or an explicit multiplier.</p></div>
+
 <p>Alternative average at 300 million active writers × 2 tweets/day ÷ 86,400 ≈ 6,944 writes/s. A hypothetical 3× peak is 20,833/s. Measure the actual peak separately.</p>
 <p>Storage Requirement Estimate : we only consider media storage for now </p>
 <p>AVG tweet size :<br />
 - tweet_id = 64 bytes<br />
 - text = 140 bytes</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Media units and retention</p><p>MB denotes megabytes. At 30 decimal TB per day, 365 days require 10.95 PB before replicas and metadata. Bits would change the estimate by a factor of eight.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Media units and retention</p><p>MB denotes megabytes. At 30 decimal TB per day, 365 days require 10.95 PB before replicas and metadata. Bits would change the estimate by a factor of eight.</p></div>
+
 <ul>
 <li>Media = 1 MB (decimal megabyte)</li>
 </ul>
 <p>Media Storage = (per day user ) x (no of tweets per user ) x (10% contain media ) x (size of media )</p>
 <p>= 150 million x 2 x 10% x 1MB = 30 TB per day. At constant volume for 365 days this is 10.95 PB before replication, metadata and overhead.</p>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/back-of-the-envelope-estimation/"><span>Previous</span>Back-Of-The-Envelope-Estimation</a><a class="next" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/"><span>Next</span>Step 1 - Understand The Problem &amp; Establish Design Scope</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/back-of-the-envelope-estimation/"><span>Previous</span>Back-Of-The-Envelope-Estimation</a><a class="next" href="/n/system-design/step-1-understand-the-problem-establish-design-scope/"><span>Next</span>Step 1 - Understand The Problem &amp; Establish Design Scope</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

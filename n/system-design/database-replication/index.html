@@ -30,15 +30,17 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Database Replication</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Database Replication</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Basics</nav>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Replication and backup</p><p>A replica may copy a mistaken delete. Keep independent backups and rehearse recovery even when replicas are healthy.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Replication and backup</p><p>A replica may copy a mistaken delete. Keep independent backups and rehearse recovery even when replicas are healthy.</p></div>
+
 <p>^review-fix</p>
 <p>Replication can improve resilience. It can also copy bad writes, so keep independent backups.</p>
 <p>IN Database Replication We have : <br />
 i) MASTER - Original DB<br />
 ii) SLAVE - Replicas </p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Primary and replica roles</p><p>The primary can serve freshness-sensitive reads. Replicas can lag. Choose the number of replicas and acknowledgment policy from demand and failure requirements.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Primary and replica roles</p><p>The primary can serve freshness-sensitive reads. Replicas can lag. Choose the number of replicas and acknowledgment policy from demand and failure requirements.</p></div>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -61,7 +63,7 @@ ii) SLAVE - Replicas </p>
 - Potentially higher availability with tested failover </p>
 <p><img src="/content/06%20System%20Design/01%20System%20Design/02%20System%20Design%20Basics/99%20images/Pasted%20image%2020260707150615.png" alt="Pasted image 20260707150615.png" loading="lazy"></p>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/load-balancer/"><span>Previous</span>Load Balancer</a><a class="next" href="/n/system-design/caching/"><span>Next</span>Caching</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/load-balancer/"><span>Previous</span>Load Balancer</a><a class="next" href="/n/system-design/caching/"><span>Next</span>Caching</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

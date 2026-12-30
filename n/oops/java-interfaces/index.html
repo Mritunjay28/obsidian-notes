@@ -37,15 +37,16 @@
 <li><strong>Definition</strong>: An interface defines <strong>what an object can do</strong> without specifying <strong>how it does it</strong>.</li>
 <li><strong>Blueprint of Behavior</strong>: Unlike a class (which is a blueprint for an object), an interface acts as a <strong>blueprint of behavior</strong>.</li>
 </ul>
-<p><pre><code>interface Car { 
+<pre><code>interface Car { 
 void drive(); // Implicitly public and abstract 
 } 
 
 class Thar implements Car { 
-	@Override 
-	public void drive() { // Must be explicitly declared &#x27;public&#x27; System.out.println(&quot;Thar is driving&quot;); 
-	} 
-}</code></pre></p>
+    @Override 
+    public void drive() { // Must be explicitly declared &#x27;public&#x27; System.out.println(&quot;Thar is driving&quot;); 
+    } 
+}</code></pre>
+
 <h3 id="key-benefits"><strong>Key Benefits</strong></h3>
 <ul>
 <li><strong>Loose Coupling</strong>: Calling code remains decoupled from specific implementations.</li>
@@ -53,9 +54,10 @@ class Thar implements Car {
 </ul>
 <h2 id="variables-in-interfaces"><strong>Variables in Interfaces</strong></h2>
 <p>You can define variables inside an interface, but they follow strict rules:</p>
-<p><pre><code>interface MathConstants {
+<pre><code>interface MathConstants {
     double PI_VALUE = 3.14; // Implicitly public static final
-}</code></pre></p>
+}</code></pre>
+
 <ul>
 <li><strong>Implicit Modifiers</strong>: Interface variables are automatically <strong>public static final</strong> (constants).</li>
 <li><strong>Initialization Requirement</strong>: Must be assigned a value at declaration.</li>
@@ -65,7 +67,7 @@ class Thar implements Car {
 <h2 id="diamond-problem-with-default-methods-priority-rules">Diamond Problem with Default Methods &amp; Priority Rules</h2>
 <h3 id="scenario-1-ambiguous-default-methods"><strong>Scenario 1: Ambiguous Default Methods</strong></h3>
 <p>If a class implements two interfaces (<code>B</code> and <code>C</code>) that both declare an identical <code>default</code> method signature:</p>
-<p><pre><code>interface B { default void fun() { System.out.println(&quot;B&quot;); } }
+<pre><code>interface B { default void fun() { System.out.println(&quot;B&quot;); } }
 interface C { default void fun() { System.out.println(&quot;C&quot;); } }
 
 class D implements B, C {
@@ -75,18 +77,20 @@ class D implements B, C {
         B.super.fun(); // Explicitly calls B&#x27;s default implementation
         C.super.fun(); // Explicitly calls C&#x27;s default implementation
     }
-}</code></pre></p>
+}</code></pre>
+
 <ul>
-<li><strong>Rule</strong>: The compiler forces class <code>D</code> to explicitly override the conflicting method. You can invoke specific parent defaults using `InterfaceName.super.methodName().</li>
+<li><strong>Rule</strong>: The compiler forces class <code>D</code> to explicitly override the conflicting method. You can invoke specific parent defaults using InterfaceName.super.methodName().</li>
 </ul>
 <h3 id="scenario-2-the-class-wins-priority-rule"><strong>Scenario 2: The "Class Wins" Priority Rule</strong></h3>
 <p>If a class extends a parent class <strong>and</strong> implements an interface, and both contain a method with the same signature:</p>
-<p><pre><code>interface A { default void fun() { System.out.println(&quot;Inside A Interface&quot;); } }
+<pre><code>interface A { default void fun() { System.out.println(&quot;Inside A Interface&quot;); } }
 class B { public void fun() { System.out.println(&quot;Inside B Class&quot;); } }
 
 class C extends B implements A {
     // No error! B&#x27;s implementation takes priority automatically.
-}</code></pre></p>
+}</code></pre>
+
 <ul>
 <li>
 <p><strong>Java Resolution Priority Rule</strong>: The implementation in the <strong>super class always wins</strong> over interface default methods</p>

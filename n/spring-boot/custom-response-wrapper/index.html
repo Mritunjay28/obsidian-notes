@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Custom Response Wrapper</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Custom Response Wrapper</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 1 Introduction And Spring MVC</nav>
 <p>An API may wrap response DTOs for consistency. Keep real HTTP status codes and omit a body on 204. Example JSON</p>
 <p><code>{   &quot;status&quot;: &quot;success&quot;,   &quot;data&quot;: {...},   &quot;message&quot;: &quot;User fetched successfully&quot; }</code></p>
@@ -39,11 +39,12 @@ Make a class like this:</p>
 <p><code>package User_Managment.Crud_API.Response;  import lombok.AllArgsConstructor; import lombok.Data; import lombok.NoArgsConstructor;  @Data @NoArgsConstructor @AllArgsConstructor public class ApiResponse&lt;T&gt; {     private String status;     private String message;     private T data; }</code></p>
 <ul>
 <li><code>T</code> makes it generic (can hold User, List<User>, String, etc.)<br />
-    status<code>: </code>"success"<code> or </code>"error"<code>message</code>: any custom message<br />
-    data`: actual payload</li>
+    status<code>: </code>"success"<code> or </code>"error"<br />
+    message: any custom message<br />
+    data: actual payload</li>
 </ul>
 <p>In controller just change it (see code in write mode)</p>
-<p><pre><code>@GetMapping(&quot;/{id}&quot;)
+<pre><code>@GetMapping(&quot;/{id}&quot;)
 public ResponseEntity&lt;ApiResponse&lt;User&gt;&gt; getUserById(@PathVariable Long id) {
     User user = userRepository.findById(id)
             .orElseThrow(() -&gt; new ResourcesNotfoundException(&quot;User Not Found with id &quot; + id));
@@ -55,10 +56,10 @@ public ResponseEntity&lt;ApiResponse&lt;User&gt;&gt; getUserById(@PathVariable L
     );
 
     return ResponseEntity.ok(response);
-}</code></pre><br />
-their is  one more better way is to have a error and data in api response and each time only one will return .</p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div></p>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/"><span>Previous</span>DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="next" href="/n/spring-boot/custom-validation-annotation/"><span>Next</span>Custom Validation Annotation</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+}</code></pre>
+<p>their is  one more better way is to have a error and data in api response and each time only one will return .</p>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Non-DSA review register</a></p></div>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/"><span>Previous</span>DTO(Data Transfer Objects) And Custom Response Code of Method</a><a class="next" href="/n/spring-boot/custom-validation-annotation/"><span>Next</span>Custom Validation Annotation</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

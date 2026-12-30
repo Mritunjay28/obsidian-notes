@@ -101,10 +101,39 @@ def read(path):
         return fh.read()
 
 
+WRITTEN = set()
+
+
 def write(path, text):
+    path = os.path.normpath(path)
+    WRITTEN.add(os.path.abspath(path))
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                if fh.read() == text:
+                    return
+        except OSError:
+            pass
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+def prune():
+    """Delete generated files that this run did not write."""
+    for top in ("n", "s", "study-orders", "coverage", "review-register"):
+        if not os.path.isdir(top):
+            continue
+        for dirpath, dirnames, filenames in os.walk(top):
+            for f in filenames:
+                p = os.path.normpath(os.path.join(dirpath, f))
+                if os.path.abspath(p) not in WRITTEN:
+                    os.remove(p)
+    for dirpath, dirnames, filenames in os.walk(CONTENT):
+        if "index.html" in filenames:
+            p = os.path.normpath(os.path.join(dirpath, "index.html"))
+            if os.path.abspath(p) not in WRITTEN:
+                os.remove(p)
 
 
 # --------------------------------------------------------------------------- #
@@ -317,6 +346,66 @@ def anchor_id(anchor):
 # Markdown rendering
 # --------------------------------------------------------------------------- #
 
+
+def _balance(s):
+    for marker in ("**", "=="):
+        if s.count(marker) % 2:
+            i = s.rfind(marker)
+            s = s[:i] + s[i + len(marker):]
+    return s
+
+
+def tidy(text):
+    """Repair half-written markdown in the notes.
+
+    The notes are hand written, so a line sometimes carries an opening ** with
+    no closing one, a heading written as "# # Title", a heading marker inside a
+    list item, or "****text****". Left alone those print as literal asterisks
+    and hashes on the page, so the stray marker is dropped here rather than
+    edited in the note.
+    """
+    out = []
+    for ln in text.split("\n"):
+        m = re.match(r"^(\s*(?:>\s*)*)(.*)$", ln)
+        prefix, body = m.group(1), m.group(2)
+        if body.startswith("#"):
+            hm = re.match(r"^(#{1,6})\s*#*\s*(.*)$", body)
+            if hm:
+                body = (hm.group(1) + " " + hm.group(2).strip()) if hm.group(2).strip() else ""
+        lm = re.match(r"^([-*+]\s+)#{1,6}\s+(.*)$", body)
+        if lm:
+            body = lm.group(1) + lm.group(2)
+        if not re.match(r"^\s*\*{3,}\s*$", body):
+            body = re.sub(r"\*{3,}", "**", body)
+        # "v## Heading" is a heading with a stray character in front of it
+        vm = re.match(r"^([A-Za-z])#{2,}\s+(.*)$", body)
+        if vm:
+            body = "## " + vm.group(2)
+        # stray ## in the middle of a line
+        body = re.sub(r"(?<=\w)#{2,}", "", body)
+        # stray __ or _ left before punctuation
+        body = re.sub(r"(?<=\w)_{1,2}(?=[),.;:!?])", "", body)
+        # a leading asterisk that markdown would turn into a bullet
+        body = re.sub(r"^(\s*)\*(?=[!?.,:;)\]])", r"\1\\*", body)
+        if body.lstrip().startswith("|"):
+            body = "|".join(_balance(c) for c in body.split("|"))
+        else:
+            body = _balance(body)
+        if body.count("`") % 2:
+            # a code span left open: the stray backtick would print literally
+            i = body.rfind("`")
+            body = body[:i] + body[i + 1:]
+        if re.match(r"^\s*\*\s*$", body):
+            body = ""
+        # a heading straight after a table row or a paragraph is swallowed by
+        # the block above it, so give it the blank line it needs
+        if (body.startswith("#") and not ln.startswith((" ", "\t", ">"))
+                and out and out[-1].strip()):
+            out.append("")
+        out.append(prefix + body)
+    return "\n".join(out)
+
+
 CALLOUT_RE = re.compile(r"^>\s*\[!([A-Za-z]+)\]([+-]?)\s*(.*)$")
 CALLOUT_LABEL = {
     "tip": "Tip", "note": "Note", "info": "Info", "warning": "Warning",
@@ -357,6 +446,7 @@ class Renderer:
         text = text.replace("\r\n", "\n")
         text = self.callouts(text, note)
         text = self.code(text)
+        text = tidy(text)
         text = self.embeds(text, note)
         text = self.links(text, note)
         text = BLOCKREF_RE.sub(lambda m: self.put(' <a id="%s"></a>' % m.group(1)), text)
@@ -365,20 +455,21 @@ class Renderer:
             '<input type="checkbox" disabled%s>' % (" checked" if m.group(2).lower() == "x" else "")),
             text)
         text = HILITE_RE.sub(lambda m: "<mark>%s</mark>" % m.group(1), text)
-        text = self.uncode(text)
+        text = self.restore(text)
 
         md = markdown.Markdown(
             extensions=["extra", "sane_lists", "nl2br", "toc"],
             extension_configs={"toc": {"slugify": my_slug}},
         )
         html = md.convert(text)
-        html = self.restore(html)
         html = re.sub(r"<p>\s*(<a id=\"[^\"]+\"></a>)\s*</p>", r"\1", html)
         html = re.sub(r"<h1([ >])", r"<h2\1", html).replace("</h1>", "</h2>")
         # links to local files on his own machine cannot work on a website
         html = re.sub(r'<a href="file:[^"]*"[^>]*>(.*?)</a>',
                       r'<span class="unpublished" title="Local path on your own computer">\1</span>', html)
         html = re.sub(r"<p>\s*</p>\n?", "", html)
+        html = re.sub(r"</(em|strong|mark)>\*", r"</\1>", html)
+        html = re.sub(r"<p>\s*#+\s*</p>", "", html)
         html = html.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
         return html, toc_from(md.toc_tokens)
 
@@ -429,6 +520,7 @@ class Renderer:
             else:
                 block = ('<div class="callout callout-%s"><p class="callout-title">%s</p>%s</div>'
                          % (kind, label_html, inner))
+            out.append("")
             out.append(self.put(block))
             out.append("")
         return "\n".join(out)
@@ -568,11 +660,15 @@ def page(title, body, site, current_subject=None, current_url="", desc="", toc=N
     elif bare:
         main = '<div class="workspace is-home"><main class="document">%s</main></div>' % body
     else:
-        main = ('<div class="workspace"><main class="document">%s</main>'
-                '<aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical"'
-                ' aria-label="Drag to resize the note width" title="Drag to resize"></div>'
-                '<h3>On this page</h3><nav id="toc-list">%s</nav></aside></div>'
-                % (body, toc or '<p class="toc-hint">No headings on this page.</p>'))
+        if not toc:
+            # no headings in this note: drop the panel rather than show an empty one
+            main = '<div class="workspace no-toc"><main class="document">%s</main></div>' % body
+        else:
+            main = ('<div class="workspace"><main class="document">%s</main>'
+                    '<aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical"'
+                    ' aria-label="Drag to resize the note width" title="Drag to resize"></div>'
+                    '<h3>On this page</h3><nav id="toc-list">%s</nav></aside></div>'
+                    % (body, toc))
     return head + main + (KATEX if math else "") + FOOT
 
 
@@ -600,18 +696,7 @@ def rmtree(path):
 
 
 def clean_outputs():
-    for name in ("n", "s", "study-orders", "coverage", "review-register"):
-        p = os.path.join(ROOT, name)
-        if os.path.isdir(p):
-            rmtree(p)
-    for f in ("index.html", "404.html", "search.json"):
-        p = os.path.join(ROOT, f)
-        if os.path.exists(p):
-            os.remove(p)
-    # redirect stubs previously written inside content/
-    for dirpath, dirnames, filenames in os.walk(CONTENT):
-        if "index.html" in filenames:
-            os.remove(os.path.join(dirpath, "index.html"))
+    pass
 
 
 def build_notes(site):
@@ -645,7 +730,8 @@ def note_page(site, note):
         body.append('<nav class="note-nav">%s</nav>' % "".join(links))
     return page("%s | %s" % (note.title, SITE_TITLE), "\n".join(body), site,
                 current_subject=note.subject, current_url=note.url,
-                desc="%s notes: %s" % (sub["name"], note.title), toc=toc_html(note.toc), math=True)
+                desc="%s notes: %s" % (sub["name"], note.title),
+                toc=toc_html(note.toc) if note.toc else None, math=True)
 
 
 def home_page(site):
@@ -663,8 +749,9 @@ def home_page(site):
             prev.append('<span class="plink">%s</span>' % esc(n.title))
         cards.append(
             '<a class="card" href="%s"><h3>%s</h3><span class="count">%d notes</span>'
-            '<div class="preview">%s</div></a>'
-            % (url_path("s", sub["key"]), esc(sub["name"]), len(group), "".join(prev)))
+            '<span class="blurb">%s</span><div class="preview">%s</div></a>'
+            % (url_path("s", sub["key"]), esc(sub["name"]), len(group), esc(sub["blurb"]),
+               "".join(prev)))
     body = ('<div class="home"><h1>My Notes</h1>'
             '<p class="home-hint">Hover a card to preview its topics, or open it for the full list.</p>'
             '<div class="card-grid">%s</div>'
@@ -864,6 +951,7 @@ def main():
     write(os.path.join(ROOT, "coverage", "index.html"), coverage_page(site))
     write(os.path.join(ROOT, "review-register", "index.html"), register_page(site))
 
+    prune()
     print("notes: %d" % len(notes))
     print("unresolved link targets: %d" % len(site.unresolved))
     for t, c in sorted(site.unresolved.items(), key=lambda kv: -kv[1]):

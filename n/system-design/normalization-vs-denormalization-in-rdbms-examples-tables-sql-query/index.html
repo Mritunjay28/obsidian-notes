@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Normalization vs Denormalization in RDBMS, Examples  Tables,  SQL Query</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/system-design/">System Design</a> <span>/</span> System Design Basics</nav>
 <p>Normalization : <br />
 - Breaking down large table into smaller related tables and establish relationships btw them .<br />
@@ -45,7 +45,8 @@ Normalize<br />
 - Deliberately introduce redundancy into a database table <br />
 - opposite of normalization <br />
 - we do it so that </p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Read performance</p><p>Denormalization can eliminate joins for selected queries. Compare actual latency and consistency requirements before copying data.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Read performance</p><p>Denormalization can eliminate joins for selected queries. Compare actual latency and consistency requirements before copying data.</p></div>
+
 <pre><code>  1. Some queries avoid joins. Measure latency and extra maintenance cost.
   2. Simplified query 
   3. Reduce joins
@@ -58,11 +59,12 @@ Normalize<br />
 </ol>
 </li>
 </ul>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Write costs</p><p>Duplicated facts require coordinated updates. The extra cost depends on the workload and number of copies.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Write costs</p><p>Duplicated facts require coordinated updates. The extra cost depends on the workload and number of copies.</p></div>
+
 <pre><code>3. Writes can become costlier when multiple copies must stay consistent.
 </code></pre>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/"><span>Previous</span>Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="next" href="/n/system-design/back-of-the-envelope-estimation/"><span>Next</span>Back-Of-The-Envelope-Estimation</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/system-design/database-scaling-sharding-justin-bieber-problem/"><span>Previous</span>Database Scaling, Sharding &amp; Justin Bieber Problem</a><a class="next" href="/n/system-design/back-of-the-envelope-estimation/"><span>Next</span>Back-Of-The-Envelope-Estimation</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

@@ -34,7 +34,7 @@
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <p><strong>1. JDK, JRE, and JVM Architecture Hierarchy</strong><br />
 Java relies on a nested architectural hierarchy comprising <strong>JVM</strong>, <strong>JRE</strong>, and <strong>JDK</strong>12.</p>
-<p><pre><code>┌─────────────────────────────────────────────────────────────┐
+<pre><code>┌─────────────────────────────────────────────────────────────┐
 │ JDK (Java Development Kit)                                  │
 │   ├── Development Tools (javac, Debugger, JavaDoc, etc.)    │
 │   └── JRE (Java Runtime Environment)                        │
@@ -43,7 +43,8 @@ Java relies on a nested architectural hierarchy comprising <strong>JVM</strong>,
 │               ├── Interpreter + JIT Compiler                │
 │               ├── Sandbox Security Model                    │
 │               └── Automatic Garbage Collection              │
-└─────────────────────────────────────────────────────────────┘</code></pre></p>
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
 <p><strong>A. JVM (Java Virtual Machine)</strong><br />
 - <strong>Role</strong>: The innermost runtime engine that converts platform-independent <strong>Bytecode</strong> (<code>.class</code> file) into platform-specific <strong>Machine Code</strong> (<code>0</code>s and <code>1</code>s) for the host processor.<br />
 - <strong>Core Functions</strong>:<br />
@@ -78,11 +79,12 @@ Java relies on a nested architectural hierarchy comprising <strong>JVM</strong>,
     - A lightweight edition historically used for resource-constrained devices like early mobile phones; now obsolete and largely replaced by Android development.</p>
 <hr />
 <p><strong>Code Structure Example</strong></p>
-<p><pre><code>public class Demo {
+<pre><code>public class Demo {
     public static void main(String[] args) {
         System.out.println(&quot;Hello World&quot;);
     }
-}</code></pre></p>
+}</code></pre>
+
 <ul>
 <li><strong>Compilation Command</strong>: <code>javac Demo.java</code> $\rightarrow$ Generates <code>Demo.class</code></li>
 <li><strong>Execution Command</strong>: <code>java Demo</code> $\rightarrow$ Outputs <code>Hello World</code></li>
@@ -92,7 +94,7 @@ Java relies on a nested architectural hierarchy comprising <strong>JVM</strong>,
 <li><strong>The Key Question</strong>: How does Java achieve <strong>Random Access</strong> ($O(1)$ time complexity) when accessing any array index (e.g., <code>arr</code>1) without looping through preceding elements?</li>
 <li><strong>Core Answer</strong>: Arrays reserve <strong>contiguous (continuous) memory blocks</strong> in <strong>Heap memory</strong>. The JVM uses a mathematical offset formula to calculate the exact physical memory address of any index instantly.</li>
 </ul>
-<p><pre><code>                  Java Memory Architecture
+<pre><code>                  Java Memory Architecture
          ┌────────────────────────┬────────────────────────┐
          │     Stack Memory       │      Heap Memory       │
          ├────────────────────────┼────────────────────────┤
@@ -100,7 +102,7 @@ Java relies on a nested architectural hierarchy comprising <strong>JVM</strong>,
          │   data types           │   objects &amp;amp; Arrays │
          │ • Stores Reference     │ • Dynamically allocated│
          │   variables            │   via `new` keyword    │
-         └────────────────────────┴────────────────────────┘</code></pre></p>
+         └────────────────────────┴────────────────────────┘</code></pre>
 <nav class="note-nav"><a class="prev" href="/n/oops/study-order/"><span>Previous</span>Study order</a><a class="next" href="/n/oops/problem-before-java/"><span>Next</span>Problem Before JAVA</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h1" href="#memory-architecture-stack-vs-heap-memory">Memory Architecture: Stack vs. Heap Memory</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>

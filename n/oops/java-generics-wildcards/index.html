@@ -30,24 +30,26 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">JAVA Generics &amp; Wildcards</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">JAVA Generics &amp; Wildcards</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <p>Generics introduce <strong>type parameters</strong>—placeholders inside diamond brackets (<code>&lt;T&gt;</code>) evaluated when an instance is declared</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Box declaration</p><p>The declaration now starts on its own line. On the same line as a double-slash comment the compiler would ignore the entire declaration.</p></div></p>
-<p><pre><code>// Generic Class Definition
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Box declaration</p><p>The declaration now starts on its own line. On the same line as a double-slash comment the compiler would ignore the entire declaration.</p></div>
+
+<pre><code>// Generic Class Definition
 public class Box&lt;T&gt;{ 
-	private T value; 
-	
-	public Box(T value) { 
-	this.value = value; 
-	} 
-	public T getValue() { 
-	return this.value; 
-	} 
-	public void setValue(T value) { 
-	this.value = value; 
-	} 
-}</code></pre></p>
+    private T value; 
+
+    public Box(T value) { 
+    this.value = value; 
+    } 
+    public T getValue() { 
+    return this.value; 
+    } 
+    public void setValue(T value) { 
+    this.value = value; 
+    } 
+}</code></pre>
+
 <p>Wildcards in Generics (<code>?</code>, <code>? extends</code>, <code>? super</code>)</p>
 <p>Type Parameter <code>&lt;T&gt;</code> vs. Wildcard <code>&lt;?&gt;</code></p>
 <div class="table-wrap"><table>
@@ -84,7 +86,7 @@ public class Box&lt;T&gt;{
 <p><strong>Does the JVM know about Generics?</strong> <br />
 <strong>No</strong>. Generics operate purely as a <strong>compile-time safety mechanism</strong> and are completely erased before execution in the JVM</p>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/exception-handling/"><span>Previous</span>Exception Handling</a><a class="next" href="/n/oops/collections-internals/"><span>Next</span>Collections Internals</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/exception-handling/"><span>Previous</span>Exception Handling</a><a class="next" href="/n/oops/collections-internals/"><span>Next</span>Collections Internals</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

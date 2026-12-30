@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Annotations</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Annotations</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/spring-boot/">Spring Boot</a> <span>/</span> My Learning SpringBoot › Phase 1 Introduction And Spring MVC</nav>
 <ol>
 <li>Controller : It is an annotation which allow us to map incoming api request to designated method used by Dispatcher Servlet of the Server .</li>
@@ -39,28 +39,34 @@
 <li>RestController : controller + ResponseBody</li>
 <li>GetMapping : RequestMapping just method already define , used to send request from user to server</li>
 <li>PostMapping : RequestMapping just method already define , used to send data from user to server</li>
-<li>PathVariable :<strong>Data is part of the URL path.</strong><br />
+<li>PathVariable :<strong>Data is part of the URL path.</strong></li>
+</ol>
 <pre><code>/users/42 /orders/2024/items/7
 
 @GetMapping(&quot;/users/{id}&quot;) 
 public User getUser(@PathVariable int id) { 
-return service.findById(id); }</code></pre></li>
-<li>RequestParam : <strong>Data comes from the query string.</strong><br />
+return service.findById(id); }</code></pre>
+<ol start="8">
+<li>RequestParam : <strong>Data comes from the query string.</strong>  </li>
+</ol>
 <pre><code>`/users?role=admin&amp;page=2 /search?q=java&amp;sort=desc`
 
 `@GetMapping(&quot;/users&quot;) 
 public List&lt;User&gt; getUsers(     @RequestParam String role,     @RequestParam(defaultValue = &quot;0&quot;) int page )
- {     return service.findUsers(role, page); }`</code></pre></li>
-<li>Mixed of above code :  PathVariable and RequestParam<br />
+ {     return service.findUsers(role, page); }`</code></pre>
+<ol start="9">
+<li>Mixed of above code :  PathVariable and RequestParam</li>
+</ol>
 <pre><code>`@GetMapping(&quot;/users/{id}/orders&quot;)
  public List&lt;Order&gt; getOrders(     @PathVariable int id,     @RequestParam(required = false) String status ) 
  {     return service.getOrders(id, status); }`
 
 URL:
-`/users/10/orders?status=DELIVERED`</code></pre></li>
+`/users/10/orders?status=DELIVERED`</code></pre>
+<ol start="10">
 <li>Request Body : When want to mapped user send json body used .</li>
 </ol>
-<nav class="note-nav"><a class="prev" href="/n/spring-boot/getting-started/"><span>Previous</span>Getting Started</a><a class="next" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/"><span>Next</span>DTO(Data Transfer Objects) And Custom Response Code of Method</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/spring-boot/getting-started/"><span>Previous</span>Getting Started</a><a class="next" href="/n/spring-boot/dtodata-transfer-objects-and-custom-response-code-of-method/"><span>Next</span>DTO(Data Transfer Objects) And Custom Response Code of Method</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

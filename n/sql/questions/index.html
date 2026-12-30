@@ -33,17 +33,18 @@
 <div class="workspace"><main class="document"><h1 class="note-title">Questions</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/sql/">SQL</a></nav>
 <h2 id="1-sql-division-implementation-techniques">1. SQL DIVISION Implementation Techniques</h2>
-<p><strong><em>*Given two relations(tables): R(x,y), S(y).</em></strong>*</p>
+<p><strong>Given two relations(tables): R(x,y), S(y).</strong></p>
 <ul>
-<li><strong><em>*R and S</em></strong>*: tables</li>
-<li><strong><em>*x and y</em></strong>*: column of R</li>
-<li><strong><em>*y</em></strong>*: column of S</li>
+<li><strong>R and S</strong>: tables</li>
+<li><strong>x and y</strong>: column of R</li>
+<li><strong>y</strong>: column of S</li>
 </ul>
-<p><strong><em>*R(x,y) div S(y)</em></strong>* means gives all distinct values of x from R that are associated with all values of y in S.</p>
+<p><strong>R(x,y) div S(y)</strong> means gives all distinct values of x from R that are associated with all values of y in S.</p>
 <p>Assume non-null keys. Reject a candidate if any required value has no match. Duplicates and extra values do not change membership. Empty S admits every x in R. For candidates without rows in R, use a separate candidate table as c.</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Relational division</p><p>The nested absence test rejects a candidate missing any required value. Counting all values can accept an unrelated extra value and mishandle duplicates or an empty divisor.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Relational division</p><p>The nested absence test rejects a candidate missing any required value. Counting all values can accept an unrelated extra value and mishandle duplicates or an empty divisor.</p></div>
+
 <p>^review-fix</p>
-<p><pre><code>SELECT DISTINCT c.x
+<pre><code>SELECT DISTINCT c.x
 FROM R AS c
 WHERE NOT EXISTS (
     SELECT 1 FROM S AS required
@@ -51,28 +52,31 @@ WHERE NOT EXISTS (
         SELECT 1 FROM R AS hit
         WHERE hit.x = c.x AND hit.y = required.y
     )
-);</code></pre></p>
+);</code></pre>
+
 <p>Counting all distinct y against the size of S fails for S={1,2} and a candidate with {1,3}. See <a href="/n/dbms/database-practice-and-learning-order/">Database practice and learning order</a>.</p>
 <h2 id="2-sql-minus-operator">2. SQL MINUS Operator</h2>
-<p>The MINUS operator is used with two <code>SELECT</code> statements to return only those rows from the first query that are not present in the second. It filters out all common rows and keeps only the unique rows from the first result set.<br />
+<p>The MINUS operator is used with two <code>SELECT</code> statements to return only those rows from the first query that are not present in the second. It filters out all common rows and keeps only the unique rows from the first result set.</p>
 <pre><code>SELECT NAME, AGE, GRADE
 FROM Table1
 
 EXCEPT
 
 SELECT NAME, AGE, GRADE
-FROM Table2;</code></pre></p>
+FROM Table2;</code></pre>
+
 <h2 id="3-sql-over">3. SQL  Over</h2>
-<p>suppose <br />
+<p>suppose </p>
 <pre><code>|Student|Class|Marks|
 |---|---|---|
 |A|X|95|
 |B|X|90|
 |C|X|85|
 |D|Y|99|
-|E|Y|96|</code></pre></p>
+|E|Y|96|</code></pre>
+
 <p>u want rankings based on marks </p>
-<p><pre><code> syntax : 
+<pre><code> syntax : 
  FUNCTION() OVER (
     PARTITION BY column1,column2
     ORDER BY column3
@@ -104,8 +108,9 @@ result :
 |C|X|85|5|
 
 
-Class X and Class Y are mixed together. SQL is treating all students as one giant group.</code></pre></p>
-<p>if we want ranking inside each class<br />
+Class X and Class Y are mixed together. SQL is treating all students as one giant group.</code></pre>
+
+<p>if we want ranking inside each class</p>
 <pre><code>SELECT *,
        ROW_NUMBER() OVER (
            PARTITION BY class
@@ -122,9 +127,10 @@ result :
 |B|X|90|2|
 |C|X|85|3|
 |D|Y|99|1|
-|E|Y|96|2|</code></pre></p>
+|E|Y|96|2|</code></pre>
+
 <h2 id="4-sql-top-n-queries">4. SQL  Top-N Queries</h2>
-<p><pre><code>### 2nd highest salary
+<pre><code>### 2nd highest salary
 
 SELECT DISTINCT salary
 FROM Employee
@@ -134,8 +140,8 @@ LIMIT 1 OFFSET 1;
 eg : 1st highest -&gt; OFFSET 0  
 2nd highest -&gt; OFFSET 1
 
-		OR 
-		
+        OR 
+
 WITH RankedSalaries AS (
     SELECT salary, 
            DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
@@ -143,15 +149,17 @@ WITH RankedSalaries AS (
 )
 SELECT DISTINCT salary 
 FROM RankedSalaries 
-WHERE rnk = 2; -- Change to N</code></pre></p>
+WHERE rnk = 2; -- Change to N</code></pre>
+
 <h2 id="5-outer-join-for-never-happened-records">5. Outer Join for "Never Happened" Records</h2>
-<p><pre><code>Find customers who never placed an order:
+<pre><code>Find customers who never placed an order:
 SELECT c.name
 FROM Customers c
 LEFT JOIN Orders o ON c.id = o.customer_id
-WHERE o.customer_id IS NULL;</code></pre></p>
-<h2 id="6-conditional-aggregation-b14-inside-b15b16">6. Conditional Aggregation (<code>CASE WHEN</code> inside <code>SUM</code>/<code>COUNT</code>)</h2>
-<p><pre><code>Very common when asked to pivot rows into columns or calculate percentages/rates in a single scan:
+WHERE o.customer_id IS NULL;</code></pre>
+
+<h2 id="6-conditional-aggregation-case-when-inside-sumcount">6. Conditional Aggregation (<code>CASE WHEN</code> inside <code>SUM</code>/<code>COUNT</code>)</h2>
+<pre><code>Very common when asked to pivot rows into columns or calculate percentages/rates in a single scan:
 
 SELECT 
     user_id,
@@ -159,9 +167,10 @@ SELECT
     SUM(CASE WHEN status = &#x27;confirmed&#x27; THEN 1 ELSE 0 END) AS confirmed_count,
     ROUND(AVG(CASE WHEN status = &#x27;confirmed&#x27; THEN 1.0 ELSE 0.0 END), 2) AS confirmation_rate
 FROM Confirmations
-GROUP BY user_id;</code></pre></p>
-<h2 id="7-consecutive-rows-streaks-b17-and-b18">7. Consecutive Rows / Streaks (<code>LAG</code> and <code>LEAD</code>)</h2>
-<p><pre><code>Find numbers that appear at least 3 times consecutively:
+GROUP BY user_id;</code></pre>
+
+<h2 id="7-consecutive-rows-streaks-lag-and-lead">7. Consecutive Rows / Streaks (<code>LAG</code> and <code>LEAD</code>)</h2>
+<pre><code>Find numbers that appear at least 3 times consecutively:
 
 WITH PrevNext AS (
     SELECT num,
@@ -171,9 +180,10 @@ WITH PrevNext AS (
 )
 SELECT DISTINCT num AS ConsecutiveNums
 FROM PrevNext
-WHERE num = prev_num AND num = next_num;</code></pre></p>
-<h2 id="8-b19-b20-vs-b21-trap">8. <code>LEFT JOIN</code>: <code>ON</code> vs. <code>WHERE</code> Trap:</h2>
-<p><pre><code>-- CORRECT: Filters Orders BEFORE joining; preserves Customers with 0 orders (o.amount is NULL)
+WHERE num = prev_num AND num = next_num;</code></pre>
+
+<h2 id="8-left-join-on-vs-where-trap">8. <code>LEFT JOIN</code>: <code>ON</code> vs. <code>WHERE</code> Trap:</h2>
+<pre><code>-- CORRECT: Filters Orders BEFORE joining; preserves Customers with 0 orders (o.amount is NULL)
 SELECT c.id, o.amount
 FROM Customers c
 LEFT JOIN Orders o ON c.id = o.customer_id AND o.amount &gt; 100;
@@ -183,8 +193,9 @@ LEFT JOIN Orders o ON c.id = o.customer_id AND o.amount &gt; 100;
 SELECT c.id, o.amount
 FROM Customers c
 LEFT JOIN Orders o ON c.id = o.customer_id
-WHERE o.amount &gt; 100;</code></pre></p>
-<h2 id="9-b22-b23">9. <code>COALESCE()</code> &amp; <code>NULLIF()</code></h2>
+WHERE o.amount &gt; 100;</code></pre>
+
+<h2 id="9-coalesce-nullif">9. <code>COALESCE()</code> &amp; <code>NULLIF()</code></h2>
 <ul>
 <li>
 <p><strong><code>COALESCE(val1, val2, ..., default_val)</code>:</strong> Returns the first non-<code>NULL</code> value in the list. Essential for replacing <code>NULL</code> output from <code>LEFT JOIN</code> or aggregates with <code>0</code>:<code>SELECT c.name, COALESCE(SUM(o.amount), 0) AS total_spent ...</code></p>
@@ -194,23 +205,25 @@ WHERE o.amount &gt; 100;</code></pre></p>
 </li>
 </ul>
 <h2 id="10-running-totals-moving-averages-window-frames">10. Running Totals &amp; Moving Averages (Window Frames)</h2>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Window frames</p><p>Six preceding rows plus the current row means seven observations. Aggregate by calendar date and fill gaps for seven days. The cumulative sum uses an explicit row frame.</p></div></p>
-<p><pre><code>-- Seven rows represent seven days only with one row per calendar date.
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Window frames</p><p>Six preceding rows plus the current row means seven observations. Aggregate by calendar date and fill gaps for seven days. The cumulative sum uses an explicit row frame.</p></div>
+
+<pre><code>-- Seven rows represent seven days only with one row per calendar date.
 -- Aggregate daily and fill missing dates first. Early frames are partial.
 
 SELECT 
     visited_on,
     amount,
-				    -- Cumulative Running Total
+                    -- Cumulative Running Total
     SUM(amount) OVER (ORDER BY visited_on ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
-				    -- 7-Row Moving Average (Current row + 6 preceding rows)
+                    -- 7-Row Moving Average (Current row + 6 preceding rows)
     ROUND(AVG(amount) OVER (
         ORDER BY visited_on 
         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
     ), 2) AS moving_avg_7d
-FROM CustomerSales;</code></pre></p>
+FROM CustomerSales;</code></pre>
+
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/sql/sql-advanced-queries-and-clauses/"><span>Previous</span>SQL Advanced Queries and Clauses</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#1-sql-division-implementation-techniques">1. SQL DIVISION Implementation Techniques</a><a class="note-link toc-h1" href="#2-sql-minus-operator">2. SQL MINUS Operator</a><a class="note-link toc-h1" href="#3-sql-over">3. SQL Over</a><a class="note-link toc-h1" href="#4-sql-top-n-queries">4. SQL Top-N Queries</a><a class="note-link toc-h1" href="#5-outer-join-for-never-happened-records">5. Outer Join for &quot;Never Happened&quot; Records</a><a class="note-link toc-h1" href="#6-conditional-aggregation-b14-inside-b15b16">6. Conditional Aggregation ( B14  inside  B15 / B16 )</a><a class="note-link toc-h1" href="#7-consecutive-rows-streaks-b17-and-b18">7. Consecutive Rows / Streaks ( B17  and  B18 )</a><a class="note-link toc-h1" href="#8-b19-b20-vs-b21-trap">8.  B19 :  B20  vs.  B21  Trap:</a><a class="note-link toc-h1" href="#9-b22-b23">9.  B22  &amp;  B23 </a><a class="note-link toc-h1" href="#10-running-totals-moving-averages-window-frames">10. Running Totals &amp; Moving Averages (Window Frames)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/sql/sql-advanced-queries-and-clauses/"><span>Previous</span>SQL Advanced Queries and Clauses</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#1-sql-division-implementation-techniques">1. SQL DIVISION Implementation Techniques</a><a class="note-link toc-h1" href="#2-sql-minus-operator">2. SQL MINUS Operator</a><a class="note-link toc-h1" href="#3-sql-over">3. SQL Over</a><a class="note-link toc-h1" href="#4-sql-top-n-queries">4. SQL Top-N Queries</a><a class="note-link toc-h1" href="#5-outer-join-for-never-happened-records">5. Outer Join for &quot;Never Happened&quot; Records</a><a class="note-link toc-h1" href="#6-conditional-aggregation-case-when-inside-sumcount">6. Conditional Aggregation (CASE WHEN inside SUM/COUNT)</a><a class="note-link toc-h1" href="#7-consecutive-rows-streaks-lag-and-lead">7. Consecutive Rows / Streaks (LAG and LEAD)</a><a class="note-link toc-h1" href="#8-left-join-on-vs-where-trap">8. LEFT JOIN: ON vs. WHERE Trap:</a><a class="note-link toc-h1" href="#9-coalesce-nullif">9. COALESCE() &amp; NULLIF()</a><a class="note-link toc-h1" href="#10-running-totals-moving-averages-window-frames">10. Running Totals &amp; Moving Averages (Window Frames)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Inter Thread Communication</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Inter Thread Communication</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <ol>
 <li>
@@ -51,7 +51,7 @@
 <li>
 <p>Naive Solutions &amp; Why They Fail<br />
 <strong>Naive Approach 1: Busy Waiting (Spin-Locking)</strong><br />
-- Continuously checking a status flag inside an infinite <code>while</code> loop (e.g., <code>while(flag == true) { /* do nothing */ }</code>).<br />
+- Continuously checking a status flag inside an infinite <code>while</code> loop (e.g., <code>while(flag == true) { /<em> do nothing </em>/ }</code>).<br />
 - Requires the <code>volatile</code> keyword on shared variables to avoid thread caching and visibility issues.<br />
 - <strong>Failure</strong>: Wastes CPU cycles by constantly spinning without performing useful work ("Busy Waiting").</p>
 </li>
@@ -67,7 +67,8 @@ Inter-thread communication relies on three methods from the <code>Object</code> 
 <p><strong>wait()</strong> <strong>Method</strong><br />
 1. <mark>🟠<strong>Releases all held monitor locks</strong> on the object.</mark><br />
 2. Moves the calling thread from the <code>RUNNABLE</code> state into the <code>WAITING</code> state.</p>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Wait completion</p><p>A notification is one possible wakeup. Timeouts, interruptions and spurious wakeups explain why the predicate must be checked in a loop.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Wait completion</p><p>A notification is one possible wakeup. Timeouts, interruptions and spurious wakeups explain why the predicate must be checked in a loop.</p></div>
+
 <ol start="3">
 <li>Notification, interruption and spurious wakeups can end a wait. Timed waits can expire. The waiter must reacquire the monitor.</li>
 <li><mark>🟠<strong>Must be called within a</strong> <strong>synchronized</strong> <strong>context</strong>; calling it outside throws an <code>IllegalMonitorStateException</code> because there is no lock to release.</mark></li>
@@ -90,7 +91,8 @@ Inter-thread communication relies on three methods from the <code>Object</code> 
 </ul>
 </li>
 </ol>
-<p><div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Which waiter runs</p><p>Notify selects an arbitrary waiter. It does not transfer monitor ownership or guarantee a FIFO schedule.</p></div></p>
+<div class="callout callout-warning"><p class="callout-title"><mark>Corrected</mark> · Which waiter runs</p><p>Notify selects an arbitrary waiter. It does not transfer monitor ownership or guarantee a FIFO schedule.</p></div>
+
 <ul>
 <li>notify selects an arbitrary waiter, if present. It must compete to reacquire the monitor. The queues are conceptual, without FIFO guarantees.</li>
 <li>Upon re-acquiring the lock, execution resumes <strong>from the exact line where</strong> <strong>wait()</strong> <strong>was called</strong>.</li>
@@ -138,7 +140,7 @@ Inter-thread communication relies on three methods from the <code>Object</code> 
 </tbody>
 </table></div>
 <p><a href="/review-register/">Review register</a></p>
-<nav class="note-nav"><a class="prev" href="/n/oops/object-level-locks-monitor-locks/"><span>Previous</span>Object Level Locks (Monitor Locks)</a><a class="next" href="/n/oops/java-locks/"><span>Next</span>JAVA Locks</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/object-level-locks-monitor-locks/"><span>Previous</span>Object Level Locks (Monitor Locks)</a><a class="next" href="/n/oops/java-locks/"><span>Next</span>JAVA Locks</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

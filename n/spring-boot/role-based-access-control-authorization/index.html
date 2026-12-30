@@ -36,32 +36,32 @@
 1. Restrict endpoints based on roles<br />
 2. Add <strong>method-level security</strong> (<code>@PreAuthorize</code>)</p>
 <p>In controller have all mapping differently like for public ,user ,admin. <br />
-In <code>SecurityConfig</code> change thing according <br />
+In <code>SecurityConfig</code> change thing according </p>
 <pre><code>.authorizeHttpRequests(auth -&gt; auth
                 .requestMatchers(&quot;/public/**&quot;).permitAll()
                 .requestMatchers(&quot;/user/**&quot;).hasRole(&quot;USER&quot;)
                 .requestMatchers(&quot;/admin/**&quot;).hasRole(&quot;ADMIN&quot;)
                 .anyRequest().authenticated()
-            )</code></pre><br />
-You’ll get <code>401</code> if not logged in, and <code>403</code> if you’re logged in but don’t have the right role</p>
+            )</code></pre>
+<p>You’ll get <code>401</code> if not logged in, and <code>403</code> if you’re logged in but don’t have the right role</p>
 <p>but user -&gt; allow to see public and user , Admin -&gt; allow to see admin and public <br />
 to allow admin see user also we need set hierarchy or add multiple role which are allow to access it</p>
-<p><pre><code>@Configuration  
+<pre><code>@Configuration  
 @EnableMethodSecurity  
 public class SecurityConfig {  
-  
+
     // 1️⃣ Define role hierarchy    @Bean  
     public RoleHierarchy roleHierarchy() {  
         String hierarchy = &quot;&quot;&quot;  
             ROLE_ADMIN &gt; ROLE_USER            &quot;&quot;&quot;;  
         return RoleHierarchyImpl.fromHierarchy(hierarchy);  
     }  
-  
+
     // 2️⃣ Bridge hierarchy to granted authorities mapping (modern approach)    @Bean  
     public GrantedAuthoritiesMapper authoritiesMapper(RoleHierarchy roleHierarchy) {  
         return new RoleHierarchyAuthoritiesMapper(roleHierarchy);  
     }  
-  
+
     // 3️⃣ Define security filter chain    @Bean  
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {  
         http  
@@ -75,33 +75,36 @@ public class SecurityConfig {
                 .httpBasic(Customizer.withDefaults());  
         return http.build();  
     }  
-  
+
     // Optional: AuthenticationManager bean (useful later for JWT)  
     @Bean  
     public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {  
         return configuration.getAuthenticationManager();  
     }  
-}</code></pre></p>
-<p><pre><code>.requestMatchers(&quot;/entry/user/**&quot;).hasAnyRole(&quot;USER&quot;, &quot;ADMIN&quot;)</code></pre></p>
+}</code></pre>
+
+<pre><code>.requestMatchers(&quot;/entry/user/**&quot;).hasAnyRole(&quot;USER&quot;, &quot;ADMIN&quot;)</code></pre>
+
 <h3 id="method-level-security">Method-Level Security</h3>
-<p>Right now, all security checks are done at the <strong>endpoint level</strong> in your <code>SecurityFilterChain</code> config —  that means only <em>HTTP paths</em> are protected (<code>/admin/**</code>, <code>/user/**</code>, etc.)<br />
+<p>Right now, all security checks are done at the <strong>endpoint level</strong> in your <code>SecurityFilterChain</code> config —  that means only <em>HTTP paths</em> are protected (<code>/admin/<strong></code>, <code>/user/</strong></code>, etc.)<br />
 - we want to <strong>protect specific service methods</strong>, not whole endpoints?<br />
 - Or you want different access rules on different <em>operations</em> (like read-only for USER, full control for ADMIN)?<br />
 - Or you later call a service from another service (like microservices or internal layers), where no controller path exists?<br />
 → Path-based rules won’t help you there.<br />
 We need <strong>method-level authorization</strong>.</p>
-<p>steps 1 - Enable Method Security<br />
+<p>steps 1 - Enable Method Security</p>
 <pre><code>@Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
     // your securityFilterChain bean here
-}</code></pre></p>
+}</code></pre>
+
 <p>step 2 - use Annotation<br />
 Common annotations:<br />
 - <code>@PreAuthorize</code> → check <em>before</em> method runs<br />
 - <code>@PostAuthorize</code> → check <em>after</em> method runs (used rarely)<br />
 - <code>@Secured</code> → simpler legacy alternative</p>
-<p><pre><code>@Service
+<pre><code>@Service
 public class UserService {
 
     @PreAuthorize(&quot;hasRole(&#x27;ADMIN&#x27;)&quot;)
@@ -113,12 +116,13 @@ public class UserService {
     public List&lt;UserDto&gt; getAllUsers() {
         // both ADMIN and USER can call
     }
-}</code></pre></p>
-<p>we can we access runtime data<br />
+}</code></pre>
+
+<p>we can we access runtime data</p>
 <pre><code>@PreAuthorize(&quot;#username == authentication.name or hasRole(&#x27;ADMIN&#x27;)&quot;)
-public UserDto getUserProfile(String username) { ... }</code></pre><br />
---&gt; Allows users to view <em>their own</em> profile, or admins to view anyone’s.</p>
-<p><div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div></p>
+public UserDto getUserProfile(String username) { ... }</code></pre>
+<p>--&gt; Allows users to view <em>their own</em> profile, or admins to view anyone’s.</p>
+<div class="callout callout-info"><p class="callout-title">Corrected · Fresher review 2026</p><p><a href="/review-register/">Changes and practice checks</a></p></div>
 <nav class="note-nav"><a class="prev" href="/n/spring-boot/db-backed-and-role-based-basic-auth/"><span>Previous</span>DB Backed and Role Based Basic Auth</a><a class="next" href="/n/spring-boot/theory-2/"><span>Next</span>Theory</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h3" href="#method-level-security">Method-Level Security</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>

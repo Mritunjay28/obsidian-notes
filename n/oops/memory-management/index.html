@@ -30,7 +30,7 @@
     <div id="search-results" class="search-results" hidden></div>
   </div>
 </header>
-<div class="workspace"><main class="document"><h1 class="note-title">Memory Management</h1>
+<div class="workspace no-toc"><main class="document"><h1 class="note-title">Memory Management</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/oops/">OOPs</a></nav>
 <ol>
 <li>Memory Management Motivation: Manual vs. Automatic</li>
@@ -57,7 +57,7 @@
 <ol start="2">
 <li>The Four Primary JVM Memory Areas</li>
 </ol>
-<p>Rather than storing all data in a single monolithic memory space—which would cause chaos due to differing data lifespans and concurrency needs—the JVM divides memory into specialized regions:<br />
+<p>Rather than storing all data in a single monolithic memory space—which would cause chaos due to differing data lifespans and concurrency needs—the JVM divides memory into specialized regions:</p>
 <pre><code>+--------------------------------------------------------------------------+
 |                               JVM MEMORY                                 |
 |                                                                          |
@@ -72,7 +72,8 @@
 |   |           Stack Memory           |     Program Counter (PC)      |   |
 |   |    (Stack Frames, Locals, LIFO)  |  (Current Instruction Address)|   |
 |   +----------------------------------+-------------------------------+   |
-+--------------------------------------------------------------------------+</code></pre></p>
++--------------------------------------------------------------------------+</code></pre>
+
 <p>A. Thread-Shared Memory (Accessible by all threads)<br />
 - <strong>Heap Memory</strong>:<br />
     - The primary, large storage space where all <strong>objects</strong> created via the <code>new</code> keyword reside.<br />
@@ -114,7 +115,7 @@ C. <code>StackOverflowError</code><br />
 <li>Generational Heap Architecture<br />
 The heap is partitioned into  <strong>Young Generation</strong>  and <strong>Old (Tenured) Generation</strong> based on the <strong>Weak Generational Hypothesis</strong>: _the vast majority of objects die shortly after creation.</li>
 </ol>
-<p><pre><code>+--------------------------------------------------------------------------------+
+<pre><code>+--------------------------------------------------------------------------------+
 |                                  HEAP MEMORY                                   |
 |                                                                                |
 |   +------------------------------------+   +-------------------------------+   |
@@ -125,12 +126,13 @@ The heap is partitioned into  <strong>Young Generation</strong>  and <strong>Old
 |   |  +----------+---------+---------+  |   |                               |   |
 |   |      [ Managed by Minor GC ]       |   |    [ Managed by Major GC ]    |   |
 |   +------------------------------------+   +-------------------------------+   |
-+--------------------------------------------------------------------------------+</code></pre></p>
++--------------------------------------------------------------------------------+</code></pre>
+
 <p>A. Young Generation (Managed by Minor GC)<br />
 - <strong>Eden Space</strong>:<br />
     - Where all newly created objects are initially allocated.<br />
     - Allocation is very fast49. Most temporary objects die here.<br />
-- <strong>Survivor Spaces (</strong><strong>S0</strong> <strong>and</strong> <strong>S1</strong><strong>)</strong>:<br />
+- <strong>Survivor Spaces (</strong>S0<strong> </strong>and<strong> </strong>S1<strong>)</strong>:<br />
     - Two semi-spaces of identical size used to hold objects that survive Eden collection cycles.<br />
 - <strong>Minor GC</strong>:<br />
     - Runs frequently and quickly over the Young Generation.<br />
@@ -235,7 +237,7 @@ D. Old Generation (Managed by Major / Full GC)<br />
 - <strong>Evolution of Garbage Collectors</strong>:<ul>
 <li><strong>Sequential GC</strong>: Relied on a single thread to execute GC, causing extended STW pause times.</li>
 <li><strong>Parallel GC</strong>: Uses multiple threads running concurrently to execute garbage collection, significantly reducing STW pause durations.</li>
-<li><em>Important Note</em>: Parallel GC reduces pause durations, but <strong>STW pauses cannot be eliminated entirely</strong>.</li>
+<li>_Important Note: Parallel GC reduces pause durations, but <strong>STW pauses cannot be eliminated entirely</strong>.</li>
 </ul>
 </li>
 </ol>
@@ -277,7 +279,7 @@ D. Old Generation (Managed by Major / Full GC)<br />
 </ul>
 </li>
 </ol>
-<nav class="note-nav"><a class="prev" href="/n/oops/enum/"><span>Previous</span>Enum</a><a class="next" href="/n/oops/immutable-vs-mutable-objects/"><span>Next</span>Immutable vs Mutable objects</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><p class="toc-hint">No headings on this page.</p></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/oops/enum/"><span>Previous</span>Enum</a><a class="next" href="/n/oops/immutable-vs-mutable-objects/"><span>Next</span>Immutable vs Mutable objects</a></nav></main></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>

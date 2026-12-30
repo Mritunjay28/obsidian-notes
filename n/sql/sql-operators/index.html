@@ -33,7 +33,7 @@
 <div class="workspace"><main class="document"><h1 class="note-title">SQL Operators</h1>
 <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/s/sql/">SQL</a></nav>
 <h2 id="1-arithmetic-operators">1. Arithmetic Operators</h2>
-<p><pre><code>-- Using Arithmetic Operators
+<pre><code>-- Using Arithmetic Operators
 SELECT
     EmpName,
     Salary,
@@ -55,18 +55,21 @@ SELECT employee_id, employee_name, salary,
        salary + employee_id AS &quot;salary + employee_id&quot;  
 FROM addition;
 
-same with all other </code></pre></p>
+same with all other </code></pre>
+
 <h2 id="2-comparison-operators">2. Comparison Operators</h2>
-<p><pre><code>-- Using comparison operators
+<pre><code>-- Using comparison operators
 SELECT *
 FROM Students
-WHERE Marks &gt;= 70;   -- Students who scored 70 or more</code></pre></p>
+WHERE Marks &gt;= 70;   -- Students who scored 70 or more</code></pre>
+
 <h2 id="3-logical-operators">3. Logical Operators</h2>
-<p><pre><code>SELECT *
+<pre><code>SELECT *
 FROM Students
-WHERE Marks &gt;= 70 AND Age &gt;= 18;  -- Both conditions must be true</code></pre></p>
+WHERE Marks &gt;= 70 AND Age &gt;= 18;  -- Both conditions must be true</code></pre>
+
 <h2 id="4-bitwise-operators">4. Bitwise Operators</h2>
-<p><pre><code>-- Create sample table
+<pre><code>-- Create sample table
 CREATE TABLE Users (
     UserID INT,
     UserName VARCHAR(50),
@@ -101,9 +104,10 @@ SET Permissions = Permissions ^ 2
 WHERE UserName = &#x27;Amit&#x27;;  -- Toggle Write permission
 
 -- Example 5: Show final Permissions for all users
-SELECT * FROM Users;</code></pre></p>
+SELECT * FROM Users;</code></pre>
+
 <h2 id="5-compound-operators">5. Compound Operators</h2>
-<p><pre><code>-- Create sample table
+<pre><code>-- Create sample table
 CREATE TABLE Employees (
     EmpID INT,
     EmpName VARCHAR(50),
@@ -137,9 +141,10 @@ WHERE EmpName = &#x27;Amit&#x27;;
 
 -- Modulus example 
 UPDATE Employees
-SET Salary = Salary % 10000;</code></pre></p>
+SET Salary = Salary % 10000;</code></pre>
+
 <h2 id="6-special-operators-imp">6. Special Operators (IMP)</h2>
-<p><pre><code>-- Create sample table
+<pre><code>-- Create sample table
 CREATE TABLE Students (
     ID INT,
     Name VARCHAR(50),
@@ -174,8 +179,9 @@ SELECT * FROM Students s
 WHERE EXISTS (
     SELECT * FROM Students
     WHERE Marks &gt; 80
-);</code></pre></p>
-<p><strong><em>*Output:</em></strong>*</p>
+);</code></pre>
+
+<p><strong>Output:</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -204,20 +210,17 @@ WHERE EXISTS (
 <td>EXISTS (Marks &gt; 80)</td>
 <td>All rows (since Amit has Marks &gt; 80)</td>
 </tr>
-<tr>
-<td>### The <code>NULL</code> Trap (Three-Valued Logic)</td>
-<td></td>
-</tr>
 </tbody>
 </table></div>
+<h3 id="the-null-trap-three-valued-logic">The <code>NULL</code> Trap (Three-Valued Logic)</h3>
 <p>In SQL, comparisons can evaluate to <code>TRUE</code>, <code>FALSE</code>, or <code>UNKNOWN</code> (<code>NULL</code>).<br />
 - <code>NULL = NULL</code> is <code>UNKNOWN</code> (falsy). Always use <code>IS NULL</code> or <code>IS NOT NULL</code>.<br />
-- <mark>🟠<strong><code>COUNT(*)</code> vs <code>COUNT(col)</code>:</strong> <code>COUNT(*)</code> counts all rows including <code>NULL</code>s. <code>COUNT(col)</code> ignores <code>NULL</code>s in <code>col</code>. <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code> also ignore <code>NULL</code>s.</mark> <br />
-- <strong>The <code>NOT IN</code> Killer Trap:</strong><br />
+- <mark>🟠<strong><code>COUNT(*)</code> vs <code>COUNT(col)</code>:</strong> <code>COUNT(<em>)</code> counts all rows including <code>NULL</code>s. <code>COUNT(col)</code> ignores <code>NULL</code>s in <code>col</code>. <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code> also ignore <code>NULL</code>s.</mark> <br />
+- </em><em>The <code>NOT IN</code> Killer Trap:</em><em><br />
     - <code>SELECT * FROM A WHERE id NOT IN (1, 2, NULL);</code><br />
-    - This translates to <code>id != 1 AND id != 2 AND id != NULL</code>. Since <code>id != NULL</code> is always <code>UNKNOWN</code>, the entire <code>WHERE</code> clause evaluates to <code>UNKNOWN</code>, returning <strong>0 rows</strong>!<br />
+    - This translates to <code>id != 1 AND id != 2 AND id != NULL</code>. Since <code>id != NULL</code> is always <code>UNKNOWN</code>, the entire <code>WHERE</code> clause evaluates to <code>UNKNOWN</code>, returning </em><em>0 rows</em>!<br />
     - <em>Fix:</em> Always prefer <code>NOT EXISTS</code> over <code>NOT IN</code> when the subquery column is nullable.</p>
-<nav class="note-nav"><a class="prev" href="/n/sql/sql-basics/"><span>Previous</span>SQL Basics</a><a class="next" href="/n/sql/sql-advanced-queries-and-clauses/"><span>Next</span>SQL Advanced Queries and Clauses</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#1-arithmetic-operators">1. Arithmetic Operators</a><a class="note-link toc-h2" href="#2-comparison-operators">2. Comparison Operators</a><a class="note-link toc-h2" href="#3-logical-operators">3. Logical Operators</a><a class="note-link toc-h2" href="#4-bitwise-operators">4. Bitwise Operators</a><a class="note-link toc-h2" href="#5-compound-operators">5. Compound Operators</a><a class="note-link toc-h2" href="#6-special-operators-imp">6. Special Operators (IMP)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<nav class="note-nav"><a class="prev" href="/n/sql/sql-basics/"><span>Previous</span>SQL Basics</a><a class="next" href="/n/sql/sql-advanced-queries-and-clauses/"><span>Next</span>SQL Advanced Queries and Clauses</a></nav></main><aside class="toc"><div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the note width" title="Drag to resize"></div><h3>On this page</h3><nav id="toc-list"><a class="note-link toc-h2" href="#1-arithmetic-operators">1. Arithmetic Operators</a><a class="note-link toc-h2" href="#2-comparison-operators">2. Comparison Operators</a><a class="note-link toc-h2" href="#3-logical-operators">3. Logical Operators</a><a class="note-link toc-h2" href="#4-bitwise-operators">4. Bitwise Operators</a><a class="note-link toc-h2" href="#5-compound-operators">5. Compound Operators</a><a class="note-link toc-h2" href="#6-special-operators-imp">6. Special Operators (IMP)</a><a class="note-link toc-h3" href="#the-null-trap-three-valued-logic">The NULL Trap (Three-Valued Logic)</a></nav></aside></div><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         onload="window.notesMath && window.notesMath()"></script>
 <script src="/assets/site.js" defer></script>
