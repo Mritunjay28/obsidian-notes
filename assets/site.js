@@ -145,7 +145,7 @@
     function load() {
       if (index || loading) return;
       loading = true;
-      fetch('/search.json').then(function (r) { return r.json(); }).then(function (data) {
+      fetch((window.SITE_BASE || '') + '/search.json').then(function (r) { return r.json(); }).then(function (data) {
         index = data.map(function (d) {
           d._t = d.t.toLowerCase();
           d._x = (d.x || '').toLowerCase();

@@ -26,6 +26,9 @@ from markdown.extensions.toc import slugify as _md_slugify
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 SITE_TITLE = "My Obsidian Notes"
+# GitHub Pages serves this repository at /<repo>/, so every absolute URL needs
+# the base path in front of it.
+BASE = os.environ.get("SITE_BASE", "/obsidian-notes").rstrip("/")
 
 # --------------------------------------------------------------------------- #
 # Configuration
@@ -89,11 +92,11 @@ def my_slug(value, separator="-"):
 
 
 def url_path(*parts):
-    return "/" + "/".join(quote(p, safe="") for p in parts if p != "") + "/"
+    return BASE + "/" + "/".join(quote(p, safe="") for p in parts if p != "") + "/"
 
 
 def file_url(relpath):
-    return "/content/" + quote(relpath.replace(os.sep, "/"), safe="/")
+    return BASE + "/content/" + quote(relpath.replace(os.sep, "/"), safe="/")
 
 
 def read(path):
@@ -599,14 +602,14 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/theme-b.css">
+<link rel="stylesheet" href="{base}/assets/css/style.css">
+<link rel="stylesheet" href="{base}/assets/css/theme-b.css">
 <script data-goatcounter="https://m28-notes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="topbar">
   <nav class="main-nav" aria-label="Main navigation">
-    <a class="nav-home" href="/">Home</a>
+    <a class="nav-home" href="{base}/">Home</a>
 {menus}
   </nav>
   <div class="search" role="search">
@@ -617,7 +620,8 @@ HEAD = """<!DOCTYPE html>
 </header>
 """
 
-FOOT = """<script src="/assets/site.js" defer></script>
+FOOT = """<script src="{base}/assets/site.js" defer></script>
+<script>window.SITE_BASE="{base}";</script>
 </body>
 </html>
 """
@@ -654,7 +658,7 @@ def menu_html(site, current_subject=None, current_url=""):
 
 def page(title, body, site, current_subject=None, current_url="", desc="", toc=None,
          is_home=False, bare=False, math=False):
-    head = HEAD.format(title=esc(title), desc=esc(desc or SITE_TITLE),
+    head = HEAD.format(title=esc(title), desc=esc(desc or SITE_TITLE), base=BASE,
                        menus=menu_html(site, current_subject, current_url))
     if is_home:
         main = '<div class="workspace is-home"><main class="document">%s</main></div>' % body
@@ -670,7 +674,7 @@ def page(title, body, site, current_subject=None, current_url="", desc="", toc=N
                     ' aria-label="Drag to resize the note width" title="Drag to resize"></div>'
                     '<h3>On this page</h3><nav id="toc-list">%s</nav></aside></div>'
                     % (body, toc))
-    return head + main + (KATEX if math else "") + FOOT
+    return head + main + (KATEX if math else "") + FOOT.format(base=BASE)
 
 
 def toc_html(tokens):
@@ -717,7 +721,7 @@ def note_page(site, note):
     idx = group.index(note)
     prev_n = group[idx - 1] if idx > 0 else None
     next_n = group[idx + 1] if idx < len(group) - 1 else None
-    crumbs = ['<a href="/">Home</a>', '<a href="%s">%s</a>' % (url_path("s", sub["key"]), esc(sub["name"]))]
+    crumbs = ['<a href="%s/">Home</a>' % BASE, '<a href="%s">%s</a>' % (url_path("s", sub["key"]), esc(sub["name"]))]
     if note.group:
         crumbs.append(esc(note.group))
     nav = ['<nav class="breadcrumb">%s</nav>' % " <span>/</span> ".join(crumbs)]
@@ -756,9 +760,9 @@ def home_page(site):
     body = ('<div class="home"><h1>My Notes</h1>'
             '<p class="home-hint">Hover a card to preview its topics, or open it for the full list.</p>'
             '<div class="card-grid">%s</div>'
-            '<p class="home-links"><a href="/study-orders/">Study orders</a> \u00b7 '
-            '<a href="/review-register/">Review register</a> \u00b7 '
-            '<a href="/coverage/">Coverage</a></p></div>' % "".join(cards))
+            '<p class="home-links"><a href="%s/study-orders/">Study orders</a> \u00b7 '
+            '<a href="%s/review-register/">Review register</a> \u00b7 '
+            '<a href="%s/coverage/">Coverage</a></p></div>' % ("".join(cards), BASE, BASE, BASE))
     return page("Home | %s" % SITE_TITLE, body, site, is_home=True,
                 desc="Study notes: OOPs, DBMS, SQL, OS, CN, Spring Boot, system design, projects and DSA.")
 
@@ -780,16 +784,16 @@ def subject_page(site, sub):
     if open_list:
         rows.append("</ul>")
     body = ('<div class="home topics-page">'
-            '<p><a class="back-link" href="/">&larr; All subjects</a></p>'
+            '<p><a class="back-link" href="%s/">&larr; All subjects</a></p>'
             '<h1>%s</h1><p class="home-hint">%s \u00b7 %d notes</p>%s</div>'
-            % (esc(sub["name"]), esc(sub["blurb"]), len(group), "".join(rows)))
+            % (BASE, esc(sub["name"]), esc(sub["blurb"]), len(group), "".join(rows)))
     return page("%s | %s" % (sub["name"], SITE_TITLE), body, site,
                 current_subject=sub["key"], bare=True, desc="%s notes" % sub["name"])
 
 
 def study_orders_page(site):
     out = ['<div class="home topics-page">',
-           '<p><a class="back-link" href="/">&larr; All subjects</a></p>',
+           '<p><a class="back-link" href="%s/">&larr; All subjects</a></p>' % BASE,
            '<h1>00 Study topic orders</h1>',
            '<p class="home-hint">Every subject in the order the notes are numbered, '
            'with the guide page that explains that order. Built from the repo on %s.</p>' % BUILT]
@@ -838,7 +842,7 @@ def coverage_page(site):
     unpub_html = "".join('<li><code>%s</code> <span class="count">%d link%s</span></li>'
                          % (esc(t), c, "" if c == 1 else "s") for t, c in unpub if t)
     body = ['<div class="home topics-page">',
-            '<p><a class="back-link" href="/">&larr; All subjects</a></p>',
+            '<p><a class="back-link" href="%s/">&larr; All subjects</a></p>' % BASE,
             '<h1>Fresher SDE coverage review - 2026-12-30</h1>',
             '<p class="home-hint">Generated from the notes published in this repo on %s. '
             'It counts what is here; it makes no claim about what you have studied.</p>' % BUILT,
@@ -856,7 +860,7 @@ def coverage_page(site):
 
 def register_page(site):
     out = ['<div class="home topics-page">',
-           '<p><a class="back-link" href="/">&larr; All subjects</a></p>',
+           '<p><a class="back-link" href="%s/">&larr; All subjects</a></p>' % BASE,
            '<h1>Non-DSA review register</h1>',
            '<p class="home-hint">Every non-DSA note, grouped by subject. Tick a note when you can '
            'explain it without looking. Ticks are saved in this browser only.</p>',
@@ -894,14 +898,14 @@ def topics_shim(site):
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Topics</title>'
             '<meta name="robots" content="noindex"><script>'
             'var map=%s;var g=new URLSearchParams(location.search).get("g");'
-            'location.replace(map[g]||"/");</script></head><body><p><a href="/">All subjects</a></p></body></html>'
-            % json.dumps(pairs))
+            'location.replace(map[g]||"%s/");</script></head><body><p><a href="%s/">All subjects</a></p></body></html>'
+            % (json.dumps(pairs), BASE, BASE))
 
 
 def not_found_page(site):
     body = ('<div class="home"><h1>Not found</h1>'
             '<p class="home-hint">That page is not here. Try the search box, or start from '
-            '<a href="/">the subjects</a>.</p></div>')
+            '<a href="%s/">the subjects</a>.</p></div>' % BASE)
     return page("Not found | %s" % SITE_TITLE, body, site, is_home=True)
 
 
