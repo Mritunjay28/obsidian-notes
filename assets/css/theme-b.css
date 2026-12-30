@@ -243,3 +243,29 @@ a.card:hover .blurb { color: #a8a8a8; }
 
 /* the heading marker belongs to note headings only, not card titles */
 a.card h3::before { content: none; }
+
+/* the bar wraps on narrow screens: let it grow instead of overlapping the page */
+@media (max-width: 1100px) {
+  .topbar { height: auto; min-height: 62px; padding: 10px 16px; flex-wrap: wrap; gap: 6px 0; }
+  .topbar nav { gap: 10px 16px; }
+  .home { padding-top: 26px; }
+  .home::before { top: -80px; height: 320px; }
+}
+@media (max-width: 650px) {
+  .topbar { padding: 10px 14px; }
+  .topbar nav { gap: 8px 14px; font-size: 14px; }
+  .search { margin-top: 8px; flex: 1 1 100%; }
+  .search input { width: 100%; }
+  .home h1 { font-size: clamp(34px, 10vw, 44px); }
+  .card-grid { gap: 14px; margin: 26px 0 34px; }
+  a.card { padding: 20px 16px 18px; }
+}
+
+/* narrow screens: the column fills the width, so it needs its own side padding */
+@media (max-width: 1000px) {
+  .document { padding-left: 28px; padding-right: 28px; }
+}
+@media (max-width: 650px) {
+  .document { padding-left: 18px; padding-right: 18px; padding-top: 28px; }
+  .toc { padding-left: 18px; padding-right: 18px; }
+}
